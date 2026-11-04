@@ -1,0 +1,27 @@
+▶ T011 desktop auth: real account HTTP, identity ownership, loopback, bindings and rotation recovery
+  ✔ email session stored encrypted; separate account data never consumes local projects (659.8477ms)
+  ✔ loopback rejects foreign origin/wrong state, returns Google, stale migration refused, full local identity adopted (177.0733ms)
+  ✔ GitHub + WeChat + verified email bind to the same Google account, unique usable method protected concurrently (1071.6076ms)
+  ✔ refresh rotates; lost response clears pointer before rotation and never replays it (48.4779ms)
+  ✔ cancel closes one-use listener and invalidates upstream; server outage keeps local files accessible (28.2839ms)
+✔ T011 desktop auth: real account HTTP, identity ownership, loopback, bindings and rotation recovery (17998.5977ms)
+▶ T010 real HTTP and native PostgreSQL repairs, failures and concurrency
+  ✔ v4 database upgrades without changing historical checksums or observations (100.4849ms)
+  ✔ HTTP registration, repeat login and Bearer binding query use shared account contracts (338.34ms)
+  ✔ binding conflict is HTTP 409, durable and never discloses or steals the owner (216.1561ms)
+  ✔ successful bind and parallel unbind preserve at least one usable login (154.5396ms)
+  ✔ openid-only login persists NULL unionid and upserts repeat observations (19.6747ms)
+  ✔ tampered, expired, cancelled and replayed proofs never reach the upstream (94.4792ms)
+  ✔ unknown exchange result survives API service recreation and refuses cross-transaction replay (13.3617ms)
+  ✔ parallel callbacks make one exchange and polling cannot expire an in-flight claim (12.3536ms)
+  ✔ revoked binding session cannot finish an authorization or create a new session (36.9591ms)
+  ✔ unconfigured website application returns a WeChat-specific safe failure (76.1213ms)
+✔ T010 real HTTP and native PostgreSQL repairs, failures and concurrency (10122.8924ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30813.4003

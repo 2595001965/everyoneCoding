@@ -1,0 +1,67 @@
+▶ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing
+  ✔ migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users (4624.342ms)
+  ✔ both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace (1009.4263ms)
+  ✔ 12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused (600.1718ms)
+  ✔ persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge (315.9842ms)
+  ✖ partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs (302.4848ms)
+  ✖ stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target (5088.7772ms)
+  ✔ actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload (1534.9265ms)
+  ✔ completed supplier response IDs settle without fake HTTP IDs; full observed TTL totals price exactly, incomplete TTL and partial output stay unknown (319.8469ms)
+  ✔ Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price (173.0641ms)
+  ✔ Heju exact log fallback recovers unknown cost once, preserves stream and freezes concurrent evidence (2269.7064ms)
+✖ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing (31703.3508ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 8
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32943.0944
+
+✖ failing tests:
+
+test at tests\integration\billing\gateway.test.mjs:19:29
+✖ partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs (302.4848ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 10
+  
+      at file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:70:147
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:19:53)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:65:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration\billing\gateway.test.mjs:19:29
+✖ stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target (5088.7772ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/v1/chat/completions'
+  - '/v1/messages'
+         ^
+  
+      at file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:81:197
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:19:53)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:76:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/v1/chat/completions',
+    expected: '/v1/messages',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

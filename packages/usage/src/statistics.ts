@@ -1,0 +1,37 @@
+import {array, enumeration, entitySchemas, ledgerAmountSchema, ledgerCurrencySchema, literal, object, optional, stableIdSchema, text, timestampSchema, union, type Infer} from '@everyonecode/contracts';
+import {aggregateUsage, contextMetric, timingMetrics} from './index.js';
+export const costSchema=object({kind:enumeration(['authoritative','reference','historical']),currency:optional(ledgerCurrencySchema),amount:union(ledgerAmountSchema,literal(null)),reason:text(1,500)});
+export const statisticsRowSchema=object({usage:entitySchemas.usage,cost:costSchema});
+export type StatisticsRow=Infer<typeof statisticsRowSchema>;
+export const statisticsQuerySchema=object({groupBy:enumeration(['date','project','session','agent','provider','model']),from:optional(timestampSchema),to:optional(timestampSchema),projectId:optional(stableIdSchema),sessionId:optional(stableIdSchema),agentId:optional(stableIdSchema),providerId:optional(stableIdSchema),modelId:optional(text(1,200))});
+export type StatisticsQuery=Infer<typeof statisticsQuerySchema>;
+export const balanceSchema=object({currency:ledgerCurrencySchema,status:enumeration(['actual','unknown','not-provided']),total:union(ledgerAmountSchema,literal(null)),reserved:union(ledgerAmountSchema,literal(null)),available:union(ledgerAmountSchema,literal(null)),reason:text(1,500)});
+export const statisticsDataSchema=object({schemaVersion:literal(1),recordedAt:timestampSchema,rows:array(statisticsRowSchema,10000),balances:array(balanceSchema,50),boundary:text(1,1000)});
+export type StatisticsData=Infer<typeof statisticsDataSchema>;
+export const units=(s:string)=>{ledgerAmountSchema.parse(s);const [a,b='']=s.split('.');return BigInt(a!)*1000000000000n+BigInt(b.padEnd(12,'0'));};
+export const amount=(n:bigint)=>{if(n<0n)throw Error('Negative amount');const s=(n%1000000000000n).toString().padStart(12,'0').replace(/0+$/,'');return String(n/1000000000000n)+(s?'.'+s:'');};
+function key(row:StatisticsRow,by:StatisticsQuery['groupBy']){const u=row.usage,a=u.usageInfo?.accounting;switch(by){case 'date':return u.timestamp.slice(0,10)+' UTC';case 'project':return u.ref.projectId??'身份范围';case 'session':return a?.sessionId??'未提供';case 'agent':return a?.agentId??'未提供';case 'provider':return u.model.providerId;case 'model':return JSON.stringify([u.model.providerId,u.model.modelId,u.model.endpointType]);}}
+export function summarizeStatistics(input:unknown,query:unknown){
+  const data=statisticsDataSchema.parse(input),q=statisticsQuerySchema.parse(query);
+  if(q.from&&q.to&&Date.parse(q.from)>=Date.parse(q.to))throw Error('开始时间必须早于结束时间');
+  const seen=new Map<string,StatisticsRow>();let duplicates=0;
+  for(const row of data.rows){const u=row.usage,id=JSON.stringify([u.ref.identityId,u.model.providerId,u.model.endpointType,u.upstreamRequestId??u.attemptId,u.usageInfo?.origin==='historical'?'historical':'live']);const old=seen.get(id);if(old){if(JSON.stringify(old.usage.normalized)!==JSON.stringify(u.normalized)||JSON.stringify(old.cost)!==JSON.stringify(row.cost))throw Error('同一底层请求的用量或费用冲突，需核对来源');duplicates++;}else seen.set(id,row);}
+  const parents=new Map<string,string>();for(const {usage:u}of seen.values()){const a=u.usageInfo?.accounting;if(a?.parentSessionId){const prior=parents.get(a.sessionId);if(prior&&prior!==a.parentSessionId)throw Error('父会话冲突');parents.set(a.sessionId,a.parentSessionId);}}
+  const belongs=(id:string|undefined)=>{const visited=new Set<string>();let found=!q.sessionId;while(id){if(visited.has(id))throw Error('父会话循环');visited.add(id);if(id===q.sessionId)found=true;id=parents.get(id);}return found;};
+  const rows=[...seen.values()].filter(({usage:u})=>{const a=u.usageInfo?.accounting;return belongs(a?.sessionId)&&(!q.from||Date.parse(u.timestamp)>=Date.parse(q.from))&&(!q.to||Date.parse(u.timestamp)<Date.parse(q.to))&&(!q.projectId||u.ref.projectId===q.projectId)&&(!q.agentId||a?.agentId===q.agentId)&&(!q.providerId||u.model.providerId===q.providerId)&&(!q.modelId||u.model.modelId===q.modelId);});
+  const summarize=(values:StatisticsRow[])=>{const currencies=new Map<string,bigint>();let unknownCosts=0;for(const {cost}of values){if(cost.amount===null||!cost.currency)unknownCosts++;else{const k=cost.kind+'/'+cost.currency;currencies.set(k,(currencies.get(k)??0n)+units(cost.amount));}}
+    // Historical is a separate series. Never let an imported record enter live billing.
+    const live=values.filter(r=>r.usage.usageInfo?.origin!=='historical'),history=values.filter(r=>r.usage.usageInfo?.origin==='historical').map(r=>({...r.usage,usageInfo:{...r.usage.usageInfo!,origin:'live' as const}}));
+    return {requests:values.length,live:aggregateUsage(live.map(r=>r.usage)),historical:aggregateUsage(history),costs:[...currencies].map(([k,v])=>({kind:k.split('/')[0]!,currency:k.split('/')[1]!,amount:amount(v)})),unknownCosts};};
+  const groups=new Map<string,StatisticsRow[]>();for(const r of rows){const k=key(r,q.groupBy);groups.set(k,[...(groups.get(k)??[]),r]);}
+  return {schemaVersion:1,recordedAt:data.recordedAt,query:q,rows,duplicates,summary:summarize(rows),groups:[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,rows])=>({key,...summarize(rows)})),balances:data.balances,boundary:data.boundary};
+}
+export function exportStatistics(input:unknown,query:unknown,format:'csv'|'json'){
+  const report=summarizeStatistics(input,query);if(format==='json')return JSON.stringify(report,null,2);
+  const columns=['timestampUTC','projectId','sessionId','agentId','providerId','modelId','endpoint','logicalRequestId','attemptId','upstreamRequestId','origin','input','inputStatus','output','outputStatus','cacheRead','cacheReadStatus','cacheWrite','cacheWriteStatus','costKind','currency','amount','costReason','firstOutputMs','visibleTokensPerSecond','contextInputRatio','recordType','currentBalance','currentReserved','currentAvailable','balanceStatus','balanceReason'];
+  const measure=(m:{status:string;value?:number}|undefined)=>m&&m.status!=='unknown'?m.value!:'未知';
+  const csv=(v:unknown)=>{let s=String(v??'');if(/^(?:\s*[=+\-@]|[\t\r])/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+  const requestRows=report.rows.map(({usage:u,cost:c})=>{const a=u.usageInfo?.accounting,t=timingMetrics(u),ctx=u.usageInfo?.context;return [u.timestamp,u.ref.projectId,a?.sessionId,a?.agentId,u.model.providerId,u.model.modelId,u.model.endpointType,u.logicalRequestId,u.attemptId,u.upstreamRequestId,u.usageInfo?.origin??'live',measure(u.usageInfo?.totalInput),u.usageInfo?.totalInput.status??'unknown',measure(u.usageInfo?.totalOutput),u.usageInfo?.totalOutput.status??'unknown',measure(u.normalized.cacheRead),u.normalized.cacheRead?.status??'unknown',measure(u.normalized.cacheWrite),u.normalized.cacheWrite?.status??'unknown',c.kind,c.currency,c.amount??'未知',c.reason,measure(t.firstLatency),measure(t.averageRate),ctx?measure(contextMetric(ctx,u.usageInfo?.totalInput).proportion):'未知','request','','','','',''];});
+  const balanceRows=report.balances.map(b=>columns.map(key=>{switch(key){case 'recordType':return 'balance';case 'timestampUTC':return report.recordedAt;case 'currency':return b.currency;case 'currentBalance':return b.total??'未知';case 'currentReserved':return b.reserved??'未知';case 'currentAvailable':return b.available??'未知';case 'balanceStatus':return b.status;case 'balanceReason':return b.reason;default:return '';}}));
+  return '\uFEFF'+[columns,...requestRows,...balanceRows].map(r=>r.map(csv).join(',')).join('\r\n');
+}

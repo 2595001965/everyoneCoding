@@ -1,0 +1,894 @@
+{
+  "recordedAt": "2026-10-14T02:31:58.887Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32"
+  },
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+  "results": [
+    {
+      "name": "real-argv-utf8-streams-environment-resource-duration",
+      "result": "passed",
+      "database": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\\normal.sqlite",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+            "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d"
+          },
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "steps": [
+            {
+              "id": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "console.log(JSON.stringify(process.argv.slice(1))); console.error(\"真实错误流\"); console.log(process.cwd()); console.log(\"ENV=\"+String(process.env.T004_TEST_SECRET)); setTimeout(()=>console.log(\"最后日志\"),900)",
+                "中文 有空格",
+                "literal\"quoted",
+                "trailing\\",
+                "$HOME; $(literal) & exit",
+                ""
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 13,
+        "createdAt": "2026-10-14T02:31:10.502Z",
+        "updatedAt": "2026-10-14T02:31:15.031Z",
+        "steps": [
+          {
+            "id": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:10.527Z",
+            "finishedAt": "2026-10-14T02:31:15.013Z",
+            "elapsedMs": 4473,
+            "exitCode": 0,
+            "resources": {
+              "sampledAt": "2026-10-14T02:31:12.642Z",
+              "pid": 29900,
+              "cpuMs": 93,
+              "rssBytes": 53858304,
+              "scope": "root_process"
+            }
+          }
+        ],
+        "logsTruncated": false
+      },
+      "events": [
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "bb24f6a4-b6d3-40ec-9b12-441d1621e494",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 1,
+          "timestamp": "2026-10-14T02:31:10.513Z",
+          "phase": "running",
+          "kind": "state",
+          "payload": {
+            "attempt": 1
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "ec217b8d-5e95-4b9a-9f77-55f6263062af",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 2,
+          "timestamp": "2026-10-14T02:31:10.528Z",
+          "phase": "running",
+          "kind": "state",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "message": "Execution intent durably recorded before process launch"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "fccd1a67-76c2-480d-8602-c7319ebd3dfe",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 3,
+          "timestamp": "2026-10-14T02:31:11.803Z",
+          "phase": "running",
+          "kind": "log",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "stream": "stdout",
+            "text": "[\"中文 有空格\",\"literal\\\"quoted\",\"trailing\\\\\",\"$HOME; $(literal) & exit\",\"\"]\n"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "0c1a2ea1-4026-41bc-8988-f47e808b7f6c",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 4,
+          "timestamp": "2026-10-14T02:31:11.820Z",
+          "phase": "running",
+          "kind": "log",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "stream": "stderr",
+            "text": "真实错误流\n"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "6d83e696-fe6c-486e-8eba-c3fb3148833c",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 5,
+          "timestamp": "2026-10-14T02:31:11.831Z",
+          "phase": "running",
+          "kind": "log",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "stream": "stdout",
+            "text": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\n"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "d61c9a5b-9936-4bbf-9215-cd5f5312db28",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 6,
+          "timestamp": "2026-10-14T02:31:11.842Z",
+          "phase": "running",
+          "kind": "log",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "stream": "stdout",
+            "text": "ENV=undefined\n"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "c8eec2d9-e90e-476e-b73b-6bb718c9d1fe",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 7,
+          "timestamp": "2026-10-14T02:31:11.990Z",
+          "phase": "running",
+          "kind": "progress",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "resources": {
+              "sampledAt": "2026-10-14T02:31:11.990Z",
+              "pid": 29900,
+              "cpuMs": 93,
+              "rssBytes": 53858304,
+              "scope": "root_process"
+            }
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "aa3449a3-06ab-4279-8b1a-399c4f29b351",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 8,
+          "timestamp": "2026-10-14T02:31:12.315Z",
+          "phase": "running",
+          "kind": "progress",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "resources": {
+              "sampledAt": "2026-10-14T02:31:12.315Z",
+              "pid": 29900,
+              "cpuMs": 93,
+              "rssBytes": 53858304,
+              "scope": "root_process"
+            }
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "3c343bbd-649f-4e58-9197-a5720b3231d2",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 9,
+          "timestamp": "2026-10-14T02:31:12.642Z",
+          "phase": "running",
+          "kind": "progress",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "resources": {
+              "sampledAt": "2026-10-14T02:31:12.642Z",
+              "pid": 29900,
+              "cpuMs": 93,
+              "rssBytes": 53858304,
+              "scope": "root_process"
+            }
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "c0cff6de-e951-413d-93cc-b82a6b8bee9f",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 10,
+          "timestamp": "2026-10-14T02:31:12.715Z",
+          "phase": "running",
+          "kind": "log",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "stream": "stdout",
+            "text": "最后日志\n"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "07d145e5-045d-4401-a08e-d9a80529bdcf",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 11,
+          "timestamp": "2026-10-14T02:31:12.728Z",
+          "phase": "running",
+          "kind": "progress",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "observedExitCode": 0,
+            "verification": "awaiting_helper_exit",
+            "message": "Target reported exit; containment result is not verified yet"
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "155ae778-ee56-41cd-b9bd-9683c827b29f",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 12,
+          "timestamp": "2026-10-14T02:31:15.013Z",
+          "phase": "running",
+          "kind": "result",
+          "payload": {
+            "stepId": "68ecef2d-bc96-46e8-bc3d-bfffab7fee8b",
+            "exitCode": 0,
+            "elapsedMs": 4473
+          }
+        },
+        {
+          "protocolVersion": {
+            "major": 1,
+            "minor": 0
+          },
+          "eventId": "3ccef208-38e3-460f-9d7d-2f298e9af83a",
+          "identityId": "1d09f0e2-164d-40f9-b321-2ae8b3a2dc3d",
+          "projectId": "23d3dffd-45ec-4f09-ab3d-d1afe884278d",
+          "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec",
+          "correlation": {
+            "requestId": "a4830b09-19bf-41ec-ae50-39bdb50f68ad",
+            "jobId": "3ccadb61-a49c-4718-b75c-d291c9125bec"
+          },
+          "sequence": 13,
+          "timestamp": "2026-10-14T02:31:15.031Z",
+          "phase": "completed",
+          "kind": "state",
+          "payload": {
+            "message": "All steps completed with verified exit codes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "nonzero-halts-pipeline",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "7e8fe617-8cde-489b-8c8b-56e4072a4128",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "20db0fa5-c37c-4e8a-bc54-99d700095d39",
+            "projectId": "3a17def7-0446-440d-8e9a-d7723e3c003d"
+          },
+          "correlation": {
+            "requestId": "e44b47d9-ed1e-42aa-8b8f-2cefb9cc6dd3",
+            "jobId": "7e8fe617-8cde-489b-8c8b-56e4072a4128"
+          },
+          "steps": [
+            {
+              "id": "a41d45de-78b9-45cb-a520-de31119ab686",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "console.error(\"失败的最后日志\"); process.exit(7)"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            },
+            {
+              "id": "e038ada4-be73-4e3c-ac3f-3b7980191e43",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "require(\"node:fs\").writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\must-not-run.txt\",\"unexpected\")"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "failed",
+        "recovery": "retryable",
+        "attempt": 1,
+        "sequence": 5,
+        "createdAt": "2026-10-14T02:31:15.192Z",
+        "updatedAt": "2026-10-14T02:31:19.124Z",
+        "steps": [
+          {
+            "id": "a41d45de-78b9-45cb-a520-de31119ab686",
+            "state": "failed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:15.216Z",
+            "finishedAt": "2026-10-14T02:31:19.124Z",
+            "elapsedMs": 3896,
+            "exitCode": 7,
+            "reason": "Process exited with a nonzero exit code"
+          },
+          {
+            "id": "e038ada4-be73-4e3c-ac3f-3b7980191e43",
+            "state": "queued",
+            "attempt": 0
+          }
+        ],
+        "error": {
+          "code": "UNAVAILABLE",
+          "message": "Process exited with a nonzero exit code",
+          "retryable": true
+        },
+        "logsTruncated": false
+      }
+    },
+    {
+      "name": "real-timeout-tree-cleanup",
+      "result": "passed",
+      "pids": [
+        41432,
+        23892
+      ],
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "ad155e16-9f2e-4270-8241-360c5ac29c12",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "2a88e4c5-cebf-4391-b227-85efcf3acb49",
+            "projectId": "5e8f2b69-3431-4644-ab2e-32a6edcebf31"
+          },
+          "correlation": {
+            "requestId": "ecb095fa-c88c-4c0b-9d91-a05e0f018436",
+            "jobId": "ad155e16-9f2e-4270-8241-360c5ac29c12"
+          },
+          "steps": [
+            {
+              "id": "4bb6bbca-074c-4e66-b899-907a57eb7674",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const {spawn}=require(\"node:child_process\"); const fs=require(\"node:fs\"); const c=spawn(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],{stdio:\"ignore\",windowsHide:true}); fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\timeout-pids.json\",JSON.stringify([process.pid,c.pid])); console.log(\"timeout 已启动并写入最后日志\"); setInterval(()=>{},1000);"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 6000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "failed",
+        "recovery": "retryable",
+        "attempt": 1,
+        "sequence": 18,
+        "createdAt": "2026-10-14T02:31:19.279Z",
+        "updatedAt": "2026-10-14T02:31:25.360Z",
+        "steps": [
+          {
+            "id": "4bb6bbca-074c-4e66-b899-907a57eb7674",
+            "state": "failed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:19.304Z",
+            "finishedAt": "2026-10-14T02:31:25.360Z",
+            "elapsedMs": 6045,
+            "reason": "Process exceeded the step timeout; contained process tree terminated",
+            "resources": {
+              "sampledAt": "2026-10-14T02:31:25.287Z",
+              "pid": 41432,
+              "cpuMs": 78,
+              "rssBytes": 54169600,
+              "scope": "root_process"
+            }
+          }
+        ],
+        "error": {
+          "code": "UNAVAILABLE",
+          "message": "Process exceeded the step timeout; contained process tree terminated",
+          "retryable": true
+        },
+        "logsTruncated": false
+      }
+    },
+    {
+      "name": "real-cancel-tree-cleanup",
+      "result": "passed",
+      "pids": [
+        33060,
+        12760
+      ],
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "b4d79f51-70de-4e25-a8ef-a42da0ce7884",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "cdef2a2b-5e3b-4455-ae6a-cd1085b0ffa2",
+            "projectId": "b2111e29-dbb6-46f5-9646-fadd3127b52b"
+          },
+          "correlation": {
+            "requestId": "afc07a1f-01fa-4732-8e29-b3e4f0d3e3f9",
+            "jobId": "b4d79f51-70de-4e25-a8ef-a42da0ce7884"
+          },
+          "steps": [
+            {
+              "id": "487a6023-77f9-4969-90e1-610cea69bdc1",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const {spawn}=require(\"node:child_process\"); const fs=require(\"node:fs\"); const c=spawn(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],{stdio:\"ignore\",windowsHide:true}); fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\cancel-pids.json\",JSON.stringify([process.pid,c.pid])); console.log(\"cancel 已启动并写入最后日志\"); setInterval(()=>{},1000);"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 30000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "cancelled",
+        "recovery": "retryable",
+        "attempt": 1,
+        "sequence": 4,
+        "createdAt": "2026-10-14T02:31:25.493Z",
+        "updatedAt": "2026-10-14T02:31:26.785Z",
+        "steps": [
+          {
+            "id": "487a6023-77f9-4969-90e1-610cea69bdc1",
+            "state": "cancelled",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:25.515Z",
+            "finishedAt": "2026-10-14T02:31:26.785Z",
+            "elapsedMs": 1260,
+            "reason": "Process cancelled; contained process tree terminated"
+          }
+        ],
+        "error": {
+          "code": "CANCELLED",
+          "message": "Process cancelled; contained process tree terminated",
+          "retryable": true
+        },
+        "logsTruncated": false
+      }
+    },
+    {
+      "name": "policy-and-runtime-service-refuse-invalid-unauthorized-scopes-grants-junctions",
+      "result": "passed",
+      "junction": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\\outside-junction"
+    },
+    {
+      "name": "idempotency-subscription-cursors-completed-no-repeat",
+      "result": "passed",
+      "jobId": "f7c903ff-1176-4e3d-b02a-c18fcd44553a",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "native-host-crash-safe_retry",
+      "result": "passed",
+      "database": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\\crash-safe_retry.sqlite",
+      "crashedHostPid": 6648,
+      "descendantPids": [
+        32268,
+        53068
+      ],
+      "finalJob": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "8f05d16c-0ee1-4e79-a533-1a00951a30b9",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "6b907ceb-51e7-4312-9978-386402b6f29d",
+            "projectId": "5d94cba7-c5d1-4e9b-832f-9c69b724e648"
+          },
+          "correlation": {
+            "requestId": "ccfdc939-5bfe-4ca2-bf2c-94e52de600d6",
+            "jobId": "8f05d16c-0ee1-4e79-a533-1a00951a30b9"
+          },
+          "steps": [
+            {
+              "id": "2e76166d-fa05-430a-a97a-25c5a8cbc6b4",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "require(\"node:fs\").appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\safe_retry-accepted.txt\",\"accepted\\n\")"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            },
+            {
+              "id": "4ec113eb-07ee-4c2f-a9fe-3a8e138eef2d",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require(\"node:fs\"); fs.appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\safe_retry-counter.txt\",\"attempt\\n\"); if(fs.existsSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\safe_retry-ready\")) { console.log(\"resumed success\"); } else { const {spawn}=require(\"node:child_process\"); const fs=require(\"node:fs\"); const c=spawn(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],{stdio:\"ignore\",windowsHide:true}); fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\crash-safe_retry-pids.json\",JSON.stringify([process.pid,c.pid])); console.log(\"crash-safe_retry 已启动并写入最后日志\"); setInterval(()=>{},1000); }"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 2,
+        "sequence": 13,
+        "createdAt": "2026-10-14T02:31:31.654Z",
+        "updatedAt": "2026-10-14T02:31:45.073Z",
+        "steps": [
+          {
+            "id": "2e76166d-fa05-430a-a97a-25c5a8cbc6b4",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:31.677Z",
+            "finishedAt": "2026-10-14T02:31:35.090Z",
+            "elapsedMs": 3401,
+            "exitCode": 0
+          },
+          {
+            "id": "4ec113eb-07ee-4c2f-a9fe-3a8e138eef2d",
+            "state": "completed",
+            "attempt": 2,
+            "startedAt": "2026-10-14T02:31:41.629Z",
+            "finishedAt": "2026-10-14T02:31:45.057Z",
+            "elapsedMs": 3417,
+            "exitCode": 0
+          }
+        ],
+        "logsTruncated": false
+      },
+      "recoveredLogs": "crash-safe_retry 已启动并写入最后日志\n"
+    },
+    {
+      "name": "native-host-crash-manual",
+      "result": "passed",
+      "database": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\\crash-manual.sqlite",
+      "crashedHostPid": 44496,
+      "descendantPids": [
+        44608,
+        35036
+      ],
+      "finalJob": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "432ab0a5-7302-40b7-ad79-5da9c2feda02",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "b29a90ac-d7a6-429b-9899-19eb11734f72",
+            "projectId": "c3e79508-8634-4f5b-bf59-0ba70cc2430b"
+          },
+          "correlation": {
+            "requestId": "7b3b8e4a-eb49-46e6-ab84-541a4d2827a1",
+            "jobId": "432ab0a5-7302-40b7-ad79-5da9c2feda02"
+          },
+          "steps": [
+            {
+              "id": "f55050ec-4c6c-450d-9b3f-a8a8810c2403",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "require(\"node:fs\").appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\manual-accepted.txt\",\"accepted\\n\")"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            },
+            {
+              "id": "2a7ca1f5-77c2-411e-bc7e-721e322e976c",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require(\"node:fs\"); fs.appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\manual-counter.txt\",\"attempt\\n\"); if(fs.existsSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\manual-ready\")) { console.log(\"resumed success\"); } else { const {spawn}=require(\"node:child_process\"); const fs=require(\"node:fs\"); const c=spawn(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],{stdio:\"ignore\",windowsHide:true}); fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\crash-manual-pids.json\",JSON.stringify([process.pid,c.pid])); console.log(\"crash-manual 已启动并写入最后日志\"); setInterval(()=>{},1000); }"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "manual"
+            }
+          ]
+        },
+        "state": "waiting",
+        "recovery": "local_recovery",
+        "attempt": 1,
+        "sequence": 7,
+        "createdAt": "2026-10-14T02:31:45.336Z",
+        "updatedAt": "2026-10-14T02:31:50.037Z",
+        "resumeAfter": "2026-10-14T02:31:55.037Z",
+        "steps": [
+          {
+            "id": "f55050ec-4c6c-450d-9b3f-a8a8810c2403",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:45.360Z",
+            "finishedAt": "2026-10-14T02:31:48.815Z",
+            "elapsedMs": 3443,
+            "exitCode": 0
+          },
+          {
+            "id": "2a7ca1f5-77c2-411e-bc7e-721e322e976c",
+            "state": "waiting",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:48.835Z",
+            "reason": "Previous runtime stopped before recording a verified result"
+          }
+        ],
+        "logsTruncated": false
+      },
+      "recoveredLogs": "crash-manual 已启动并写入最后日志\n"
+    },
+    {
+      "name": "native-host-crash-remote_unknown",
+      "result": "passed",
+      "database": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip\\crash-remote_unknown.sqlite",
+      "crashedHostPid": 40344,
+      "descendantPids": [
+        13028,
+        38312
+      ],
+      "finalJob": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "addf9134-7d1c-452a-8ae2-47ae5d50e1e3",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "a6970432-188e-4780-875c-bfd13adce4b4",
+            "projectId": "f8b627fb-e699-4755-ac31-60ed0468cdfd"
+          },
+          "correlation": {
+            "requestId": "058a4c6a-2337-49c9-a0c1-30d25abd963c",
+            "jobId": "addf9134-7d1c-452a-8ae2-47ae5d50e1e3"
+          },
+          "steps": [
+            {
+              "id": "8f212369-d4d7-4780-9082-a43718495866",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "require(\"node:fs\").appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\remote_unknown-accepted.txt\",\"accepted\\n\")"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            },
+            {
+              "id": "f4aacb1c-32cb-4bd0-bfa9-a40148187d7b",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require(\"node:fs\"); fs.appendFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\remote_unknown-counter.txt\",\"attempt\\n\"); if(fs.existsSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\remote_unknown-ready\")) { console.log(\"resumed success\"); } else { const {spawn}=require(\"node:child_process\"); const fs=require(\"node:fs\"); const c=spawn(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],{stdio:\"ignore\",windowsHide:true}); fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-ZCt7ip\\\\crash-remote_unknown-pids.json\",JSON.stringify([process.pid,c.pid])); console.log(\"crash-remote_unknown 已启动并写入最后日志\"); setInterval(()=>{},1000); }"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "remote_unknown"
+            }
+          ]
+        },
+        "state": "waiting",
+        "recovery": "remote_unknown",
+        "attempt": 1,
+        "sequence": 7,
+        "createdAt": "2026-10-14T02:31:50.418Z",
+        "updatedAt": "2026-10-14T02:31:55.313Z",
+        "resumeAfter": "2026-10-14T02:32:00.313Z",
+        "steps": [
+          {
+            "id": "8f212369-d4d7-4780-9082-a43718495866",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:50.446Z",
+            "finishedAt": "2026-10-14T02:31:54.033Z",
+            "elapsedMs": 3563,
+            "exitCode": 0
+          },
+          {
+            "id": "f4aacb1c-32cb-4bd0-bfa9-a40148187d7b",
+            "state": "waiting",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:54.052Z",
+            "reason": "Previous runtime stopped before recording a verified result"
+          }
+        ],
+        "logsTruncated": false
+      },
+      "recoveredLogs": "crash-remote_unknown 已启动并写入最后日志\n"
+    },
+    {
+      "name": "bounded-redacted-logs-preserve-status",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "88649cd6-a77d-4c71-b12c-73c898aa93c4",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "b29f767e-f9da-4dd2-aee1-5ba34ce0b3b6",
+            "projectId": "d23cd6c0-b191-4841-aba7-ed35f4d1518f"
+          },
+          "correlation": {
+            "requestId": "3fa2b04d-c2ac-405f-9c91-189b33ef3f01",
+            "jobId": "88649cd6-a77d-4c71-b12c-73c898aa93c4"
+          },
+          "steps": [
+            {
+              "id": "c07a5ce6-0230-447d-963f-b9e9b962286f",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "process.stdout.write(\"Bearer \"); setTimeout(()=>{console.log(\"t\".repeat(40));console.log(\"x\".repeat(300000)); console.error(\"END\");},100)"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-ZCt7ip",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 8,
+        "createdAt": "2026-10-14T02:31:55.450Z",
+        "updatedAt": "2026-10-14T02:31:58.864Z",
+        "steps": [
+          {
+            "id": "c07a5ce6-0230-447d-963f-b9e9b962286f",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-14T02:31:55.474Z",
+            "finishedAt": "2026-10-14T02:31:58.844Z",
+            "elapsedMs": 3353,
+            "exitCode": 0
+          }
+        ],
+        "logsTruncated": true
+      },
+      "storedLogChars": 15
+    }
+  ]
+}

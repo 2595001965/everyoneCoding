@@ -1,0 +1,221 @@
+{
+  "recordedAt": "2026-10-27T05:41:31.301Z",
+  "task": "T041",
+  "reason": "Direct dependencies done; verify and repair incomplete renamed-file diff and unstage.",
+  "dependencies": [
+    {
+      "id": "T004",
+      "title": "实现后台任务、进程执行与恢复内核",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T003"
+      ],
+      "paths": [
+        "packages/runtime",
+        "apps/desktop/main"
+      ],
+      "implementation": [
+        "实现 JobRunner、可取消进程、日志流、超时、工作目录边界和执行策略；用 argv 数组传参",
+        "将任务状态与关键步骤持久化，重启后区分可重试、本地待恢复和远程结果未知",
+        "暴露资源占用、步骤耗时、任务事件订阅与取消；清理子进程树并保存最后日志"
+      ],
+      "acceptance": [
+        "测试正常结束、非零退出、超时、取消与程序崩溃恢复",
+        "带空格/中文的路径运行正确；越界路径及未授权执行被拒绝",
+        "重复监听或恢复不会重复启动同一任务，未知远程结果保持待核对"
+      ],
+      "boundary": "不要把 Electron 渲染器隔离当成被导入项目进程的操作系统沙箱；未实现 OS 沙箱时准确标记执行边界。",
+      "status": "done",
+      "requirements": [
+        "WIN-04",
+        "WIN-05",
+        "GEN-02",
+        "GEN-08",
+        "IMPORT-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T004.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T004.md",
+      "reportFile": "docs/coding/reports/T004.md",
+      "currentScope": {
+        "id": "windows-web-android-v1",
+        "acceptance": [
+          "T004.ac1.current",
+          "T004.ac2.current",
+          "T004.ac3.current"
+        ],
+        "version": "1.0.0",
+        "lastAuditedAt": "2026-10-27T02:18:23.796Z",
+        "result": "not_run",
+        "openChecks": [
+          "engineering.lint",
+          "engineering.typecheck",
+          "engineering.build",
+          "engineering.test",
+          "scope.policy",
+          "T004.ui"
+        ],
+        "suspendedAcceptance": []
+      },
+      "statusReference": {
+        "scopeId": "original-task-card-v1.0",
+        "report": "docs/coding/reports/T004.md"
+      }
+    },
+    {
+      "id": "T005",
+      "title": "实现 Windows 工作台与受控 IPC",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T004"
+      ],
+      "paths": [
+        "apps/desktop",
+        "packages/ui"
+      ],
+      "implementation": [
+        "实现左侧对象树、中部标签/分屏、右侧属性/上下文、底部任务日志；基础导航和中文状态",
+        "通过校验过的 IPC 接入后台服务；开发项目预览与产品界面使用不同安全上下文",
+        "实现多项目窗口、窗口布局保存、可选代码视图/终端区域和统一错误展示"
+      ],
+      "acceptance": [
+        "真实任务日志、状态及取消可通过界面操作",
+        "被预览项目不能访问产品 IPC、密钥或任意文件系统能力",
+        "重开窗口恢复布局；所有空状态和失败状态提供具体下一步"
+      ],
+      "boundary": "只实现可连通的基础区域；尚未实现模块明确显示状态，不放点击无效的完成态按钮。",
+      "status": "done",
+      "requirements": [
+        "WIN-01",
+        "WIN-03",
+        "CTX-05"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T005.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T005.md",
+      "reportFile": "docs/coding/reports/T005.md",
+      "currentScope": {
+        "id": "windows-web-android-v1",
+        "acceptance": [
+          "T005.ac1.current",
+          "T005.ac2.current",
+          "T005.ac3.current"
+        ],
+        "version": "1.0.0",
+        "lastAuditedAt": "2026-10-27T02:18:23.796Z",
+        "result": "not_run",
+        "openChecks": [
+          "engineering.lint",
+          "engineering.typecheck",
+          "engineering.build",
+          "engineering.test",
+          "scope.policy",
+          "T005.ui"
+        ],
+        "suspendedAcceptance": []
+      },
+      "statusReference": {
+        "scopeId": "original-task-card-v1.0",
+        "report": "docs/coding/reports/T005.md"
+      }
+    },
+    {
+      "id": "T006",
+      "title": "实现项目管理与运行环境控制台",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T004",
+        "T005"
+      ],
+      "paths": [
+        "packages/projects",
+        "apps/desktop/renderer/features/projects"
+      ],
+      "implementation": [
+        "实现新建/打开/归档/最近项目、路径校验及运行配置；管理记录移除与磁盘删除分开",
+        "环境探测列出 Node、Git、Flutter、Android 和远程构建能力；按项目显示缺失依赖",
+        "支持多个前后端子进程的启动顺序、健康检查、端口冲突、日志和停止"
+      ],
+      "acceptance": [
+        "正常创建并重新打开项目，保留磁盘文件",
+        "启动前后端组合，某个服务失败时定位原因且无僵尸进程",
+        "端口占用、缺少环境、非 Git 项目与多应用目录都能正确显示"
+      ],
+      "boundary": "不根据未知项目自动执行任意安装脚本；后续导入适配器负责推荐配置，用户可手动修正。",
+      "status": "done",
+      "requirements": [
+        "WIN-02",
+        "WIN-03",
+        "WIN-04",
+        "WIN-05",
+        "IMPORT-03",
+        "IMPORT-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T006.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T006.md",
+      "reportFile": "docs/coding/reports/T006.md",
+      "currentScope": {
+        "id": "windows-web-android-v1",
+        "acceptance": [
+          "T006.ac1.current",
+          "T006.ac2.current",
+          "T006.ac3.current"
+        ],
+        "version": "1.0.0",
+        "lastAuditedAt": "2026-10-27T02:18:23.796Z",
+        "result": "not_run",
+        "openChecks": [
+          "engineering.lint",
+          "engineering.typecheck",
+          "engineering.build",
+          "engineering.test",
+          "scope.policy",
+          "T006.ui"
+        ],
+        "suspendedAcceptance": []
+      },
+      "statusReference": {
+        "scopeId": "original-task-card-v1.0",
+        "report": "docs/coding/reports/T006.md"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "packages/git/src/index.ts",
+      "sha256": "f11b197d48eab7422311835cbe7d580279e131745255321c994c7d623fd2f083"
+    },
+    {
+      "path": "apps/desktop/src/renderer/features/git/git-panel.tsx",
+      "sha256": "a632277e5f7ddd537ce79353ebf3bf3e18bc03480dc64160d43feda9dbb63732"
+    },
+    {
+      "path": "tests/runtime/git.test.mjs",
+      "sha256": "da066f219ecf9ac1b8da65e9861d82ab5e7afd932d7042c3ef20f45e840c608e"
+    },
+    {
+      "path": "tests/e2e/git-smoke.mjs",
+      "sha256": "50a4e47bd2e45f614358cacc8384af82c489b02faed305250e67bf0e16b64f03"
+    },
+    {
+      "path": "docs/architecture/git-v1.md",
+      "sha256": "de80f753a19ded17aa3d608c7bb8cc929c82697f604f54495d9a112567dcc6e4"
+    },
+    {
+      "path": "docs/coding/tasks.json",
+      "sha256": "1ff29774a152e107123288d5111743aeb3e77eaabdf4417296734be98e3c9f29"
+    },
+    {
+      "path": "docs/coding/reports/T041.md",
+      "sha256": "d5a149b16d8d6757890d325df0dc59ad599cb274b4290467a5181adbf2829a76"
+    }
+  ],
+  "releaseReady": false
+}

@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-10-19T12:09:59.406Z",
+  "database": "postgres (PostgreSQL) 18.6",
+  "checks": [
+    {
+      "name": "verified prerequisites; concurrent migrations are idempotent, future/tampered histories and partial SQL rejected",
+      "result": "passed"
+    },
+    {
+      "name": "unknown currency balance stays unknown; no public charge/usage API or forged account scope",
+      "result": "passed"
+    },
+    {
+      "name": "concurrent repeated credits commit once; mismatched key payload rejected with safe HTTP recovery",
+      "result": "passed"
+    },
+    {
+      "name": "12 concurrent reservations cannot overspend wallet or shared task budget; repeated attempts reserve once",
+      "result": "passed"
+    },
+    {
+      "name": "cancellation/unknown outcome retains funds; recovery after service restart bills once using pinned original price",
+      "result": "passed"
+    },
+    {
+      "name": "duplicate real upstream request across attempts cannot double-charge; logical retries remain distinct",
+      "result": "passed"
+    },
+    {
+      "name": "missing usage, currency/identity mismatch and cost above cap never become free or negative balance",
+      "result": "passed"
+    },
+    {
+      "name": "immutable ledger/receipt/price pin, compensating audited adjustments, insufficient debit and demotion checks",
+      "result": "passed"
+    },
+    {
+      "name": "full reconciliation detects projection corruption and blocks further writes",
+      "result": "passed"
+    },
+    {
+      "name": "pagination retains all history; own receipts require authorization and database outage is safe",
+      "result": "passed"
+    },
+    {
+      "name": "stopped real PostgreSQL returns safe unavailable response with no secrets",
+      "result": "passed"
+    }
+  ],
+  "nativeProcesses": [
+    {
+      "operation": "initdb",
+      "exitCode": 0,
+      "output": "The files belonging to this database system will be owned by user \"hdl\".\r\nThis user must also own the server process.\r\n\r\nThe database cluster will be initialized with locale \"C\".\r\nThe default text search configuration will be set to \"english\".\r\n\r\nData page checksums are enabled.\r\n\r\ncreating directory F:/code/program/everyonecode/artifacts/runtime/T007-postgres-xpkY4I/data ... ok\r\ncreating subdirectories ... ok\r\nselecting dynamic shared memory implementation ... windows\r\nselecting default \"max_connections\" ... 100\r\nselecting default \"shared_buffers\" ... 128MB\r\nselecting default time zone ... Asia/Shanghai\r\ncreating configuration files ... ok\r\nrunning bootstrap script ... ok\r\nperforming post-bootstrap initialization ... ok\r\nsyncing data to disk ... ok\r\n\r\nSuccess. You can now start the database server using:\r\n\r\n    ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\postgres^-sdk^\\18^.6^\\pgsql^\\bin^\\pg^_ctl^\" -D ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\T007^-postgres^-xpkY4I^\\data^\" -l logfile start\r\n\r\n"
+    },
+    {
+      "operation": "pg_ctl start",
+      "exitCode": 0,
+      "output": "waiting for server to start.... done\r\nserver started\r\n"
+    },
+    {
+      "operation": "pg_ctl stop",
+      "exitCode": 0,
+      "output": "waiting for server to shut down.... done\r\nserver stopped\r\n"
+    }
+  ],
+  "inputs": "Isolated server-adapter login proofs, published test prices and trusted upstream usage fixtures; no real payment/provider claim",
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-10-12T08:33:07.912Z",
+  "result": "failed",
+  "checks": [
+    {
+      "name": "final-lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "final-typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "final-providers-tests",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/providers.test.mjs",
+        "tests/runtime/provider-diagnostics.test.mjs",
+        "tests/runtime/provider-secret-fault.test.mjs"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "artifacts": [],
+  "note": "Final static checks and changed provider/fault tests run after aggregate build; broad test provenance remains in verification.json."
+}

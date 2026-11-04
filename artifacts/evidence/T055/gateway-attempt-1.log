@@ -1,0 +1,40 @@
+✖ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing (9505.242ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9845.7521
+
+✖ failing tests:
+
+test at tests\integration\billing\gateway.test.mjs:14:1
+✖ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing (9505.242ms)
+  error: invalid regular expression: invalid repetition count(s)
+      at F:\code\program\everyonecode\node_modules\.pnpm\pg@8.23.1\node_modules\pg\lib\client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async GatewayService.saveSecret (file:///F:/code/program/everyonecode/apps/platform-api/dist/modules/gateway/service.js:45:17)
+      at async gatewayFixture (file:///F:/code/program/everyonecode/tests/fixtures/gateway.mjs:49:32)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:16:11)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 120,
+    severity: 'ERROR',
+    code: '2201B',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'regexp.c',
+    line: '223',
+    routine: 'RE_compile_and_cache'
+  }

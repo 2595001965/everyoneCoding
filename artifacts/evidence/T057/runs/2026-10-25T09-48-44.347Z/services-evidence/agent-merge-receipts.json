@@ -1,0 +1,228 @@
+{
+  "checks": [
+    {
+      "name": "two-pages-real-ChangeSet-joint-process-idempotence-undo-isolated-products-and-request-cost-dedup",
+      "result": "passed",
+      "changeId": "53495b6d-a49a-4b6a-9187-7f522bae2841",
+      "requests": 4,
+      "usage": {
+        "requests": 4,
+        "excludedHistorical": 0,
+        "duplicates": 0,
+        "totalInput": {
+          "measurement": {
+            "status": "actual",
+            "value": 48,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 48,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "totalOutput": {
+          "measurement": {
+            "status": "actual",
+            "value": 32,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 32,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "ordinaryInput": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "ordinaryOutput": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "cacheRead": {
+          "measurement": {
+            "status": "actual",
+            "value": 16,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 16,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "cacheWrite": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "reasoning": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "total": {
+          "measurement": {
+            "status": "actual",
+            "value": 80,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 80,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "cacheRate": {
+          "status": "actual",
+          "value": 0.3333333333333333,
+          "source": "Σ缓存读取 / Σ全部输入；不平均百分比"
+        },
+        "issues": []
+      },
+      "calls": 4
+    },
+    {
+      "name": "cross-file-TS-interface-dependency-conflict-and-individual-pass-joint-exit9-needs-repair",
+      "result": "passed",
+      "independentOutputs": [
+        "individual-pass",
+        "individual-pass"
+      ],
+      "independentRule": "amount + limit <= 6",
+      "conflicts": [
+        {
+          "key": "interface:POST:/items",
+          "kind": "interface",
+          "owners": [
+            "021af608-524f-4ce0-8066-178bfd6c98af",
+            "a2c221a9-ed09-49ec-b235-dcfe754092e1"
+          ],
+          "evidence": "page-0.mjs · AST调用 POST /items\nserver.ts · 路由/TS符号或保守模块依赖 POST /items",
+          "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+        }
+      ],
+      "phase": "recovered",
+      "validations": [
+        {
+          "name": "schema-and-baseline",
+          "result": "passed",
+          "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+        },
+        {
+          "name": "project-runtime-validation",
+          "result": "failed",
+          "evidence": "Runtime job a4284dec-21f3-49c9-9f8f-bbe6e048995c；读取持久步骤、退出码和事件",
+          "reason": "真实验证失败、取消或结果未知；查看项目后台任务日志"
+        }
+      ]
+    },
+    {
+      "name": "same-memory-and-document-CAS-explicit-choice-no-silent-overwrite",
+      "result": "passed",
+      "conflicts": [
+        "entity:memory:fc612199-3b8b-4776-a0e3-e1e223ea212f",
+        "entity:document:73c7482b-083e-4bb7-bffd-b45779138ca2"
+      ]
+    },
+    {
+      "name": "distinct-memory-UUID-semantic-duplicate-explicit-dedup",
+      "result": "passed",
+      "conflict": "duplicate-memory:2279fca674dac66c52344ce340fc12f1e29bcb094ddd66ea5820ac610c337414"
+    },
+    {
+      "name": "source-full-manifest-foreign-scope-provenance-and-artifact-preservation",
+      "result": "passed",
+      "id": "789029ca-b37c-493a-aa10-e5e7aba6181a",
+      "retained": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-CQiyId\\storage\\git-conflicts\\isolations\\27e8f16c-45e0-41e3-8cd7-8a1120acf6d8\\5ba0d83f-1f43-4c36-be88-beee5e98bcd6\\dacdf416-e5d1-4e9f-a46f-2aa607808ea6"
+    },
+    {
+      "name": "native-Dart-analyzer-and-Web-static-interface-stable-component-instance-conflicts",
+      "result": "passed",
+      "nativeApple": false,
+      "nativeAndroid": false,
+      "interfaceConflict": {
+        "key": "interface:POST:/items",
+        "kind": "interface",
+        "owners": [
+          "8760994d-1890-46e1-856d-cc4afcf87cb4",
+          "732d7737-c8c0-4c5a-91d4-2ed0008cbfb9"
+        ],
+        "evidence": "page-0.mjs · AST调用 POST /items\nclient.dart · AST调用 POST http://127.0.0.1:12345/items",
+        "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+      },
+      "shared": [
+        {
+          "key": "shared:component:c32de8a2-7a7b-4847-95ee-c715cac91855",
+          "kind": "shared",
+          "owners": [
+            "8760994d-1890-46e1-856d-cc4afcf87cb4",
+            "732d7737-c8c0-4c5a-91d4-2ed0008cbfb9"
+          ],
+          "evidence": "稳定组件定义/实例 c32de8a2-7a7b-4847-95ee-c715cac91855 · 共享按钮模板\n稳定组件定义/实例 c32de8a2-7a7b-4847-95ee-c715cac91855 · 共享按钮模板",
+          "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+        }
+      ]
+    },
+    {
+      "name": "same-file-manual-synthesis-joint-pass-later-user-change-expiry-preserved-on-undo",
+      "result": "passed",
+      "conflicts": [
+        {
+          "key": "file:page-0.mjs",
+          "kind": "file",
+          "owners": [
+            "16ef5916-ca00-4613-add2-881e7ce3a858",
+            "7d64f367-0ab6-404d-adb6-775d4afbc0d7"
+          ],
+          "evidence": "page-0.mjs · 实际文件补丁\npage-0.mjs · 实际文件补丁",
+          "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+        },
+        {
+          "key": "shared:module:page-0.mjs",
+          "kind": "shared",
+          "owners": [
+            "16ef5916-ca00-4613-add2-881e7ce3a858",
+            "7d64f367-0ab6-404d-adb6-775d4afbc0d7"
+          ],
+          "evidence": "实际TS import/export AST依赖（保守影响范围） page-0.mjs\n实际TS import/export AST依赖（保守影响范围） page-0.mjs",
+          "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+        }
+      ]
+    },
+    {
+      "name": "real-validation-cancel-rollback-no-artifact-loss",
+      "result": "passed",
+      "phase": "recovered"
+    },
+    {
+      "name": "real-validation-extra-source-rollback-no-artifact-loss",
+      "result": "passed",
+      "phase": "recovered"
+    },
+    {
+      "name": "actual-subprocess-exit73-file:0-durable-recovery-idempotent",
+      "result": "passed",
+      "status": 73,
+      "state": "recovered"
+    },
+    {
+      "name": "actual-subprocess-exit73-after-commit-durable-recovery-idempotent",
+      "result": "passed",
+      "status": 73,
+      "state": "verified"
+    }
+  ]
+}

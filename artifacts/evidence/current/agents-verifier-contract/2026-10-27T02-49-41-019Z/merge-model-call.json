@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+  "scope": {
+    "identityId": "ce362c66-d640-472d-8a4f-99e8201fa07a",
+    "projectId": "7309a5a6-014c-4ab3-b599-475e4c3b1647"
+  },
+  "model": {
+    "providerId": "e5badea6-8424-4c5d-8218-25c29fa9a859",
+    "modelId": "explicit-protocol-fixture",
+    "endpointType": "openai-chat",
+    "configVersion": 1
+  },
+  "inputHash": "47c870cb2446271c883f007dc785f177b447a0bea81ed4ff595d8102007c2b6c",
+  "createdAt": "2026-10-27T02:49:55.980Z",
+  "updatedAt": "2026-10-27T02:49:56.012Z",
+  "state": "completed",
+  "address": "http://127.0.0.1:63125/v1/chat/completions",
+  "attempts": [
+    {
+      "id": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "startedAt": "2026-10-27T02:49:55.983Z",
+      "state": "completed",
+      "httpStatus": 200,
+      "upstreamRequestId": "req-74304a68-4d99-48e0-b3df-45accd5ddc02",
+      "responseId": "chat-agent-fixture",
+      "usage": {
+        "status": "actual",
+        "raw": {
+          "prompt_tokens": 12,
+          "completion_tokens": 8,
+          "total_tokens": 20,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "input": 12,
+        "output": 8,
+        "total": 20,
+        "cacheRead": 4
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+      "attemptId": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "timestamp": "2026-10-27T02:49:55.986Z",
+      "kind": "attempt",
+      "payload": {
+        "retry": 0
+      }
+    },
+    {
+      "sequence": 2,
+      "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+      "attemptId": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "timestamp": "2026-10-27T02:49:56.002Z",
+      "kind": "response",
+      "payload": {
+        "responseId": "chat-agent-fixture"
+      }
+    },
+    {
+      "sequence": 3,
+      "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+      "attemptId": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "timestamp": "2026-10-27T02:49:56.004Z",
+      "kind": "text",
+      "payload": {
+        "delta": "{\"content\":\"// KEEP_USER_46d60c8e-d813-4e93-81f3-77693880ded0\\nexport const amount=2; export async function submit(){return fetch('/items',{method:'POST',body:JSON.stringify({amount})});}\\n\",\"reason\":\"explicit protocol merge candidate; not a real model\"}"
+      }
+    },
+    {
+      "sequence": 4,
+      "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+      "attemptId": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "timestamp": "2026-10-27T02:49:56.007Z",
+      "kind": "usage",
+      "payload": {
+        "status": "actual",
+        "raw": {
+          "prompt_tokens": 12,
+          "completion_tokens": 8,
+          "total_tokens": 20,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "input": 12,
+        "output": 8,
+        "total": 20,
+        "cacheRead": 4
+      }
+    },
+    {
+      "sequence": 5,
+      "logicalRequestId": "136c2a1e-cdc3-452e-8be6-2e70ef97a183",
+      "attemptId": "67f31a32-f118-486a-8ea8-dae346f1a5f5",
+      "timestamp": "2026-10-27T02:49:56.010Z",
+      "kind": "complete",
+      "payload": {
+        "state": "completed",
+        "toolCount": 0
+      }
+    }
+  ],
+  "outcome": {
+    "state": "completed",
+    "text": "{\"content\":\"// KEEP_USER_46d60c8e-d813-4e93-81f3-77693880ded0\\nexport const amount=2; export async function submit(){return fetch('/items',{method:'POST',body:JSON.stringify({amount})});}\\n\",\"reason\":\"explicit protocol merge candidate; not a real model\"}",
+    "refusal": "",
+    "tools": [],
+    "responseContext": [],
+    "usage": {
+      "status": "actual",
+      "raw": {
+        "prompt_tokens": 12,
+        "completion_tokens": 8,
+        "total_tokens": 20,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        }
+      },
+      "input": 12,
+      "output": 8,
+      "total": 20,
+      "cacheRead": 4
+    },
+    "reason": "完整终止事件已校验；工具仅作为数据返回"
+  },
+  "message": "完整终止事件已校验；工具仅作为数据返回",
+  "recovered": false,
+  "usageContext": {
+    "accounting": {
+      "sessionId": "b9e85896-8cf7-4b83-a20f-9f0d4840771d"
+    },
+    "inputEstimate": {
+      "status": "estimated",
+      "value": 286,
+      "source": "UTF-8字节数/4向上取整；非模型分词器"
+    },
+    "contextLimit": {
+      "status": "unknown",
+      "reason": "未伪造模型窗口；使用显式固定预算"
+    },
+    "reservedOutput": {
+      "status": "actual",
+      "value": 4096,
+      "source": "固定输出上限"
+    }
+  }
+}

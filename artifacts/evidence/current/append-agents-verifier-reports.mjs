@@ -1,0 +1,10 @@
+import { readFile, appendFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { root } from '../../../tooling/process.mjs';
+const marker='## 2026-10-26 真实多 Agent 七场景验收入口与门禁';
+const text=`\n\n${marker}\n\n已补齐[可执行验收规范](../../operations/real-agents-verification.md)、\`tooling/verify-agents-external.mjs\`及独立\`agents-real-proof.mjs\`，本次只接入\`agents.real\`当前范围子项，不改父任务状态。主验收器通过已有安全环境注入授权模型，四个实际Agent保持计划的Web／Android对象范围；使用固定受控literal-only源码改动、read_file→draft_changes→实际回执消费、私有副本与源库隔离、同文件／记忆CAS冲突、跨文件POST接口语义冲突、真实Node／HTTP联合422失败回退→真实模型兼容候选审核→201回归、queued暂停恢复及真实在途HTTP取消／重启不重放。无私库推送，不允许模型任意命令，也不把作者编写工作流基线冒作T035真实生成或原生移动UI验收。\n\n[最终脚本QA](../../../artifacts/evidence/current/agents-verifier-qa/2026-10-26T11-16-29-305Z/verification.json)通过：lint exit0、缺配置时七项not_run／exit2、完整本机协议合同exit0，4个消费者文件前后摘要一致。合同执行了真实文件／SQLite／复制／Node HTTP／Runtime回退路径，但模型响应明确是协议样本，顶层not_run、realModel=false、各场景mock=true；默认独立proof和当前scope normalizer均实际拒绝该报告，不能迁为真实通过。\n\n真实命令为\`node tooling/verify-task.mjs T050 --check=agents.real\`（T051引用同一共享子项），由主统一安全wrapper真实执行；当前本追加仅证明入口与严格门禁可运行，真实外验结论须读取后续独立收据。真实请求／上层合并消费者的用量投影按底层请求ID去重；未配置可信实际价格时费用保持unknown，另行作者编写价格与数量golden明确标fixture／estimated，供应商现金核账仍not_run。不能把本入口通过扩大为全部账单、原生UI或发布通过。旧失败／未知／Apple暂停项和父任务原结果均保留。\n`;
+const changes=[];
+for(const task of ['T050','T051']){const path=resolve(root,'docs/coding/reports',task+'.md'),old=await readFile(path);if(old.toString().includes(marker))continue;await appendFile(path,text);changes.push({task,path:'docs/coding/reports/'+task+'.md',beforeSha256:createHash('sha256').update(old).digest('hex'),afterSha256:createHash('sha256').update(await readFile(path)).digest('hex')});}
+await writeFile(resolve(root,'artifacts/evidence/current/agents-verifier-qa/2026-10-26T11-16-29-305Z/report-append.json'),JSON.stringify({recordedAt:new Date().toISOString(),changes,statusChanges:[],realAcceptance:'not_run'},null,2)+'\n');
+console.log(JSON.stringify({appended:changes.map(change=>change.task)}));

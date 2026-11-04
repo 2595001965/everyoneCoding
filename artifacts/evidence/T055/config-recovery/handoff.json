@@ -1,0 +1,198 @@
+{
+  "recordedAt": "2026-10-14T10:29:49.995Z",
+  "task": {
+    "id": "T055",
+    "title": "实现平台模型网关、限流与用量结算",
+    "phase": "S3",
+    "dependencies": [
+      "T013",
+      "T014",
+      "T052",
+      "T053",
+      "T054"
+    ],
+    "paths": [
+      "apps/platform-api/modules/gateway",
+      "packages/providers"
+    ],
+    "implementation": [
+      "客户端使用平台会话调用网关，服务端校验渠道、余额/预算、限流并持有上游密钥",
+      "转发流式事件、取消及准确的 usage，把真实请求与价格版本送入账本",
+      "配置重试与可见的备用路由，处理结果未知和对账；限制请求日志保存范围"
+    ],
+    "acceptance": [
+      "两个真实渠道完成流式调用、工具结果和费用结算",
+      "上游超时/部分输出后断流/重复回调的费用状态准确，重试不盲重放",
+      "客户端拿不到上游密钥，服务端无需上传完整项目即可使用"
+    ],
+    "boundary": "不将供应商未返回用量的调用标成已精确结算；不跨渠道静默切换模型或数据发送对象。",
+    "status": "implemented",
+    "requirements": [
+      "SERVER-05",
+      "SERVER-08",
+      "SERVER-09",
+      "SERVER-10",
+      "MODEL-09",
+      "USAGE-01",
+      "USAGE-02",
+      "USAGE-04"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T055.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T055.md",
+    "reportFile": "docs/coding/reports/T055.md"
+  },
+  "otherTaskRecordsUnchanged": true,
+  "goalResumed": true,
+  "resumedGoalTurn": 1,
+  "consecutiveBlockedObservations": 1,
+  "blockedAuditThresholdMet": false,
+  "actualProgress": "Located configuration provenance; Responses verification, declared-price preflight, safe local credential input and reproducible draft added and verified",
+  "targetedChecks": {
+    "lint": "passed",
+    "nodeTests": 12,
+    "passed": 12,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "preservedBaselineVerification": {
+    "path": "artifacts/evidence/T055/verification.json",
+    "nodeTests": 73,
+    "portalGroups": 3,
+    "artifactsMatching": 88
+  },
+  "productBuildArtifactsChanged": false,
+  "supplierVerification": "not_run",
+  "nativeDesktopVerification": "not_run",
+  "realModelRequests": 0,
+  "priceVerified": true,
+  "capabilitiesCurrentlyConfirmed": false,
+  "goalAchieved": false,
+  "releaseReady": false,
+  "probes": [
+    {
+      "mode": "version",
+      "code": 2147483651,
+      "signal": null,
+      "output": "\r\n"
+    },
+    {
+      "mode": "node",
+      "code": 0,
+      "signal": null,
+      "output": "v24.21.0\r\n"
+    }
+  ],
+  "hashes": [
+    {
+      "path": "tooling/gateway-verification-input.mjs",
+      "sha256": "f7185a7836890e26d2e078cfe0a4ab6f82a4f50fbf1b75801a29feb550da5eb0"
+    },
+    {
+      "path": "tooling/verify-gateway-external.mjs",
+      "sha256": "fd4aff6f0a71b1d83fba4e392255123577d6fc9dba42bb7bbc059c386e7da901"
+    },
+    {
+      "path": "tooling/verify-gateway.mjs",
+      "sha256": "7b804b2c2f5429fd219eb0f4b04a8fa29bf857680df0af6ccb8fcaa372de827b"
+    },
+    {
+      "path": "tests/contracts/gateway-verification.test.mjs",
+      "sha256": "a907b84cc3c6487baf2bc7f4c4b042185096bf4796531288649e9e36fbe35fbf"
+    },
+    {
+      "path": "tests/fixtures/gateway.mjs",
+      "sha256": "11004c792d8662ec431cdf691d0e7c7d236d71a1d2651436a83a6ee1146a3d16"
+    },
+    {
+      "path": "tests/integration/billing/gateway.test.mjs",
+      "sha256": "a7a2c8f75af451de3b503b0f8d72f2c6c9b35c8725886f2847d2fa6dc29f4efa"
+    },
+    {
+      "path": "docs/architecture/platform-gateway-v1.md",
+      "sha256": "1c41b55b4a12db58007d8add1cf034fdb4c5d9fc625dd9049ffe5022d718dde8"
+    },
+    {
+      "path": "docs/coding/reports/T055.md",
+      "sha256": "9e5da9497eaed13ef8d319883c862ff893f966c7519f53037e041f9a98093937"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "3dd682d408abc933af683eca5802af56d1b1d59aab023275e74aac76a2301561"
+    },
+    {
+      "path": "artifacts/evidence/T055/authorized-channels.draft.json",
+      "sha256": "fa5a77884e3d6de6af2f8bc46a71e9b310fea1a6284c9783f96dc73ab6109432"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/config-location.json",
+      "sha256": "e7fcfba52dcf887590f64bf4ab35d0017d8fc8b2ac93757ee86646c6815792d5"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/native-probe.json",
+      "sha256": "eff7a17fe4be52bacc393a9bc31b9135e202d1346fbcf37b3c7b68ec2e248d98"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/tests.log",
+      "sha256": "3bcf1ccb80b2419ccc8b049f896714b17b83e6895b4aeae833266e61cd4a775d"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/tests-attempt-2.log",
+      "sha256": "4577ebf214a38a0b2a6ed53c7509ac0059c18bb49fd85e4a17b350732d1cf58c"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/tests-attempt-3.log",
+      "sha256": "e0ba29dfb9db63939ab4d94474a6efcf55ed0a4ff0868c2c7956b869696de06c"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/draft-preflight-attempt-2.log",
+      "sha256": "2309ea2af55d4c4f4a7627310c4a2a085ad6cce31f8022127c8101b5c3bf6d3b"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/attempt-3/gateway-tests.json",
+      "sha256": "8bdb40d85083def9483a7655b898e0fbb5ea138b6f93c92f6ec6f242e28f25c9"
+    },
+    {
+      "path": "artifacts/evidence/T055/authorized-channels.official.json",
+      "sha256": "1a283ae66aeff5d1a1b4fa4c322b32099fce84838106ca837f5ebc7090155f70"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/official-price-verification.json",
+      "sha256": "63c7853f7ccd1fa19b5c95b61ec8dd1fa7b9c0f3a3bf9d7e149063e6a39d480d"
+    },
+    {
+      "path": "artifacts/evidence/T055/config-recovery/official-anthropic/official-verification.json",
+      "sha256": "bb6febd311b031a37f5ede7ec4cbe065a3db065c78ede033139c656a670cbcaa"
+    },
+    {
+      "path": "artifacts/evidence/T055/external/2026-10-14T10-26-15.903Z/gateway-external.json",
+      "sha256": "c03b274adf7686265a9ef89011878d1ccb7d1f10bccead2a691939a26c212e02"
+    }
+  ],
+  "currentConfig": "artifacts/evidence/T055/authorized-channels.official.json",
+  "capabilityDeclarationSource": "T016 actual two-endpoint tool roundtrip",
+  "priceArithmeticChecks": {
+    "passed": 5,
+    "failed": 0
+  },
+  "remainingRequiredInputs": [
+    "Heju credential through local hidden terminal input",
+    "Working pinned native Electron desktop with actual UI/IPC acceptance"
+  ],
+  "authorizedSupplierConfigPresent": true,
+  "currentProcessCredentialConfigured": false,
+  "inheritedNewExternalFailure": "T053 official documentation export unavailable or response type changed; manual page verification does not revalidate synchronizer",
+  "nativeProbeEvidence": "artifacts/evidence/T055/config-recovery/native-probe.json",
+  "noLiveRequests": true,
+  "currentLocalTerminalCheck": {
+    "result": "passed for input hiding and cancellation",
+    "evidence": "artifacts/evidence/T055/external/2026-10-14T10-26-15.903Z/gateway-external.json",
+    "supplierAcceptance": "not_run"
+  }
+}

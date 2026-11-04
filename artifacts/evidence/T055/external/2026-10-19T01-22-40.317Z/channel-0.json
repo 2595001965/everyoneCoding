@@ -1,0 +1,277 @@
+{
+  "endpoint": "openai-responses",
+  "calls": [
+    {
+      "logicalRequestId": "21d8410e-79fc-42ca-bb1e-79a0fe4f9c82",
+      "attemptId": "f35899c2-4169-41fb-8fa8-fa0bcbaf7af3",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "844e28ad-34db-446f-bd9b-ef469449399e",
+              "modelId": "gpt-6-luna",
+              "endpointType": "openai-responses",
+              "configVersion": 2
+            },
+            "address": "https://www.hejuapi.com/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "20ddcc92-801f-4d95-b59d-f9f0f5e52216",
+              "version": 1,
+              "source": "User declares Heju uses official OpenAI Standard/global text pricing. https://developers.openai.com/api/docs/models/gpt-6-luna ; verified 2026-10-14T10:25:00.940Z"
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 113,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "c3c750e8-1907-4982-8a83-44fb4383c086",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "c3c750e8-1907-4982-8a83-44fb4383c086",
+            "state": "sending",
+            "httpStatus": 200,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "attempt",
+          "metadata": {
+            "id": "c3c750e8-1907-4982-8a83-44fb4383c086",
+            "state": "unknown",
+            "httpStatus": 200,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "error",
+          "metadata": {
+            "category": "protocol-or-stream",
+            "remoteResult": "unknown",
+            "automaticRetry": false,
+            "failureCode": "MISSING_CREATED"
+          }
+        },
+        {
+          "sequence": 7,
+          "kind": "settlement",
+          "metadata": {
+            "status": "reconciling"
+          }
+        },
+        {
+          "sequence": 8,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "unknown",
+        "text": "",
+        "refusal": "",
+        "tools": [],
+        "responseContext": [],
+        "usage": {
+          "status": "unknown"
+        },
+        "reason": "protocol-or-stream；保留部分输出和已收到用量；核对请求 ID，未自动重试"
+      },
+      "settlement": {
+        "status": "reconciling"
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "reconciling",
+        "price": {
+          "schemaVersion": 1,
+          "id": "20ddcc92-801f-4d95-b59d-f9f0f5e52216",
+          "model": {
+            "providerId": "844e28ad-34db-446f-bd9b-ef469449399e",
+            "modelId": "gpt-6-luna",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-19T01:22:58.601Z",
+          "publishedAt": "2026-10-19T01:22:58.602Z",
+          "source": "User declares Heju uses official OpenAI Standard/global text pricing. https://developers.openai.com/api/docs/models/gpt-6-luna ; verified 2026-10-14T10:25:00.940Z",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.10"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.50"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.01"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.125"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "billing": {
+              "schemaVersion": 1,
+              "rounding": {
+                "decimalPlaces": 12,
+                "mode": "half-up"
+              },
+              "tokenMultiplier": "1",
+              "contextBands": [
+                {
+                  "aboveInputTokens": 272000,
+                  "rates": {
+                    "input": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.20"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "output": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.75"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheRead": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.02"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheWrite": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.25"
+                        }
+                      ],
+                      "mode": "graduated"
+                    }
+                  }
+                }
+              ],
+              "extras": []
+            }
+          }
+        },
+        "usage": null,
+        "quote": null,
+        "usageHash": null
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "21d8410e-79fc-42ca-bb1e-79a0fe4f9c82",
+        "attemptId": "f35899c2-4169-41fb-8fa8-fa0bcbaf7af3",
+        "model": {
+          "modelId": "gpt-6-luna",
+          "providerId": "844e28ad-34db-446f-bd9b-ef469449399e",
+          "endpointType": "openai-responses",
+          "configVersion": 2
+        },
+        "state": "reconciling",
+        "fallback": false,
+        "upstreamRequestId": null,
+        "createdAt": "2026-10-19T01:22:58.766Z",
+        "deadline": "2026-10-19T01:25:58.746Z",
+        "upstreamReference": null,
+        "usage": null,
+        "attempts": [
+          {
+            "id": "c3c750e8-1907-4982-8a83-44fb4383c086",
+            "state": "unknown",
+            "http_status": 200,
+            "upstream_id": null,
+            "response_id": null
+          }
+        ],
+        "settlement": {
+          "status": "reconciling",
+          "charged": null,
+          "priceId": "20ddcc92-801f-4d95-b59d-f9f0f5e52216"
+        }
+      }
+    }
+  ]
+}

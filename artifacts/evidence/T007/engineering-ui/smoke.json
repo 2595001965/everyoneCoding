@@ -1,0 +1,203 @@
+{
+  "recordedAt": "2026-10-13T01:46:54.105Z",
+  "result": "passed",
+  "checks": [
+    {
+      "name": "desktop-window-worker-ipc",
+      "result": "passed",
+      "report": {
+        "schemaVersion": 1,
+        "service": "desktop",
+        "checkedAt": "2026-10-13T01:46:39.626Z",
+        "readiness": "ready",
+        "checks": [
+          {
+            "name": "本地后台",
+            "status": "passed",
+            "detail": "Node 24.21.0 · win32/x64 · 独立诊断线程"
+          },
+          {
+            "name": "桌面运行时",
+            "status": "passed",
+            "detail": "Electron 44.7.0 · Chromium 152.0.7977.130"
+          }
+        ]
+      },
+      "renderer": {
+        "require": "undefined",
+        "process": "undefined",
+        "keys": [
+          "health",
+          "inspect",
+          "storage",
+          "runtime",
+          "selectRuntimeDirectory",
+          "subscribeRuntime",
+          "workbench",
+          "projects",
+          "design",
+          "web",
+          "changes",
+          "preview",
+          "sourceImport",
+          "documents",
+          "memory",
+          "providers",
+          "git",
+          "trashProject",
+          "projectHelp",
+          "subscribePreview"
+        ]
+      },
+      "preferences": {
+        "nodeIntegration": false,
+        "contextIsolation": true,
+        "sandbox": true,
+        "webSecurity": true
+      },
+      "foreignSenderRejected": true,
+      "screenshot": "desktop.png"
+    },
+    {
+      "name": "desktop-ipc-outage-ui",
+      "result": "passed",
+      "screenshot": "desktop-failure.png"
+    },
+    {
+      "name": "platform-real-http",
+      "result": "passed",
+      "livenessStatus": 200,
+      "readinessStatus": 503,
+      "body": {
+        "schemaVersion": 1,
+        "service": "platform-api",
+        "checkedAt": "2026-10-13T01:46:42.036Z",
+        "readiness": "unavailable",
+        "checks": [
+          {
+            "name": "PostgreSQL",
+            "status": "unavailable",
+            "detail": "未配置 PLATFORM_DATABASE_URL。请注入已授权测试库连接后重启服务。"
+          }
+        ]
+      }
+    },
+    {
+      "name": "portal-real-http-unavailable-disconnection-cancellation-retry",
+      "result": "passed",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
+      "screenshots": [
+        "portal-unavailable.png",
+        "portal-disconnected.png"
+      ]
+    }
+  ],
+  "healthNetwork": [
+    {
+      "at": "2026-10-13T01:46:53.238Z",
+      "status": 503,
+      "body": {
+        "schemaVersion": 1,
+        "service": "platform-api",
+        "checkedAt": "2026-10-13T01:46:53.220Z",
+        "readiness": "unavailable",
+        "checks": [
+          {
+            "name": "PostgreSQL",
+            "status": "unavailable",
+            "detail": "未配置 PLATFORM_DATABASE_URL。请注入已授权测试库连接后重启服务。"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-10-13T01:46:53.358Z",
+      "requestFailure": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-10-13T01:46:53.414Z",
+      "status": 503,
+      "body": {
+        "schemaVersion": 1,
+        "service": "platform-api",
+        "checkedAt": "2026-10-13T01:46:53.404Z",
+        "readiness": "unavailable",
+        "checks": [
+          {
+            "name": "PostgreSQL",
+            "status": "unavailable",
+            "detail": "未配置 PLATFORM_DATABASE_URL。请注入已授权测试库连接后重启服务。"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-10-13T01:46:53.540Z",
+      "requestFailure": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-10-13T01:46:53.541Z",
+      "status": 502,
+      "body": "unreadable-or-cancelled"
+    },
+    {
+      "at": "2026-10-13T01:46:53.732Z",
+      "status": 503,
+      "body": {
+        "schemaVersion": 1,
+        "service": "platform-api",
+        "checkedAt": "2026-10-13T01:46:53.682Z",
+        "readiness": "unavailable",
+        "checks": [
+          {
+            "name": "PostgreSQL",
+            "status": "unavailable",
+            "detail": "未配置 PLATFORM_DATABASE_URL。请注入已授权测试库连接后重启服务。"
+          }
+        ]
+      }
+    }
+  ],
+  "endpointRequests": [
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:42.026Z",
+      "url": "/health/live"
+    },
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:42.036Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:53.133Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:53.220Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:53.316Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "initial",
+      "at": "2026-10-13T01:46:53.404Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "recovered",
+      "at": "2026-10-13T01:46:53.631Z",
+      "url": "/health/ready"
+    },
+    {
+      "server": "recovered",
+      "at": "2026-10-13T01:46:53.682Z",
+      "url": "/health/ready"
+    }
+  ]
+}

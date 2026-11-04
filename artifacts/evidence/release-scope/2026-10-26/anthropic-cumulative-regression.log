@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: Anthropic external acceptance requires a fresh post-tool receipt and truthful cache usage
+ok 1 - Anthropic external acceptance requires a fresh post-tool receipt and truthful cache usage
+  ---
+  duration_ms: 5631.8889
+  type: 'test'
+  ...
+# Subtest: message_delta input/cache counters can grow cumulatively without summing or accepting decreases
+ok 2 - message_delta input/cache counters can grow cumulatively without summing or accepting decreases
+  ---
+  duration_ms: 9.9773
+  type: 'test'
+  ...
+# Subtest: Messages wire headers, byte split UTF-8 and interleaved text/multiple tool blocks preserve order and IDs
+ok 3 - Messages wire headers, byte split UTF-8 and interleaved text/multiple tool blocks preserve order and IDs
+  ---
+  duration_ms: 425.6923
+  type: 'test'
+  ...
+# Subtest: explicit user tool_result roundtrip retains complete assistant content; wrong pairing/order rejected
+ok 4 - explicit user tool_result roundtrip retains complete assistant content; wrong pairing/order rejected
+  ---
+  duration_ms: 281.8936
+  type: 'test'
+  ...
+# Subtest: ordinary/cache creation/cache read are disjoint; output deltas cumulative, raw extensions/TTL retained; missing stays unknown
+ok 5 - ordinary/cache creation/cache read are disjoint; output deltas cumulative, raw extensions/TTL retained; missing stays unknown
+  ---
+  duration_ms: 245.4559
+  type: 'test'
+  ...
+# Subtest: EOF, SSE error, invalid JSON, invalid lifecycle, wrong type and invalid UTF-8 cannot manufacture a completed tool reply
+ok 6 - EOF, SSE error, invalid JSON, invalid lifecycle, wrong type and invalid UTF-8 cannot manufacture a completed tool reply
+  ---
+  duration_ms: 393.9384
+  type: 'test'
+  ...
+# Subtest: explicit truncation/refusal/pause keeps partial text/usage; unknown extension event reported without changing completion
+ok 7 - explicit truncation/refusal/pause keeps partial text/usage; unknown extension event reported without changing completion
+  ---
+  duration_ms: 541.6812
+  type: 'test'
+  ...
+# Subtest: only explicit HTTP429 rejection can retry; SSE overload/529/gateway/partial stream are never replayed
+ok 8 - only explicit HTTP429 rejection can retry; SSE overload/529/gateway/partial stream are never replayed
+  ---
+  duration_ms: 231.8079
+  type: 'test'
+  ...
+# Subtest: cancel before/during HTTP, timeout, authentication and redirect are truthful and do not expose error body
+ok 9 - cancel before/during HTTP, timeout, authentication and redirect are truthful and do not expose error body
+  ---
+  duration_ms: 343.8837
+  type: 'test'
+  ...
+# Subtest: capability/configuration/input checks and failed durable intent refuse network; no unknown capability is silently verified
+ok 10 - capability/configuration/input checks and failed durable intent refuse network; no unknown capability is silently verified
+  ---
+  duration_ms: 110.3098
+  type: 'test'
+  ...
+# Subtest: split/quoted credential echoes in text/tool input/usage are rejected or redacted before persistent/UI output
+ok 11 - split/quoted credential echoes in text/tool input/usage are rejected or redacted before persistent/UI output
+  ---
+  duration_ms: 358.5485
+  type: 'test'
+  ...
+# Subtest: a tool JSON Schema property called cache_control is ordinary data and does not require cache support
+ok 12 - a tool JSON Schema property called cache_control is ordinary data and does not require cache support
+  ---
+  duration_ms: 206.9093
+  type: 'test'
+  ...
+# Subtest: text capacity exceeded at block start or delta keeps the last bounded text and never returns executable tools
+ok 13 - text capacity exceeded at block start or delta keeps the last bounded text and never returns executable tools
+  ---
+  duration_ms: 350.7619
+  type: 'test'
+  ...
+# Subtest: partial cache TTL counts cannot exceed their total; invalid updates preserve the last validated usage
+ok 14 - partial cache TTL counts cannot exceed their total; invalid updates preserve the last validated usage
+  ---
+  duration_ms: 334.1521
+  type: 'test'
+  ...
+# Subtest: OpenAI cache read/write/reasoning and Anthropic TTL are disjoint, raw retained
+ok 15 - OpenAI cache read/write/reasoning and Anthropic TTL are disjoint, raw retained
+  ---
+  duration_ms: 19.6245
+  type: 'test'
+  ...
+# Subtest: missing usage, missing subsets, zero input, unknown budget and one-token timing
+ok 16 - missing usage, missing subsets, zero input, unknown budget and one-token timing
+  ---
+  duration_ms: 15.3806
+  type: 'test'
+  ...
+# Subtest: timing starts at first output and rolling rate stalls; authoritative final calibrates estimate
+ok 17 - timing starts at first output and rolling rate stalls; authoritative final calibrates estimate
+  ---
+  duration_ms: 9.0124
+  type: 'test'
+  ...
+# Subtest: retry/cancel totals count real attempts; repeated upstream IDs once; weighted cache ratio
+ok 18 - retry/cancel totals count real attempts; repeated upstream IDs once; weighted cache ratio
+  ---
+  duration_ms: 12.7594
+  type: 'test'
+  ...
+# Subtest: parent/child sessions roll up leaf requests once and exclude historical imports
+ok 19 - parent/child sessions roll up leaf requests once and exclude historical imports
+  ---
+  duration_ms: 11.0069
+  type: 'test'
+  ...
+# Subtest: SQLite reconciliation is idempotent, persists raw, rejects scope/collision, resists stale writers
+ok 20 - SQLite reconciliation is idempotent, persists raw, rejects scope/collision, resists stale writers
+  ---
+  duration_ms: 129.98
+  type: 'test'
+  ...
+# Subtest: actual HTTP/SSE adapter records convert Chat/Responses duplicate events without double counting
+ok 21 - actual HTTP/SSE adapter records convert Chat/Responses duplicate events without double counting
+  ---
+  duration_ms: 303.9194
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10982.9192

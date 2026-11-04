@@ -1,0 +1,169 @@
+{
+  "checks": [
+    {
+      "name": "two-pages-real-ChangeSet-joint-process-idempotence-undo-isolated-products-and-request-cost-dedup",
+      "result": "passed",
+      "changeId": "335a792d-c75c-464e-ad1e-daa4f4029058",
+      "requests": 4,
+      "usage": {
+        "requests": 4,
+        "excludedHistorical": 0,
+        "duplicates": 0,
+        "totalInput": {
+          "measurement": {
+            "status": "actual",
+            "value": 48,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 48,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "totalOutput": {
+          "measurement": {
+            "status": "actual",
+            "value": 32,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 32,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "ordinaryInput": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "ordinaryOutput": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "cacheRead": {
+          "measurement": {
+            "status": "actual",
+            "value": 16,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 16,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "cacheWrite": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "reasoning": {
+          "measurement": {
+            "status": "unknown",
+            "reason": "缺少分项；已知小计另列"
+          },
+          "knownSubtotal": 0,
+          "unknownCount": 4,
+          "estimatedCount": 0
+        },
+        "total": {
+          "measurement": {
+            "status": "actual",
+            "value": 80,
+            "source": "不重复的分项合计"
+          },
+          "knownSubtotal": 80,
+          "unknownCount": 0,
+          "estimatedCount": 0
+        },
+        "cacheRate": {
+          "status": "actual",
+          "value": 0.3333333333333333,
+          "source": "Σ缓存读取 / Σ全部输入；不平均百分比"
+        },
+        "issues": []
+      },
+      "calls": 4
+    },
+    {
+      "name": "cross-file-TS-interface-dependency-conflict-and-individual-pass-joint-exit9-needs-repair",
+      "result": "passed",
+      "conflicts": [
+        {
+          "key": "interface:POST:/items",
+          "kind": "interface",
+          "owners": [
+            "b423e1a5-65b3-4fe1-a17f-5413d27b82f6",
+            "0c59f4bf-fd16-4520-b5c7-5ffc0dcf514f"
+          ],
+          "evidence": "page-0.mjs · AST调用 POST /items\nserver.ts · 路由/TS符号或保守模块依赖 POST /items",
+          "suggestion": "停止合并；核对各方产物，明确选用/人工合成并执行联合行为与回归验证"
+        }
+      ],
+      "phase": "recovered",
+      "validations": [
+        {
+          "name": "schema-and-baseline",
+          "result": "passed",
+          "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+        },
+        {
+          "name": "project-runtime-validation",
+          "result": "failed",
+          "evidence": "Runtime job cf4b531d-280b-4516-a21c-ce9131ea5d2a；读取持久步骤、退出码和事件",
+          "reason": "真实验证失败、取消或结果未知；查看项目后台任务日志"
+        }
+      ]
+    },
+    {
+      "name": "same-memory-and-document-CAS-explicit-choice-no-silent-overwrite",
+      "result": "passed",
+      "conflicts": [
+        "entity:memory:69647805-f058-4474-a470-e2521c1ceee9",
+        "entity:document:67228922-be16-4362-b4dc-47c57d5c77b3"
+      ]
+    },
+    {
+      "name": "distinct-memory-UUID-semantic-duplicate-explicit-dedup",
+      "result": "passed",
+      "conflict": "duplicate-memory:2a2633a56afc707f8c25b0369422b273a0ef476af37146aafa78fd1c80729ffc"
+    },
+    {
+      "name": "source-full-manifest-foreign-scope-provenance-and-artifact-preservation",
+      "result": "passed",
+      "id": "898706f4-c1ca-4834-8352-31d4a531fad8",
+      "retained": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-w0BqHo\\storage\\git-conflicts\\isolations\\54645210-6a77-4ab0-9cbb-71338cd004a5\\36959344-4d6e-4853-88bd-05fa38f0caaf\\4abdccfa-a04e-4fe7-a149-8e21db4be984"
+    },
+    {
+      "name": "real-validation-cancel-rollback-no-artifact-loss",
+      "result": "passed",
+      "phase": "recovered"
+    },
+    {
+      "name": "real-validation-extra-source-rollback-no-artifact-loss",
+      "result": "passed",
+      "phase": "recovered"
+    },
+    {
+      "name": "actual-subprocess-exit73-file:0-durable-recovery-idempotent",
+      "result": "passed",
+      "status": 73,
+      "state": "recovered"
+    },
+    {
+      "name": "actual-subprocess-exit73-after-commit-durable-recovery-idempotent",
+      "result": "passed",
+      "status": 73,
+      "state": "verified"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+✔ all stable entities and examples survive JSON roundtrip without filling absent fields (12.3073ms)
+✔ bad payloads, impossible dates, undefined and unsafe non-JSON data have bounded explicit errors (2.9689ms)
+✔ renaming changes version while identity and all annotation references remain stable (0.3397ms)
+✔ feature-page links are many-to-many and enforce typed identity/project boundaries (0.5411ms)
+✔ Provider/Model composite identity distinguishes same names and retains configuration snapshots (0.177ms)
+✔ compatibility rejects major versions, new required features and unknown fields; minor extensions stay data (0.2591ms)
+✔ source, capabilities and runtime instances cannot imply reliable editing from line numbers or rendering (0.4096ms)
+✔ job events preserve sequence and correlation and reject conflicting identities (0.4949ms)
+✔ real worker consumes canonical contracts and rejects a response for another request (35.7406ms)
+✔ window preferences preserve independent project layouts through queued atomic writes and actual reopen (22.6989ms)
+✔ corrupt preferences stay byte-for-byte intact and write failures do not invent persisted layouts (7.2254ms)
+✔ real HTTP contract boundary returns correlated validation, explicit 400 and no persistence (151.1061ms)
+✔ diagnostic contract rejects future versions, missing checks and false readiness (4.3288ms)
+✔ real HTTP liveness runs, missing database stays 503 and business domain stays separate (133.6529ms)
+✔ unreachable PostgreSQL is failed and credentials are not echoed (17.4816ms)
+✔ real argv preserves Chinese/space/quotes/backslashes/metacharacters; streams, durations and resources are persisted; environment credentials excluded (4347.19ms)
+✔ nonzero exit halts later steps and preserves stderr/exit code (3288.3356ms)
+✔ timeout and explicit cancellation kill real descendants and preserve final logs (7296.4137ms)
+✔ directory junction escape, unauthorized tools, expired and changed grants, scope and missing/extra fields are rejected before launch (198.6812ms)
+✔ duplicate submission, repeated subscription and durable replay never repeat a completed job (3913.1735ms)
+✔ real runtime host crash: process tree stops; three recovery classes persist; safe resume skips accepted steps and remote/manual never auto-retry (21862.0103ms)
+✔ bounded logs redact known credential patterns across chunks and keep state/results when output floods (3690.203ms)
+✔ project create/open/rename/archive/remove/reopen preserve real files, stable ID, config and isolated versions (111.168ms)
+✔ real read-only multi-application inspection, non Git, unknown manifest, no install scripts and project missing requirements (1383.4831ms)
+✔ real backend/frontend startup dependencies, HTTP data, durable logs, repeated authorization and process-tree stop (3121.1177ms)
+✔ actual port conflict and changed/forged plans prevent all launches (955.823ms)
+✔ frontend nonzero startup fails the combination, identifies stderr and cleans backend plus descendants (5325.5396ms)
+✖ health timeout and post-start service exit both terminate the actual combination (21234.1723ms)
+✔ v3 database upgrade is transactional and keeps original data and migration recovery copy (120.3619ms)
+✔ real SQLite restart preserves all objects, historical relations and paths; atomic failures rollback (186.2875ms)
+✔ two identities and two projects each isolate get/list/search/history/snapshots/paths, reject absent scope and reference leakage (245.2948ms)
+✔ optimistic writers use actual independent connections; archived and restored versions never overwrite history (164.0305ms)
+✔ scoped snapshots restore related objects and paths atomically; preserve new versions and other scopes (183.0576ms)
+✔ migration exception and actual abrupt process exit keep old data and validated pre-migration copies; applied migrations execute once (353.9131ms)
+✔ future/unrecognized formats are refused; corrupt applied migration metadata and secrets do not silently persist (178.081ms)
+✔ real storage service checks active scope, payload, request correlation and restores failed operations without mock data (83.1556ms)
+✔ all 17 core kinds and long-term memory persist through the shared contract without turning unknown usage into zero (142.0491ms)
+✔ actual process crash preserves committed autosave and rolls back a later uncommitted write; maximum valid body roundtrips in snapshot (590.8678ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 37
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80849.4394
+
+✖ failing tests:
+
+test at tests\runtime\projects.test.mjs:84:1
+✖ health timeout and post-start service exit both terminate the actual combination (21234.1723ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /退出码 17/. Input:
+  
+  '前端 连续三次健康检查失败；查看日志后重新检查配置；组合进程已清理。读取对应服务日志，修复后重新检查并授权。'
+  
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/projects.test.mjs:88:153)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '前端 连续三次健康检查失败；查看日志后重新检查配置；组合进程已清理。读取对应服务日志，修复后重新检查并授权。',
+    expected: /退出码 17/,
+    operator: 'match',
+    diff: 'simple'
+  }

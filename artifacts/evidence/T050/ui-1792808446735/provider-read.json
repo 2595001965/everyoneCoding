@@ -1,0 +1,101 @@
+{
+  "commandId": "0e5e49b8-9b2a-486e-81d9-d6fdc4864d2d",
+  "correlation": {
+    "requestId": "a0491144-457e-4222-8edc-3591b8b4b5b8"
+  },
+  "ok": true,
+  "value": {
+    "schemaVersion": 1,
+    "view": {
+      "schemaVersion": 1,
+      "scope": {
+        "identityId": "29387b43-83e5-4ef0-a1ef-e92cfc3165b5",
+        "projectId": "d53ff0bd-e76b-4365-82da-972fe958957f"
+      },
+      "providers": [
+        {
+          "schemaVersion": 1,
+          "ref": {
+            "identityId": "29387b43-83e5-4ef0-a1ef-e92cfc3165b5",
+            "projectId": null,
+            "stableId": "43c1fcb4-f75f-4903-8a05-f7497750f592",
+            "version": 1,
+            "kind": "provider"
+          },
+          "name": "并发协议验收（非真实模型）",
+          "source": "direct",
+          "endpointTypes": [
+            "openai-chat"
+          ],
+          "configVersion": 1,
+          "settings": {
+            "schemaVersion": 1,
+            "baseUrl": "http://127.0.0.1:49678/v1",
+            "authentication": "none",
+            "timeoutMs": 120000,
+            "retries": 0,
+            "parameters": {
+              "maxOutputTokens": 1024
+            }
+          }
+        }
+      ],
+      "models": [
+        {
+          "schemaVersion": 1,
+          "ref": {
+            "identityId": "29387b43-83e5-4ef0-a1ef-e92cfc3165b5",
+            "projectId": null,
+            "stableId": "a6866125-a35b-4f41-b132-ab1256b7eb8f",
+            "version": 1,
+            "kind": "model"
+          },
+          "name": "fixture-model",
+          "model": {
+            "providerId": "43c1fcb4-f75f-4903-8a05-f7497750f592",
+            "modelId": "fixture-model",
+            "endpointType": "openai-chat",
+            "configVersion": 1
+          },
+          "contextLimit": {
+            "status": "unknown",
+            "reason": "不是外部模型验收"
+          },
+          "settings": {
+            "schemaVersion": 1,
+            "capabilities": {
+              "streaming": "supported",
+              "tools": "supported",
+              "usage": "supported",
+              "cache": "unknown",
+              "source": "user-declared"
+            },
+            "outputLimit": {
+              "status": "unknown",
+              "reason": "未声明输出上限"
+            },
+            "requestsPerMinute": {
+              "status": "unknown",
+              "reason": "未声明请求限额"
+            },
+            "tokensPerMinute": {
+              "status": "unknown",
+              "reason": "未声明 Token 限额"
+            },
+            "budget": {
+              "status": "unknown",
+              "reason": "未设置预算；此元数据不代替账本或预算执行"
+            }
+          }
+        }
+      ],
+      "userVersion": 1,
+      "projectVersion": 1,
+      "remote": {
+        "schemaVersion": 1,
+        "state": "not-configured"
+      }
+    },
+    "vaultAvailable": true
+  }
+}

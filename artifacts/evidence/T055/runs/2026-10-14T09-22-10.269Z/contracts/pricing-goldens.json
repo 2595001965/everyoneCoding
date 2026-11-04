@@ -1,0 +1,1529 @@
+{
+  "recordedAt": "2026-10-14T09:23:33.503Z",
+  "goldens": [
+    {
+      "name": "no-cache",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "fd6308c8-2a21-48f7-ba04-14031cab5248",
+        "scope": {
+          "identityId": "c15fa5cb-3051-4dd2-8e6f-7931343d21a8",
+          "projectId": null
+        },
+        "attemptId": "25460b91-8c41-437f-89b8-8fa62bcb9301",
+        "logicalRequestId": "e856d096-3be8-451b-adbe-09c1e178825d",
+        "upstreamRequestId": "fixture-25460b91-8c41-437f-89b8-8fa62bcb9301",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.360Z",
+        "computedAt": "2026-10-14T09:23:33.365Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "c3e983d0-ae69-428a-8f29-c23bb80a756e",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "15"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3.75"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "cacheWriteTtl": {
+                  "fiveMinutes": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "3.75"
+                      }
+                    ],
+                    "mode": "graduated"
+                  },
+                  "oneHour": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "6"
+                      }
+                    ],
+                    "mode": "graduated"
+                  }
+                },
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "6",
+          "currency": "USD"
+        },
+        "knownSubtotal": "6",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 1000000,
+            "unitQuantity": 1000000,
+            "rate": "3",
+            "from": 0,
+            "to": 1000000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "3",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 200000,
+            "unitQuantity": 1000000,
+            "rate": "15",
+            "from": 0,
+            "to": 200000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "3",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "mixed-ttl",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "a7009d65-d31a-4ce4-92bd-6252123dfc2c",
+        "scope": {
+          "identityId": "abb4feb0-8410-4930-88d4-4475c2ccbecf",
+          "projectId": null
+        },
+        "attemptId": "ac2bd422-2386-4193-8031-c07777b4a56c",
+        "logicalRequestId": "f2f42154-6688-49c9-ae89-948451b8c73d",
+        "upstreamRequestId": "fixture-ac2bd422-2386-4193-8031-c07777b4a56c",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.367Z",
+        "computedAt": "2026-10-14T09:23:33.367Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "aca318e6-bf7e-49f1-9b0b-6a22cb07fe22",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "15"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3.75"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "cacheWriteTtl": {
+                  "fiveMinutes": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "3.75"
+                      }
+                    ],
+                    "mode": "graduated"
+                  },
+                  "oneHour": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "6"
+                      }
+                    ],
+                    "mode": "graduated"
+                  }
+                },
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "1.185",
+          "currency": "USD"
+        },
+        "knownSubtotal": "1.185",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 100000,
+            "unitQuantity": 1000000,
+            "rate": "3",
+            "from": 0,
+            "to": 100000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "10"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.3",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 10000,
+            "unitQuantity": 1000000,
+            "rate": "15",
+            "from": 0,
+            "to": 10000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "20"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.15",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 200000,
+            "unitQuantity": 1000000,
+            "rate": "0.3",
+            "from": 0,
+            "to": 200000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "50"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.06",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write-5m",
+            "quantity": 100000,
+            "unitQuantity": 1000000,
+            "rate": "3.75",
+            "from": 0,
+            "to": 100000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "8"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.375",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write-1h",
+            "quantity": 50000,
+            "unitQuantity": 1000000,
+            "rate": "6",
+            "from": 0,
+            "to": 50000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "10"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.3",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "graduated-threshold",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "c3bcfea6-fe03-4a99-8d66-c1eea85d6799",
+        "scope": {
+          "identityId": "1d448450-c01d-4188-bf20-8dcd0f5db1fd",
+          "projectId": null
+        },
+        "attemptId": "9e723ebd-1dfe-4bad-a2bd-62ef971aff06",
+        "logicalRequestId": "476e956d-4ab9-40ba-9259-a9103322c4b6",
+        "upstreamRequestId": "fixture-9e723ebd-1dfe-4bad-a2bd-62ef971aff06",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.368Z",
+        "computedAt": "2026-10-14T09:23:33.368Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "ea5ed2d0-6360-47d8-b64d-ebd47045175a",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "1"
+                  },
+                  {
+                    "fromTokens": 200000,
+                    "amount": "2"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "15"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3.75"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "cacheWriteTtl": {
+                  "fiveMinutes": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "3.75"
+                      }
+                    ],
+                    "mode": "graduated"
+                  },
+                  "oneHour": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "6"
+                      }
+                    ],
+                    "mode": "graduated"
+                  }
+                },
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "0.200002",
+          "currency": "USD"
+        },
+        "knownSubtotal": "0.200002",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 200000,
+            "unitQuantity": 1000000,
+            "rate": "1",
+            "from": 0,
+            "to": 200000,
+            "exact": {
+              "numerator": "1",
+              "denominator": "5"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.2",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "input",
+            "quantity": 1,
+            "unitQuantity": 1000000,
+            "rate": "2",
+            "from": 200000,
+            "to": 200001,
+            "exact": {
+              "numerator": "1",
+              "denominator": "500000"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.000002",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "context-200000",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "cfc63bef-2bff-4800-9fd2-a3c3f672bf66",
+        "scope": {
+          "identityId": "0a048bd8-b6d3-4383-8881-f2e68427dc7f",
+          "projectId": null
+        },
+        "attemptId": "9e98b08e-4533-4b4e-9361-86237da8b147",
+        "logicalRequestId": "d5313517-4b55-4822-8f2d-d24e2821e66f",
+        "upstreamRequestId": "fixture-9e98b08e-4533-4b4e-9361-86237da8b147",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.369Z",
+        "computedAt": "2026-10-14T09:23:33.369Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "1caf84cb-5eff-4a47-b7f7-fd14db3e7d52",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "15"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3.75"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "cacheWriteTtl": {
+                  "fiveMinutes": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "3.75"
+                      }
+                    ],
+                    "mode": "graduated"
+                  },
+                  "oneHour": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "6"
+                      }
+                    ],
+                    "mode": "graduated"
+                  }
+                },
+                "contextBands": [
+                  {
+                    "aboveInputTokens": 200000,
+                    "rates": {
+                      "input": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "6"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "output": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "30"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "cacheRead": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "0.6"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "cacheWrite": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "7.5"
+                          }
+                        ],
+                        "mode": "graduated"
+                      }
+                    },
+                    "cacheWriteTtl": {
+                      "fiveMinutes": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "7.5"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "oneHour": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "12"
+                          }
+                        ],
+                        "mode": "graduated"
+                      }
+                    }
+                  }
+                ],
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "0.6",
+          "currency": "USD"
+        },
+        "knownSubtotal": "0.6",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 200000,
+            "unitQuantity": 1000000,
+            "rate": "3",
+            "from": 0,
+            "to": 200000,
+            "exact": {
+              "numerator": "3",
+              "denominator": "5"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.6",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "context-200001",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "1230e3d8-c063-4b01-a7e0-cffb8012d99d",
+        "scope": {
+          "identityId": "11bd4095-44cc-48c9-b12d-44d6b9bb21c8",
+          "projectId": null
+        },
+        "attemptId": "1ba01f6d-493b-46c1-9b4f-d276bee319ae",
+        "logicalRequestId": "960b3a07-ab28-4a15-a513-e01928f51739",
+        "upstreamRequestId": "fixture-1ba01f6d-493b-46c1-9b4f-d276bee319ae",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.370Z",
+        "computedAt": "2026-10-14T09:23:33.370Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "5dd6475d-e3eb-4347-8967-48d7cf6bc514",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "15"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.3"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "3.75"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "cacheWriteTtl": {
+                  "fiveMinutes": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "3.75"
+                      }
+                    ],
+                    "mode": "graduated"
+                  },
+                  "oneHour": {
+                    "status": "priced",
+                    "unitTokens": 1000000,
+                    "tiers": [
+                      {
+                        "fromTokens": 0,
+                        "amount": "6"
+                      }
+                    ],
+                    "mode": "graduated"
+                  }
+                },
+                "contextBands": [
+                  {
+                    "aboveInputTokens": 200000,
+                    "rates": {
+                      "input": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "6"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "output": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "30"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "cacheRead": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "0.6"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "cacheWrite": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "7.5"
+                          }
+                        ],
+                        "mode": "graduated"
+                      }
+                    },
+                    "cacheWriteTtl": {
+                      "fiveMinutes": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "7.5"
+                          }
+                        ],
+                        "mode": "graduated"
+                      },
+                      "oneHour": {
+                        "status": "priced",
+                        "unitTokens": 1000000,
+                        "tiers": [
+                          {
+                            "fromTokens": 0,
+                            "amount": "12"
+                          }
+                        ],
+                        "mode": "graduated"
+                      }
+                    }
+                  }
+                ],
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "1.200006",
+          "currency": "USD"
+        },
+        "knownSubtotal": "1.200006",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 200001,
+            "unitQuantity": 1000000,
+            "rate": "6",
+            "from": 0,
+            "to": 200001,
+            "exact": {
+              "numerator": "600003",
+              "denominator": "500000"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "1.200006",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "round-once-thirds",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "46ca4380-d85a-493e-b4fb-51f21d3004e6",
+        "scope": {
+          "identityId": "057c973c-e913-43ca-90ab-0b7afb9b2c1e",
+          "projectId": null
+        },
+        "attemptId": "54329456-172b-437b-bc0d-79d75abc47c4",
+        "logicalRequestId": "45261cb9-9b99-4153-b768-80def5ddc63b",
+        "upstreamRequestId": "fixture-54329456-172b-437b-bc0d-79d75abc47c4",
+        "model": {
+          "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+          "modelId": "same-name",
+          "endpointType": "anthropic-messages",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.371Z",
+        "computedAt": "2026-10-14T09:23:33.371Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "b9462091-76fe-4248-bb7b-96106f5cb5b7",
+            "model": {
+              "providerId": "cc761f2e-efd9-4ded-8399-bd333e121b47",
+              "modelId": "same-name",
+              "endpointType": "anthropic-messages",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 3,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "1"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 3,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "1"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 3,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "1"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0"
+                  }
+                ],
+                "mode": "graduated"
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "1",
+          "currency": "USD"
+        },
+        "knownSubtotal": "1",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 1,
+            "unitQuantity": 3,
+            "rate": "1",
+            "from": 0,
+            "to": 1,
+            "exact": {
+              "numerator": "1",
+              "denominator": "3"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.333333333333",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 1,
+            "unitQuantity": 3,
+            "rate": "1",
+            "from": 0,
+            "to": 1,
+            "exact": {
+              "numerator": "1",
+              "denominator": "3"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.333333333333",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 1,
+            "unitQuantity": 3,
+            "rate": "1",
+            "from": 0,
+            "to": 1,
+            "exact": {
+              "numerator": "1",
+              "denominator": "3"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.333333333333",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 0,
+            "money": {
+              "status": "calculated",
+              "amount": "0",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    },
+    {
+      "name": "reasoning-and-surcharges",
+      "quote": {
+        "schemaVersion": 1,
+        "id": "86968065-ae2b-4435-a943-2c1ab55795d4",
+        "scope": {
+          "identityId": "1b6b6b33-0d1f-4ffb-b812-51276e2d3fbd",
+          "projectId": null
+        },
+        "attemptId": "7df0f5f4-e2fc-4a63-a101-729bb9aa6617",
+        "logicalRequestId": "70dd68b9-1f74-405a-a333-1d068732f225",
+        "upstreamRequestId": "fixture-7df0f5f4-e2fc-4a63-a101-729bb9aa6617",
+        "model": {
+          "providerId": "342d518b-fe73-4911-b74c-992b355a505e",
+          "modelId": "same-name",
+          "endpointType": "openai-responses",
+          "configVersion": 1
+        },
+        "requestAt": "2026-10-14T09:23:33.372Z",
+        "computedAt": "2026-10-14T09:23:33.372Z",
+        "usageHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "settlement": "unsettled",
+        "source": {
+          "kind": "server",
+          "price": {
+            "schemaVersion": 1,
+            "id": "b49b25f5-a113-4bf3-ad6d-402c653e5ea8",
+            "model": {
+              "providerId": "342d518b-fe73-4911-b74c-992b355a505e",
+              "modelId": "same-name",
+              "endpointType": "openai-responses",
+              "configVersion": 1
+            },
+            "version": 1,
+            "effectiveFrom": "2026-10-01T00:00:00.000Z",
+            "publishedAt": "2026-10-01T00:00:00.000Z",
+            "source": "明确测试价格；不是厂商真实账单",
+            "rules": {
+              "currency": "USD",
+              "input": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "2"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "output": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "10"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheRead": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "0.2"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "cacheWrite": {
+                "status": "priced",
+                "unitTokens": 1000000,
+                "tiers": [
+                  {
+                    "fromTokens": 0,
+                    "amount": "2.5"
+                  }
+                ],
+                "mode": "graduated"
+              },
+              "billing": {
+                "schemaVersion": 1,
+                "rounding": {
+                  "decimalPlaces": 12,
+                  "mode": "half-up"
+                },
+                "tokenMultiplier": "1.1",
+                "requestFee": "0.02",
+                "extras": [
+                  {
+                    "name": "web_search_requests",
+                    "unitQuantity": 1000,
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          },
+          "capturedAt": "2026-10-01T00:00:00.000Z",
+          "evidence": "隔离验收输入"
+        },
+        "total": {
+          "status": "calculated",
+          "amount": "2.989",
+          "currency": "USD"
+        },
+        "knownSubtotal": "2.989",
+        "lines": [
+          {
+            "category": "input",
+            "quantity": 700000,
+            "unitQuantity": 1000000,
+            "rate": "2",
+            "from": 0,
+            "to": 700000,
+            "exact": {
+              "numerator": "77",
+              "denominator": "50"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "1.54",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "output",
+            "quantity": 100000,
+            "unitQuantity": 1000000,
+            "rate": "10",
+            "from": 0,
+            "to": 100000,
+            "exact": {
+              "numerator": "11",
+              "denominator": "10"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "1.1",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-read",
+            "quantity": 200000,
+            "unitQuantity": 1000000,
+            "rate": "0.2",
+            "from": 0,
+            "to": 200000,
+            "exact": {
+              "numerator": "11",
+              "denominator": "250"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.044",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "cache-write",
+            "quantity": 100000,
+            "unitQuantity": 1000000,
+            "rate": "2.5",
+            "from": 0,
+            "to": 100000,
+            "exact": {
+              "numerator": "11",
+              "denominator": "40"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.275",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "request-fee",
+            "quantity": 1,
+            "rate": "0.02",
+            "exact": {
+              "numerator": "1",
+              "denominator": "50"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.02",
+              "currency": "USD"
+            }
+          },
+          {
+            "category": "web_search_requests",
+            "quantity": 1,
+            "unitQuantity": 1000,
+            "rate": "10",
+            "exact": {
+              "numerator": "1",
+              "denominator": "100"
+            },
+            "money": {
+              "status": "calculated",
+              "amount": "0.01",
+              "currency": "USD"
+            }
+          }
+        ],
+        "issues": [],
+        "rounding": {
+          "decimalPlaces": 12,
+          "mode": "half-up"
+        }
+      }
+    }
+  ]
+}

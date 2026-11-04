@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-10-26T16:27:00.000Z",
+  "recordedAtBoundary": "Notes written after the observed attempts; not the original command timestamp",
+  "originalGatewayReproduction": {
+    "command": "node --test --test-concurrency=1 tests/integration/billing/gateway.test.mjs",
+    "evidence": "gateway.log",
+    "result": "failed",
+    "failure": "Original timeout branch asserted seen.length 9 equals 10 before guaranteed HTTP ingress; early assertion prevented restoring provider settings and contaminated next fallback check"
+  },
+  "firstModifiedGatewayAttempt": {
+    "result": "failed",
+    "exitCode": 1,
+    "originalTimeoutAndNextFallbackChecks": "passed",
+    "separateFailure": "First HTTP authorization assertion observed 503 versus expected 403 while independent OAuth/native PostgreSQL reproduction activity overlapped",
+    "stackLocation": "tests/integration/billing/gateway.test.mjs:29",
+    "rootCause": "not established; overlapping activity is context, not proof of cause",
+    "outputLocation": "Original tool execution output in task history; no separate file log was captured for this attempt",
+    "handling": "Failure retained; did not accept 503 or relax authorization assertion. Subsequent complete targeted verification ran PostgreSQL suites sequentially and passed"
+  },
+  "oauthOriginalFailure": {
+    "original": "artifacts/evidence/windows-web-android-v1/runs/2026-10-26T15-01-20-993Z-engineering.test/command.log",
+    "durationMs": 5390.7902,
+    "rootCause": "not conclusively established because full-suite timeout occurred before Node printed the final detailed stack",
+    "independentOriginalRuns": "Four original-code runs passed, including three diagnostic lifecycle traces; this does not erase or prove the cause of the original full-suite failure",
+    "separateConfirmedSecurityDefect": "Database-expired OAuth state was accepted when only the Node process clock was simulated 60 seconds behind; original failing counterexample retained independently"
+  },
+  "realOAuth": false,
+  "realSupplier": false,
+  "publication": "not_run"
+}

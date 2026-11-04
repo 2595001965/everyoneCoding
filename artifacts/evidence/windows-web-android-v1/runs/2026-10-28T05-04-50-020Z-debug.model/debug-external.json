@@ -1,0 +1,161 @@
+{
+  "format": "everyonecode.real-debug-acceptance",
+  "schemaVersion": 1,
+  "scopeId": "windows-web-android-v1",
+  "recordedAt": "2026-10-28T05:06:50.896Z",
+  "result": "failed",
+  "partial": false,
+  "realModel": true,
+  "protocolFixture": false,
+  "config": {
+    "baseUrl": "https://www.hejuapi.com/v1",
+    "modelId": "gpt-6-luna",
+    "endpoint": "openai-responses",
+    "native": true,
+    "nativePort": 5564,
+    "avd": "EveryoneCode_API36"
+  },
+  "credentialRemoved": true,
+  "results": [
+    {
+      "name": "page-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-verified.json"
+      ],
+      "detail": {
+        "targetKind": "page",
+        "browser": "actual Edge form and HTTP/SQLite"
+      }
+    },
+    {
+      "name": "feature-fix",
+      "result": "failed",
+      "mock": false,
+      "evidence": [],
+      "reason": "Error: Another runtime owns this database; close that client before recovery"
+    },
+    {
+      "name": "global-fix",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    },
+    {
+      "name": "failed-attempt-memory",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    },
+    {
+      "name": "real-regression-and-recovery",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "page-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-verified.json"
+      ]
+    },
+    {
+      "name": "feature-fix",
+      "result": "failed",
+      "mock": false,
+      "evidence": []
+    },
+    {
+      "name": "global-fix",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    },
+    {
+      "name": "failed-attempt-memory",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    },
+    {
+      "name": "real-regression-and-recovery",
+      "result": "not_run",
+      "mock": false,
+      "evidence": []
+    }
+  ],
+  "realRepairs": [
+    {
+      "scene": "page-fix",
+      "provider": "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-provider.json",
+      "receipt": "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T05-04-50-020Z-debug.model/page-verified.json"
+    }
+  ],
+  "modelIntents": [
+    {
+      "id": "244dbb2f-b9cf-4f32-8054-35a64f3daa4c",
+      "name": "page",
+      "scope": {
+        "identityId": "6ec9e134-cbc1-4d7b-8af2-ba8606a78762",
+        "projectId": "78607a2e-6661-4af3-bb59-2055a87466c2"
+      },
+      "model": {
+        "providerId": "c2c0b51c-d612-42c2-b8be-005aeade631f",
+        "modelId": "gpt-6-luna",
+        "endpointType": "openai-responses",
+        "configVersion": 2
+      },
+      "startedAt": "2026-10-28T05:06:09.768Z",
+      "providerFile": "page-provider.json",
+      "state": "completed",
+      "attemptStates": [
+        {
+          "id": "d4f4dde8-85e5-4334-9a61-98e9ab02d6d0",
+          "state": "completed",
+          "httpStatus": 200
+        }
+      ]
+    },
+    {
+      "id": "d71df1d4-debd-40e1-a1cc-a20e506fcefb",
+      "name": "feature",
+      "scope": {
+        "identityId": "6ec9e134-cbc1-4d7b-8af2-ba8606a78762",
+        "projectId": "78607a2e-6661-4af3-bb59-2055a87466c2"
+      },
+      "model": {
+        "providerId": "c2c0b51c-d612-42c2-b8be-005aeade631f",
+        "modelId": "gpt-6-luna",
+        "endpointType": "openai-responses",
+        "configVersion": 2
+      },
+      "startedAt": "2026-10-28T05:06:41.177Z",
+      "providerFile": "feature-provider.json",
+      "state": "completed",
+      "attemptStates": [
+        {
+          "id": "cbdee8e7-9e64-4127-bd2f-fd3d26f310f3",
+          "state": "completed",
+          "httpStatus": 200
+        }
+      ]
+    }
+  ],
+  "nativeAndroid": {
+    "result": "not_run",
+    "required": true,
+    "reason": "Set EVERYONECODE_DEBUG_NATIVE=1 for the new-model patch and actual original Android regression; Web passing cannot waive this requirement"
+  },
+  "error": "Error: Another runtime owns this database; close that client before recovery",
+  "boundary": "Authored controlled defects/manual negative candidates plus actual model/Host/UI/Runtime/ChangeSet proofs; native Android is required separately within this report; no new provider invoice claim.",
+  "publication": "not_run"
+}

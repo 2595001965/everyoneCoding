@@ -1,0 +1,3453 @@
+{
+  "recordedAt": "2026-10-26T16:05:04.544Z",
+  "diagnosticOnly": true,
+  "parameterValuesLogged": false,
+  "events": [
+    {
+      "at": "2026-10-26T16:05:02.595Z",
+      "kind": "query-start",
+      "id": 0,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.599Z",
+      "kind": "query-end",
+      "id": 0,
+      "sql": "BEGIN",
+      "duration": 5,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.599Z",
+      "kind": "query-start",
+      "id": 2,
+      "sql": "SELECT pg_advisory_xact_lock(731007)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.601Z",
+      "kind": "query-end",
+      "id": 2,
+      "sql": "SELECT pg_advisory_xact_lock(731007)",
+      "duration": 2,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.601Z",
+      "kind": "query-start",
+      "id": 4,
+      "sql": "CREATE TABLE IF NOT EXISTS platform_migrations (version integer PRIMARY KEY, checksum text NOT NULL, applied_at timestam"
+    },
+    {
+      "at": "2026-10-26T16:05:02.616Z",
+      "kind": "query-end",
+      "id": 4,
+      "sql": "CREATE TABLE IF NOT EXISTS platform_migrations (version integer PRIMARY KEY, checksum text NOT NULL, applied_at timestam",
+      "duration": 15,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.616Z",
+      "kind": "query-start",
+      "id": 6,
+      "sql": "SELECT version, checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.620Z",
+      "kind": "query-end",
+      "id": 6,
+      "sql": "SELECT version, checksum FROM platform_migrations ORDER BY version",
+      "duration": 4,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.620Z",
+      "kind": "query-start",
+      "id": 8,
+      "sql": " CREATE TABLE platform_users ( id uuid PRIMARY KEY, tenant_id uuid NOT NULL UNIQUE, display_name text NOT NULL CHECK (le"
+    },
+    {
+      "at": "2026-10-26T16:05:02.706Z",
+      "kind": "query-end",
+      "id": 8,
+      "sql": " CREATE TABLE platform_users ( id uuid PRIMARY KEY, tenant_id uuid NOT NULL UNIQUE, display_name text NOT NULL CHECK (le",
+      "duration": 86,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.706Z",
+      "kind": "query-start",
+      "id": 10,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(1,$1)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.709Z",
+      "kind": "query-end",
+      "id": 10,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(1,$1)",
+      "duration": 3,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.709Z",
+      "kind": "query-start",
+      "id": 12,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.733Z",
+      "kind": "query-end",
+      "id": 12,
+      "sql": "COMMIT",
+      "duration": 24,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.733Z",
+      "kind": "query-start",
+      "id": 14,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.738Z",
+      "kind": "query-end",
+      "id": 14,
+      "sql": "BEGIN",
+      "duration": 5,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.738Z",
+      "kind": "query-start",
+      "id": 16,
+      "sql": "SELECT pg_advisory_xact_lock(731007)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.739Z",
+      "kind": "query-end",
+      "id": 16,
+      "sql": "SELECT pg_advisory_xact_lock(731007)",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.739Z",
+      "kind": "query-start",
+      "id": 18,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.744Z",
+      "kind": "query-end",
+      "id": 18,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 5,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.744Z",
+      "kind": "query-start",
+      "id": 20,
+      "sql": " CREATE TABLE platform_email_credentials ( email text PRIMARY KEY, user_id uuid NOT NULL UNIQUE REFERENCES platform_user"
+    },
+    {
+      "at": "2026-10-26T16:05:02.792Z",
+      "kind": "query-end",
+      "id": 20,
+      "sql": " CREATE TABLE platform_email_credentials ( email text PRIMARY KEY, user_id uuid NOT NULL UNIQUE REFERENCES platform_user",
+      "duration": 48,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.792Z",
+      "kind": "query-start",
+      "id": 22,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(2,$1)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.792Z",
+      "kind": "query-end",
+      "id": 22,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(2,$1)",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.792Z",
+      "kind": "query-start",
+      "id": 24,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.793Z",
+      "kind": "query-end",
+      "id": 24,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.794Z",
+      "kind": "query-start",
+      "id": 26,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.795Z",
+      "kind": "query-end",
+      "id": 26,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.795Z",
+      "kind": "query-start",
+      "id": 28,
+      "sql": "SELECT pg_advisory_xact_lock(731007)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.795Z",
+      "kind": "query-end",
+      "id": 28,
+      "sql": "SELECT pg_advisory_xact_lock(731007)",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.795Z",
+      "kind": "query-start",
+      "id": 30,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.796Z",
+      "kind": "query-end",
+      "id": 30,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.796Z",
+      "kind": "query-start",
+      "id": 32,
+      "sql": " CREATE TABLE platform_oauth_transactions ( id uuid PRIMARY KEY, provider text NOT NULL CHECK(provider IN ('google','git"
+    },
+    {
+      "at": "2026-10-26T16:05:02.815Z",
+      "kind": "query-end",
+      "id": 32,
+      "sql": " CREATE TABLE platform_oauth_transactions ( id uuid PRIMARY KEY, provider text NOT NULL CHECK(provider IN ('google','git",
+      "duration": 19,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.815Z",
+      "kind": "query-start",
+      "id": 34,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(3,$1)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.815Z",
+      "kind": "query-end",
+      "id": 34,
+      "sql": "INSERT INTO platform_migrations(version,checksum) VALUES(3,$1)",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.815Z",
+      "kind": "query-start",
+      "id": 36,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.816Z",
+      "kind": "query-end",
+      "id": 36,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.818Z",
+      "kind": "query-start",
+      "id": 38,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:02.821Z",
+      "kind": "start",
+      "id": 39,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.822Z",
+      "kind": "query-start",
+      "id": 40,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.822Z",
+      "kind": "finish",
+      "id": 39,
+      "method": "OAuthService.start",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAVAILABLE",
+        "message": "UNAVAILABLE"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.823Z",
+      "kind": "start",
+      "id": 42,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.823Z",
+      "kind": "query-start",
+      "id": 43,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.824Z",
+      "kind": "finish",
+      "id": 42,
+      "method": "OAuthService.start",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAVAILABLE",
+        "message": "UNAVAILABLE"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.826Z",
+      "kind": "query-start",
+      "id": 45,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:02.828Z",
+      "kind": "start",
+      "id": 46,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.828Z",
+      "kind": "query-start",
+      "id": 47,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.830Z",
+      "kind": "query-start",
+      "id": 48,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.833Z",
+      "kind": "query-start",
+      "id": 49,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.841Z",
+      "kind": "finish",
+      "id": 46,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.842Z",
+      "kind": "start",
+      "id": 51,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "4a47d6bc0afb3dd9110ec9578e276f4991d12f9411d726e112733b7aa34d6f35"
+    },
+    {
+      "at": "2026-10-26T16:05:02.842Z",
+      "kind": "query-start",
+      "id": 52,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.843Z",
+      "kind": "query-start",
+      "id": 53,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.843Z",
+      "kind": "query-end",
+      "id": 53,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.843Z",
+      "kind": "start",
+      "id": 55,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "4a47d6bc0afb3dd9110ec9578e276f4991d12f9411d726e112733b7aa34d6f35"
+    },
+    {
+      "at": "2026-10-26T16:05:02.844Z",
+      "kind": "query-start",
+      "id": 56,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.844Z",
+      "kind": "query-end",
+      "id": 56,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.845Z",
+      "kind": "query-start",
+      "id": 58,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.846Z",
+      "kind": "query-end",
+      "id": 58,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.846Z",
+      "kind": "query-start",
+      "id": 60,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:02.847Z",
+      "kind": "query-end",
+      "id": 60,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.847Z",
+      "kind": "finish",
+      "id": 55,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.847Z",
+      "kind": "query-start",
+      "id": 63,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.848Z",
+      "kind": "query-end",
+      "id": 63,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.848Z",
+      "kind": "start",
+      "id": 65,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.849Z",
+      "kind": "query-start",
+      "id": 66,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.849Z",
+      "kind": "query-end",
+      "id": 66,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.850Z",
+      "kind": "query-start",
+      "id": 68,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.850Z",
+      "kind": "query-end",
+      "id": 68,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.850Z",
+      "kind": "query-start",
+      "id": 70,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.851Z",
+      "kind": "query-end",
+      "id": 70,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.851Z",
+      "kind": "query-start",
+      "id": 72,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.860Z",
+      "kind": "query-end",
+      "id": 72,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 9,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.860Z",
+      "kind": "query-start",
+      "id": 74,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *"
+    },
+    {
+      "at": "2026-10-26T16:05:02.861Z",
+      "kind": "query-end",
+      "id": 74,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.862Z",
+      "kind": "query-start",
+      "id": 76,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.863Z",
+      "kind": "query-end",
+      "id": 76,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.864Z",
+      "kind": "query-start",
+      "id": 78,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.873Z",
+      "kind": "query-end",
+      "id": 78,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 9,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.874Z",
+      "kind": "query-start",
+      "id": 80,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.878Z",
+      "kind": "query-end",
+      "id": 80,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 4,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.879Z",
+      "kind": "query-start",
+      "id": 82,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.880Z",
+      "kind": "query-end",
+      "id": 82,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.880Z",
+      "kind": "finish",
+      "id": 65,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.880Z",
+      "kind": "finish",
+      "id": 51,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.880Z",
+      "kind": "start",
+      "id": 86,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "4a47d6bc0afb3dd9110ec9578e276f4991d12f9411d726e112733b7aa34d6f35"
+    },
+    {
+      "at": "2026-10-26T16:05:02.880Z",
+      "kind": "query-start",
+      "id": 87,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.882Z",
+      "kind": "query-start",
+      "id": 88,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.882Z",
+      "kind": "query-end",
+      "id": 88,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.882Z",
+      "kind": "start",
+      "id": 90,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "4a47d6bc0afb3dd9110ec9578e276f4991d12f9411d726e112733b7aa34d6f35"
+    },
+    {
+      "at": "2026-10-26T16:05:02.882Z",
+      "kind": "query-start",
+      "id": 91,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.883Z",
+      "kind": "query-end",
+      "id": 91,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.883Z",
+      "kind": "query-start",
+      "id": 93,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.883Z",
+      "kind": "query-end",
+      "id": 93,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.883Z",
+      "kind": "finish",
+      "id": 90,
+      "method": "OAuthService.consume",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.883Z",
+      "kind": "query-start",
+      "id": 96,
+      "sql": "ROLLBACK"
+    },
+    {
+      "at": "2026-10-26T16:05:02.884Z",
+      "kind": "query-end",
+      "id": 96,
+      "sql": "ROLLBACK",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.884Z",
+      "kind": "finish",
+      "id": 86,
+      "method": "OAuthService.callback",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.884Z",
+      "kind": "start",
+      "id": 99,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "9e96fe84d7229a5d3c60f6144faccf3460a3f035e86f345795187c01343c82a7"
+    },
+    {
+      "at": "2026-10-26T16:05:02.884Z",
+      "kind": "query-start",
+      "id": 100,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.884Z",
+      "kind": "query-start",
+      "id": 101,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.885Z",
+      "kind": "query-end",
+      "id": 101,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.885Z",
+      "kind": "start",
+      "id": 103,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "9e96fe84d7229a5d3c60f6144faccf3460a3f035e86f345795187c01343c82a7"
+    },
+    {
+      "at": "2026-10-26T16:05:02.885Z",
+      "kind": "query-start",
+      "id": 104,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.885Z",
+      "kind": "query-end",
+      "id": 104,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.885Z",
+      "kind": "query-start",
+      "id": 106,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.886Z",
+      "kind": "query-end",
+      "id": 106,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.886Z",
+      "kind": "finish",
+      "id": 103,
+      "method": "OAuthService.consume",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.886Z",
+      "kind": "query-start",
+      "id": 109,
+      "sql": "ROLLBACK"
+    },
+    {
+      "at": "2026-10-26T16:05:02.886Z",
+      "kind": "query-end",
+      "id": 109,
+      "sql": "ROLLBACK",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.887Z",
+      "kind": "finish",
+      "id": 99,
+      "method": "OAuthService.callback",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.887Z",
+      "kind": "start",
+      "id": 112,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.887Z",
+      "kind": "query-start",
+      "id": 113,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.887Z",
+      "kind": "query-start",
+      "id": 114,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.889Z",
+      "kind": "query-start",
+      "id": 115,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.890Z",
+      "kind": "finish",
+      "id": 112,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.890Z",
+      "kind": "query-start",
+      "id": 117,
+      "sql": "UPDATE platform_oauth_transactions SET expires_at=clock_timestamp()-interval '1 second' WHERE state_hash=encode(sha256(c"
+    },
+    {
+      "at": "2026-10-26T16:05:02.892Z",
+      "kind": "start",
+      "id": 118,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "877d51cbf68b1d0871eb47ec0c34c423b8edd140df9225a6631861dd7401aa34"
+    },
+    {
+      "at": "2026-10-26T16:05:02.892Z",
+      "kind": "query-start",
+      "id": 119,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.893Z",
+      "kind": "query-start",
+      "id": 120,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.893Z",
+      "kind": "query-end",
+      "id": 120,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.893Z",
+      "kind": "start",
+      "id": 122,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "877d51cbf68b1d0871eb47ec0c34c423b8edd140df9225a6631861dd7401aa34"
+    },
+    {
+      "at": "2026-10-26T16:05:02.893Z",
+      "kind": "query-start",
+      "id": 123,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.894Z",
+      "kind": "query-end",
+      "id": 123,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.894Z",
+      "kind": "query-start",
+      "id": 125,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.895Z",
+      "kind": "query-end",
+      "id": 125,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.895Z",
+      "kind": "finish",
+      "id": 122,
+      "method": "OAuthService.consume",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.895Z",
+      "kind": "query-start",
+      "id": 128,
+      "sql": "ROLLBACK"
+    },
+    {
+      "at": "2026-10-26T16:05:02.895Z",
+      "kind": "query-end",
+      "id": 128,
+      "sql": "ROLLBACK",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.896Z",
+      "kind": "finish",
+      "id": 118,
+      "method": "OAuthService.callback",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.896Z",
+      "kind": "start",
+      "id": 131,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.896Z",
+      "kind": "query-start",
+      "id": 132,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.898Z",
+      "kind": "query-start",
+      "id": 133,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.899Z",
+      "kind": "query-start",
+      "id": 134,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.900Z",
+      "kind": "finish",
+      "id": 131,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.901Z",
+      "kind": "start",
+      "id": 136,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "ed6aebbbd577b02a74f2bdb184cd9baed0965dabd0d8110dc3dabadfbe29f2a4"
+    },
+    {
+      "at": "2026-10-26T16:05:02.901Z",
+      "kind": "query-start",
+      "id": 137,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.902Z",
+      "kind": "query-start",
+      "id": 138,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.902Z",
+      "kind": "query-end",
+      "id": 138,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.902Z",
+      "kind": "start",
+      "id": 140,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "ed6aebbbd577b02a74f2bdb184cd9baed0965dabd0d8110dc3dabadfbe29f2a4"
+    },
+    {
+      "at": "2026-10-26T16:05:02.902Z",
+      "kind": "query-start",
+      "id": 141,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.903Z",
+      "kind": "query-end",
+      "id": 141,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.903Z",
+      "kind": "query-start",
+      "id": 143,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.904Z",
+      "kind": "query-end",
+      "id": 143,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.904Z",
+      "kind": "query-start",
+      "id": 145,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:02.905Z",
+      "kind": "query-end",
+      "id": 145,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.905Z",
+      "kind": "finish",
+      "id": 140,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.905Z",
+      "kind": "query-start",
+      "id": 148,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.906Z",
+      "kind": "query-end",
+      "id": 148,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.906Z",
+      "kind": "start",
+      "id": 150,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.906Z",
+      "kind": "query-start",
+      "id": 151,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.907Z",
+      "kind": "query-end",
+      "id": 151,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.907Z",
+      "kind": "query-start",
+      "id": 153,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.907Z",
+      "kind": "query-end",
+      "id": 153,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.907Z",
+      "kind": "query-start",
+      "id": 155,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.908Z",
+      "kind": "query-end",
+      "id": 155,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.908Z",
+      "kind": "query-start",
+      "id": 157,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.908Z",
+      "kind": "query-end",
+      "id": 157,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.909Z",
+      "kind": "query-start",
+      "id": 159,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.909Z",
+      "kind": "query-end",
+      "id": 159,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.909Z",
+      "kind": "query-start",
+      "id": 161,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.910Z",
+      "kind": "query-end",
+      "id": 161,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.910Z",
+      "kind": "query-start",
+      "id": 163,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.911Z",
+      "kind": "query-end",
+      "id": 163,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.911Z",
+      "kind": "finish",
+      "id": 150,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.911Z",
+      "kind": "finish",
+      "id": 136,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.912Z",
+      "kind": "query-start",
+      "id": 167,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:02.913Z",
+      "kind": "start",
+      "id": 168,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.913Z",
+      "kind": "query-start",
+      "id": 169,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.914Z",
+      "kind": "query-start",
+      "id": 170,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.915Z",
+      "kind": "query-start",
+      "id": 171,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.916Z",
+      "kind": "finish",
+      "id": 168,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.916Z",
+      "kind": "start",
+      "id": 173,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "dbacd964c4d7210c3edeb5b8ab652af1fa5f10afa6cf38ce8eb4473d0b8d45cd"
+    },
+    {
+      "at": "2026-10-26T16:05:02.916Z",
+      "kind": "query-start",
+      "id": 174,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.917Z",
+      "kind": "query-start",
+      "id": 175,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.917Z",
+      "kind": "query-end",
+      "id": 175,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.917Z",
+      "kind": "start",
+      "id": 177,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "dbacd964c4d7210c3edeb5b8ab652af1fa5f10afa6cf38ce8eb4473d0b8d45cd"
+    },
+    {
+      "at": "2026-10-26T16:05:02.918Z",
+      "kind": "query-start",
+      "id": 178,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.918Z",
+      "kind": "query-end",
+      "id": 178,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.918Z",
+      "kind": "query-start",
+      "id": 180,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.919Z",
+      "kind": "query-end",
+      "id": 180,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.919Z",
+      "kind": "query-start",
+      "id": 182,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:02.920Z",
+      "kind": "query-end",
+      "id": 182,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.920Z",
+      "kind": "finish",
+      "id": 177,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.920Z",
+      "kind": "query-start",
+      "id": 185,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.921Z",
+      "kind": "query-end",
+      "id": 185,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.921Z",
+      "kind": "start",
+      "id": 187,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.921Z",
+      "kind": "query-start",
+      "id": 188,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.922Z",
+      "kind": "query-end",
+      "id": 188,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.922Z",
+      "kind": "query-start",
+      "id": 190,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.922Z",
+      "kind": "query-end",
+      "id": 190,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.923Z",
+      "kind": "query-start",
+      "id": 192,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.923Z",
+      "kind": "query-end",
+      "id": 192,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.923Z",
+      "kind": "query-start",
+      "id": 194,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.924Z",
+      "kind": "query-end",
+      "id": 194,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.924Z",
+      "kind": "query-start",
+      "id": 196,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.925Z",
+      "kind": "query-end",
+      "id": 196,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.925Z",
+      "kind": "query-start",
+      "id": 198,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.926Z",
+      "kind": "query-end",
+      "id": 198,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.926Z",
+      "kind": "query-start",
+      "id": 200,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.927Z",
+      "kind": "query-end",
+      "id": 200,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.927Z",
+      "kind": "finish",
+      "id": 187,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.927Z",
+      "kind": "finish",
+      "id": 173,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.927Z",
+      "kind": "start",
+      "id": 204,
+      "method": "OAuthService.start",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:02.927Z",
+      "kind": "query-start",
+      "id": 205,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.928Z",
+      "kind": "query-start",
+      "id": 206,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.929Z",
+      "kind": "query-start",
+      "id": 207,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.930Z",
+      "kind": "finish",
+      "id": 204,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.930Z",
+      "kind": "start",
+      "id": 209,
+      "method": "OAuthService.callback",
+      "provider": "github",
+      "stateHash": "2593cff90a80ed56adc0ff31e68d39ca87dcf8603a4f22ae990d8bf7482a83ae"
+    },
+    {
+      "at": "2026-10-26T16:05:02.931Z",
+      "kind": "query-start",
+      "id": 210,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.931Z",
+      "kind": "query-start",
+      "id": 211,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.931Z",
+      "kind": "query-end",
+      "id": 211,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.931Z",
+      "kind": "start",
+      "id": 213,
+      "method": "OAuthService.consume",
+      "provider": "github",
+      "stateHash": "2593cff90a80ed56adc0ff31e68d39ca87dcf8603a4f22ae990d8bf7482a83ae"
+    },
+    {
+      "at": "2026-10-26T16:05:02.931Z",
+      "kind": "query-start",
+      "id": 214,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.933Z",
+      "kind": "query-end",
+      "id": 214,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 2,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.933Z",
+      "kind": "query-start",
+      "id": 216,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.934Z",
+      "kind": "query-end",
+      "id": 216,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.934Z",
+      "kind": "query-start",
+      "id": 218,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:02.934Z",
+      "kind": "query-end",
+      "id": 218,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.934Z",
+      "kind": "finish",
+      "id": 213,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.934Z",
+      "kind": "query-start",
+      "id": 221,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.935Z",
+      "kind": "query-end",
+      "id": 221,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.936Z",
+      "kind": "start",
+      "id": 223,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:02.936Z",
+      "kind": "query-start",
+      "id": 224,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.936Z",
+      "kind": "query-end",
+      "id": 224,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.936Z",
+      "kind": "query-start",
+      "id": 226,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.937Z",
+      "kind": "query-end",
+      "id": 226,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.937Z",
+      "kind": "query-start",
+      "id": 228,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.938Z",
+      "kind": "query-end",
+      "id": 228,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.938Z",
+      "kind": "query-start",
+      "id": 230,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.938Z",
+      "kind": "query-end",
+      "id": 230,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.938Z",
+      "kind": "query-start",
+      "id": 232,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *"
+    },
+    {
+      "at": "2026-10-26T16:05:02.939Z",
+      "kind": "query-end",
+      "id": 232,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.939Z",
+      "kind": "query-start",
+      "id": 234,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.940Z",
+      "kind": "query-end",
+      "id": 234,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.940Z",
+      "kind": "query-start",
+      "id": 236,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.940Z",
+      "kind": "query-end",
+      "id": 236,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.940Z",
+      "kind": "query-start",
+      "id": 238,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.941Z",
+      "kind": "query-end",
+      "id": 238,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.941Z",
+      "kind": "query-start",
+      "id": 240,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.942Z",
+      "kind": "query-end",
+      "id": 240,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.942Z",
+      "kind": "finish",
+      "id": 223,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.942Z",
+      "kind": "finish",
+      "id": 209,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.942Z",
+      "kind": "query-start",
+      "id": 244,
+      "sql": "SELECT count(*) AS n FROM platform_login_identities WHERE provider='google' AND subject='google:sub-google-1'"
+    },
+    {
+      "at": "2026-10-26T16:05:02.943Z",
+      "kind": "query-start",
+      "id": 245,
+      "sql": "SELECT count(*) AS n FROM platform_login_identities WHERE provider='github' AND subject='github:sub-google-1'"
+    },
+    {
+      "at": "2026-10-26T16:05:02.944Z",
+      "kind": "start",
+      "id": 246,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.944Z",
+      "kind": "query-start",
+      "id": 247,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.944Z",
+      "kind": "query-start",
+      "id": 248,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.946Z",
+      "kind": "query-start",
+      "id": 249,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.947Z",
+      "kind": "finish",
+      "id": 246,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.947Z",
+      "kind": "start",
+      "id": 251,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "ce79b7dd69a26268525c00efa7a87a871cceb558c278cc1ca734aa3c552d7565"
+    },
+    {
+      "at": "2026-10-26T16:05:02.947Z",
+      "kind": "query-start",
+      "id": 252,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.947Z",
+      "kind": "query-start",
+      "id": 253,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.948Z",
+      "kind": "query-end",
+      "id": 253,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.948Z",
+      "kind": "start",
+      "id": 255,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "ce79b7dd69a26268525c00efa7a87a871cceb558c278cc1ca734aa3c552d7565"
+    },
+    {
+      "at": "2026-10-26T16:05:02.948Z",
+      "kind": "query-start",
+      "id": 256,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.948Z",
+      "kind": "query-end",
+      "id": 256,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.948Z",
+      "kind": "query-start",
+      "id": 258,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.949Z",
+      "kind": "query-end",
+      "id": 258,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.949Z",
+      "kind": "query-start",
+      "id": 260,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:02.949Z",
+      "kind": "query-end",
+      "id": 260,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.949Z",
+      "kind": "finish",
+      "id": 255,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.949Z",
+      "kind": "query-start",
+      "id": 263,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.950Z",
+      "kind": "query-end",
+      "id": 263,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.950Z",
+      "kind": "start",
+      "id": 265,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:02.950Z",
+      "kind": "query-start",
+      "id": 266,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.950Z",
+      "kind": "query-end",
+      "id": 266,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.950Z",
+      "kind": "query-start",
+      "id": 268,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.951Z",
+      "kind": "query-end",
+      "id": 268,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.951Z",
+      "kind": "query-start",
+      "id": 270,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.951Z",
+      "kind": "query-end",
+      "id": 270,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.951Z",
+      "kind": "query-start",
+      "id": 272,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.952Z",
+      "kind": "query-end",
+      "id": 272,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.952Z",
+      "kind": "query-start",
+      "id": 274,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.953Z",
+      "kind": "query-end",
+      "id": 274,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.953Z",
+      "kind": "query-start",
+      "id": 276,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.954Z",
+      "kind": "query-end",
+      "id": 276,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.954Z",
+      "kind": "query-start",
+      "id": 278,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.955Z",
+      "kind": "query-end",
+      "id": 278,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.955Z",
+      "kind": "finish",
+      "id": 265,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.955Z",
+      "kind": "finish",
+      "id": 251,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.955Z",
+      "kind": "start",
+      "id": 282,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:02.955Z",
+      "kind": "query-start",
+      "id": 283,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.956Z",
+      "kind": "query-end",
+      "id": 283,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.956Z",
+      "kind": "query-start",
+      "id": 285,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.956Z",
+      "kind": "query-end",
+      "id": 285,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.956Z",
+      "kind": "query-start",
+      "id": 287,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.957Z",
+      "kind": "query-end",
+      "id": 287,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.957Z",
+      "kind": "query-start",
+      "id": 289,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:02.957Z",
+      "kind": "query-end",
+      "id": 289,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.958Z",
+      "kind": "query-start",
+      "id": 291,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *"
+    },
+    {
+      "at": "2026-10-26T16:05:02.958Z",
+      "kind": "query-end",
+      "id": 291,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.958Z",
+      "kind": "query-start",
+      "id": 293,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)"
+    },
+    {
+      "at": "2026-10-26T16:05:02.959Z",
+      "kind": "query-end",
+      "id": 293,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.959Z",
+      "kind": "query-start",
+      "id": 295,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.959Z",
+      "kind": "query-end",
+      "id": 295,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.960Z",
+      "kind": "query-start",
+      "id": 297,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:02.960Z",
+      "kind": "query-end",
+      "id": 297,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.960Z",
+      "kind": "query-start",
+      "id": 299,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:02.961Z",
+      "kind": "query-end",
+      "id": 299,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.961Z",
+      "kind": "finish",
+      "id": 282,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.961Z",
+      "kind": "query-start",
+      "id": 302,
+      "sql": "SELECT user_id FROM platform_login_identities WHERE provider='github' AND subject='github:legacy-subject'"
+    },
+    {
+      "at": "2026-10-26T16:05:02.964Z",
+      "kind": "query-start",
+      "id": 303,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:02.966Z",
+      "kind": "query-start",
+      "id": 304,
+      "sql": "SELECT count(*) AS n FROM platform_users"
+    },
+    {
+      "at": "2026-10-26T16:05:02.966Z",
+      "kind": "start",
+      "id": 305,
+      "method": "OAuthService.start",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:02.967Z",
+      "kind": "query-start",
+      "id": 306,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.967Z",
+      "kind": "query-start",
+      "id": 307,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:02.968Z",
+      "kind": "query-start",
+      "id": 308,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:02.970Z",
+      "kind": "finish",
+      "id": 305,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.970Z",
+      "kind": "start",
+      "id": 310,
+      "method": "OAuthService.cancel",
+      "provider": "github",
+      "stateHash": "59d7d98dff771b11b5afb0f6afd1e52ff32f5c38006a9e65377c7045a51cb779"
+    },
+    {
+      "at": "2026-10-26T16:05:02.970Z",
+      "kind": "query-start",
+      "id": 311,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.971Z",
+      "kind": "query-start",
+      "id": 312,
+      "sql": "UPDATE platform_oauth_transactions SET state='cancelled',finished_at=clock_timestamp() WHERE provider=$1 AND state_hash="
+    },
+    {
+      "at": "2026-10-26T16:05:02.972Z",
+      "kind": "finish",
+      "id": 310,
+      "method": "OAuthService.cancel",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.972Z",
+      "kind": "start",
+      "id": 314,
+      "method": "OAuthService.callback",
+      "provider": "github",
+      "stateHash": "59d7d98dff771b11b5afb0f6afd1e52ff32f5c38006a9e65377c7045a51cb779"
+    },
+    {
+      "at": "2026-10-26T16:05:02.972Z",
+      "kind": "query-start",
+      "id": 315,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "query-start",
+      "id": 316,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "query-end",
+      "id": 316,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "start",
+      "id": 318,
+      "method": "OAuthService.consume",
+      "provider": "github",
+      "stateHash": "59d7d98dff771b11b5afb0f6afd1e52ff32f5c38006a9e65377c7045a51cb779"
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "query-start",
+      "id": 319,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "query-end",
+      "id": 319,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.973Z",
+      "kind": "query-start",
+      "id": 321,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "query-end",
+      "id": 321,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "finish",
+      "id": 318,
+      "method": "OAuthService.consume",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "query-start",
+      "id": 324,
+      "sql": "ROLLBACK"
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "query-end",
+      "id": 324,
+      "sql": "ROLLBACK",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "finish",
+      "id": 314,
+      "method": "OAuthService.callback",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.974Z",
+      "kind": "query-start",
+      "id": 327,
+      "sql": "SELECT count(*) AS n FROM platform_users"
+    },
+    {
+      "at": "2026-10-26T16:05:02.975Z",
+      "kind": "start",
+      "id": 328,
+      "method": "OAuthService.cancel",
+      "provider": "github",
+      "stateHash": "59d7d98dff771b11b5afb0f6afd1e52ff32f5c38006a9e65377c7045a51cb779"
+    },
+    {
+      "at": "2026-10-26T16:05:02.975Z",
+      "kind": "query-start",
+      "id": 329,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:02.975Z",
+      "kind": "query-start",
+      "id": 330,
+      "sql": "UPDATE platform_oauth_transactions SET state='cancelled',finished_at=clock_timestamp() WHERE provider=$1 AND state_hash="
+    },
+    {
+      "at": "2026-10-26T16:05:02.976Z",
+      "kind": "finish",
+      "id": 328,
+      "method": "OAuthService.cancel",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAUTHORIZED",
+        "message": "UNAUTHORIZED"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:02.977Z",
+      "kind": "query-start",
+      "id": 332,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:03.373Z",
+      "kind": "query-start",
+      "id": 333,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.375Z",
+      "kind": "query-start",
+      "id": 334,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.376Z",
+      "kind": "query-start",
+      "id": 335,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.403Z",
+      "kind": "query-start",
+      "id": 336,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.525Z",
+      "kind": "query-start",
+      "id": 337,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.526Z",
+      "kind": "query-start",
+      "id": 338,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.527Z",
+      "kind": "query-start",
+      "id": 339,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.554Z",
+      "kind": "start",
+      "id": 340,
+      "method": "OAuthService.start",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:03.554Z",
+      "kind": "query-start",
+      "id": 341,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.554Z",
+      "kind": "finish",
+      "id": 340,
+      "method": "OAuthService.start",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "code": "UNAVAILABLE",
+        "message": "UNAVAILABLE"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:03.554Z",
+      "kind": "query-start",
+      "id": 343,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.563Z",
+      "kind": "query-start",
+      "id": 344,
+      "sql": "DELETE FROM platform_rate_limits"
+    },
+    {
+      "at": "2026-10-26T16:05:03.664Z",
+      "kind": "query-start",
+      "id": 345,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.665Z",
+      "kind": "query-start",
+      "id": 346,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.666Z",
+      "kind": "query-start",
+      "id": 347,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.692Z",
+      "kind": "start",
+      "id": 348,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:03.692Z",
+      "kind": "query-start",
+      "id": 349,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.692Z",
+      "kind": "query-start",
+      "id": 350,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.694Z",
+      "kind": "query-start",
+      "id": 351,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:03.699Z",
+      "kind": "finish",
+      "id": 348,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.699Z",
+      "kind": "query-start",
+      "id": 353,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.700Z",
+      "kind": "query-start",
+      "id": 354,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.701Z",
+      "kind": "query-start",
+      "id": 355,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.703Z",
+      "kind": "start",
+      "id": 356,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "cc50f0d51d44f7ed5a72b05574f6c9caeac0427f5108e1ed72af2f60fe6dd5d8"
+    },
+    {
+      "at": "2026-10-26T16:05:03.703Z",
+      "kind": "query-start",
+      "id": 357,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.704Z",
+      "kind": "query-start",
+      "id": 358,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.704Z",
+      "kind": "query-end",
+      "id": 358,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.704Z",
+      "kind": "start",
+      "id": 360,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "cc50f0d51d44f7ed5a72b05574f6c9caeac0427f5108e1ed72af2f60fe6dd5d8"
+    },
+    {
+      "at": "2026-10-26T16:05:03.705Z",
+      "kind": "query-start",
+      "id": 361,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.705Z",
+      "kind": "query-end",
+      "id": 361,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.706Z",
+      "kind": "query-start",
+      "id": 363,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:03.713Z",
+      "kind": "query-end",
+      "id": 363,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 7,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.713Z",
+      "kind": "query-start",
+      "id": 365,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.713Z",
+      "kind": "query-end",
+      "id": 365,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.713Z",
+      "kind": "finish",
+      "id": 360,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.713Z",
+      "kind": "query-start",
+      "id": 368,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.714Z",
+      "kind": "query-end",
+      "id": 368,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.714Z",
+      "kind": "start",
+      "id": 370,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:03.714Z",
+      "kind": "query-start",
+      "id": 371,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.715Z",
+      "kind": "query-end",
+      "id": 371,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.715Z",
+      "kind": "query-start",
+      "id": 373,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.715Z",
+      "kind": "query-end",
+      "id": 373,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.716Z",
+      "kind": "query-start",
+      "id": 375,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.716Z",
+      "kind": "query-end",
+      "id": 375,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.716Z",
+      "kind": "query-start",
+      "id": 377,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:03.730Z",
+      "kind": "query-end",
+      "id": 377,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 14,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.730Z",
+      "kind": "query-start",
+      "id": 379,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.734Z",
+      "kind": "query-end",
+      "id": 379,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 4,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.734Z",
+      "kind": "query-start",
+      "id": 381,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.735Z",
+      "kind": "query-end",
+      "id": 381,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.735Z",
+      "kind": "query-start",
+      "id": 383,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.736Z",
+      "kind": "query-end",
+      "id": 383,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.736Z",
+      "kind": "finish",
+      "id": 370,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.736Z",
+      "kind": "finish",
+      "id": 356,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.737Z",
+      "kind": "query-start",
+      "id": 387,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.738Z",
+      "kind": "query-start",
+      "id": 388,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.739Z",
+      "kind": "query-start",
+      "id": 389,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.740Z",
+      "kind": "query-start",
+      "id": 390,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.741Z",
+      "kind": "query-start",
+      "id": 391,
+      "sql": "SELECT u.*,s.id AS session_id FROM platform_sessions s JOIN platform_users u ON u.id=s.user_id WHERE s.access_hash=$1 AN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.751Z",
+      "kind": "start",
+      "id": 392,
+      "method": "OAuthService.start",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:03.751Z",
+      "kind": "query-start",
+      "id": 393,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.752Z",
+      "kind": "query-start",
+      "id": 394,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.753Z",
+      "kind": "query-start",
+      "id": 395,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:03.755Z",
+      "kind": "finish",
+      "id": 392,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.755Z",
+      "kind": "query-start",
+      "id": 397,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.756Z",
+      "kind": "query-start",
+      "id": 398,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.757Z",
+      "kind": "query-start",
+      "id": 399,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.759Z",
+      "kind": "start",
+      "id": 400,
+      "method": "OAuthService.callback",
+      "provider": "github",
+      "stateHash": "58f6e1879e9b83f98e548632dd7d8b3877b533056128418f03bcd9f06f3ac626"
+    },
+    {
+      "at": "2026-10-26T16:05:03.759Z",
+      "kind": "query-start",
+      "id": 401,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.759Z",
+      "kind": "query-start",
+      "id": 402,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.760Z",
+      "kind": "query-end",
+      "id": 402,
+      "sql": "BEGIN",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.760Z",
+      "kind": "start",
+      "id": 404,
+      "method": "OAuthService.consume",
+      "provider": "github",
+      "stateHash": "58f6e1879e9b83f98e548632dd7d8b3877b533056128418f03bcd9f06f3ac626"
+    },
+    {
+      "at": "2026-10-26T16:05:03.760Z",
+      "kind": "query-start",
+      "id": 405,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.761Z",
+      "kind": "query-end",
+      "id": 405,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.761Z",
+      "kind": "query-start",
+      "id": 407,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:03.762Z",
+      "kind": "query-end",
+      "id": 407,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.762Z",
+      "kind": "query-start",
+      "id": 409,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.763Z",
+      "kind": "query-end",
+      "id": 409,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.763Z",
+      "kind": "finish",
+      "id": 404,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.763Z",
+      "kind": "query-start",
+      "id": 412,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.764Z",
+      "kind": "query-end",
+      "id": 412,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.764Z",
+      "kind": "start",
+      "id": 414,
+      "method": "OAuthService.bind",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:03.764Z",
+      "kind": "query-start",
+      "id": 415,
+      "sql": "SELECT status FROM platform_users WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.765Z",
+      "kind": "query-start",
+      "id": 416,
+      "sql": "SELECT user_id FROM platform_login_identities WHERE provider=$1 AND subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:03.766Z",
+      "kind": "query-start",
+      "id": 417,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING "
+    },
+    {
+      "at": "2026-10-26T16:05:03.767Z",
+      "kind": "query-start",
+      "id": 418,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.768Z",
+      "kind": "finish",
+      "id": 414,
+      "method": "OAuthService.bind",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.768Z",
+      "kind": "finish",
+      "id": 400,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.769Z",
+      "kind": "start",
+      "id": 421,
+      "method": "OAuthService.start",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:03.769Z",
+      "kind": "query-start",
+      "id": 422,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.770Z",
+      "kind": "query-start",
+      "id": 423,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.771Z",
+      "kind": "query-start",
+      "id": 424,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:03.772Z",
+      "kind": "finish",
+      "id": 421,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.772Z",
+      "kind": "start",
+      "id": 426,
+      "method": "OAuthService.callback",
+      "provider": "google",
+      "stateHash": "b10b0e77705cce7588e3dfadd6d95d77473780743e5c49088904f10f3369a847"
+    },
+    {
+      "at": "2026-10-26T16:05:03.772Z",
+      "kind": "query-start",
+      "id": 427,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.773Z",
+      "kind": "query-start",
+      "id": 428,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.773Z",
+      "kind": "query-end",
+      "id": 428,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.773Z",
+      "kind": "start",
+      "id": 430,
+      "method": "OAuthService.consume",
+      "provider": "google",
+      "stateHash": "b10b0e77705cce7588e3dfadd6d95d77473780743e5c49088904f10f3369a847"
+    },
+    {
+      "at": "2026-10-26T16:05:03.773Z",
+      "kind": "query-start",
+      "id": 431,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.774Z",
+      "kind": "query-end",
+      "id": 431,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.774Z",
+      "kind": "query-start",
+      "id": 433,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:03.775Z",
+      "kind": "query-end",
+      "id": 433,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.775Z",
+      "kind": "query-start",
+      "id": 435,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.775Z",
+      "kind": "query-end",
+      "id": 435,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.775Z",
+      "kind": "finish",
+      "id": 430,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.775Z",
+      "kind": "query-start",
+      "id": 438,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.776Z",
+      "kind": "query-end",
+      "id": 438,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.776Z",
+      "kind": "start",
+      "id": 440,
+      "method": "AccountService.acceptVerifiedLogin",
+      "provider": "google"
+    },
+    {
+      "at": "2026-10-26T16:05:03.776Z",
+      "kind": "query-start",
+      "id": 441,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.776Z",
+      "kind": "query-end",
+      "id": 441,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.776Z",
+      "kind": "query-start",
+      "id": 443,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.777Z",
+      "kind": "query-end",
+      "id": 443,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.777Z",
+      "kind": "query-start",
+      "id": 445,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.777Z",
+      "kind": "query-end",
+      "id": 445,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.777Z",
+      "kind": "query-start",
+      "id": 447,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:03.778Z",
+      "kind": "query-end",
+      "id": 447,
+      "sql": "SELECT u.* FROM platform_login_identities i JOIN platform_users u ON u.id=i.user_id WHERE i.provider=$1 AND i.subject=$2",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.778Z",
+      "kind": "query-start",
+      "id": 449,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *"
+    },
+    {
+      "at": "2026-10-26T16:05:03.779Z",
+      "kind": "query-end",
+      "id": 449,
+      "sql": "INSERT INTO platform_users(id,tenant_id,display_name) VALUES($1,$2,$3) RETURNING *",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.779Z",
+      "kind": "query-start",
+      "id": 451,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)"
+    },
+    {
+      "at": "2026-10-26T16:05:03.779Z",
+      "kind": "query-end",
+      "id": 451,
+      "sql": "INSERT INTO platform_login_identities(id,provider,subject,user_id) VALUES($1,$2,$3,$4)",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.780Z",
+      "kind": "query-start",
+      "id": 453,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.780Z",
+      "kind": "query-end",
+      "id": 453,
+      "sql": "INSERT INTO platform_sessions(id,user_id,access_hash,refresh_hash,access_expires_at,refresh_expires_at) VALUES($1,$2,$3,",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.780Z",
+      "kind": "query-start",
+      "id": 455,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,"
+    },
+    {
+      "at": "2026-10-26T16:05:03.781Z",
+      "kind": "query-end",
+      "id": 455,
+      "sql": "INSERT INTO platform_audit(id,request_id,actor_id,tenant_id,session_id,action,outcome,code) VALUES($1,$2,$3,$4,$5,$6,$7,",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.781Z",
+      "kind": "query-start",
+      "id": 457,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.782Z",
+      "kind": "query-end",
+      "id": 457,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.782Z",
+      "kind": "finish",
+      "id": 440,
+      "method": "AccountService.acceptVerifiedLogin",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.782Z",
+      "kind": "finish",
+      "id": 426,
+      "method": "OAuthService.callback",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.782Z",
+      "kind": "query-start",
+      "id": 461,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.783Z",
+      "kind": "query-start",
+      "id": 462,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.783Z",
+      "kind": "query-start",
+      "id": 463,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.784Z",
+      "kind": "query-start",
+      "id": 464,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.785Z",
+      "kind": "query-start",
+      "id": 465,
+      "sql": "SELECT u.*,s.id AS session_id FROM platform_sessions s JOIN platform_users u ON u.id=s.user_id WHERE s.access_hash=$1 AN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.786Z",
+      "kind": "start",
+      "id": 466,
+      "method": "OAuthService.start",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:03.786Z",
+      "kind": "query-start",
+      "id": 467,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.786Z",
+      "kind": "query-start",
+      "id": 468,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.787Z",
+      "kind": "query-start",
+      "id": 469,
+      "sql": "INSERT INTO platform_oauth_transactions(id,provider,purpose,state_hash,redirect_uri,bind_user_id,expires_at) VALUES(gen_"
+    },
+    {
+      "at": "2026-10-26T16:05:03.788Z",
+      "kind": "finish",
+      "id": 466,
+      "method": "OAuthService.start",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.789Z",
+      "kind": "query-start",
+      "id": 471,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.789Z",
+      "kind": "query-start",
+      "id": 472,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.790Z",
+      "kind": "query-start",
+      "id": 473,
+      "sql": "INSERT INTO platform_rate_limits(key_hash,bucket,requests) VALUES($1,floor(extract(epoch FROM clock_timestamp())/60),1) "
+    },
+    {
+      "at": "2026-10-26T16:05:03.791Z",
+      "kind": "start",
+      "id": 474,
+      "method": "OAuthService.callback",
+      "provider": "github",
+      "stateHash": "48a8f114e7861ca5bf810e18a1705a258cb78fb2c4a3843103f72ac720057b16"
+    },
+    {
+      "at": "2026-10-26T16:05:03.791Z",
+      "kind": "query-start",
+      "id": 475,
+      "sql": "SELECT version,checksum FROM platform_migrations ORDER BY version"
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "query-start",
+      "id": 476,
+      "sql": "BEGIN"
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "query-end",
+      "id": 476,
+      "sql": "BEGIN",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "start",
+      "id": 478,
+      "method": "OAuthService.consume",
+      "provider": "github",
+      "stateHash": "48a8f114e7861ca5bf810e18a1705a258cb78fb2c4a3843103f72ac720057b16"
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "query-start",
+      "id": 479,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))"
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "query-end",
+      "id": 479,
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.792Z",
+      "kind": "query-start",
+      "id": 481,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE"
+    },
+    {
+      "at": "2026-10-26T16:05:03.793Z",
+      "kind": "query-end",
+      "id": 481,
+      "sql": "SELECT * FROM platform_oauth_transactions WHERE provider=$1 AND state_hash=$2 FOR UPDATE",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.793Z",
+      "kind": "query-start",
+      "id": 483,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.793Z",
+      "kind": "query-end",
+      "id": 483,
+      "sql": "UPDATE platform_oauth_transactions SET state='consumed',finished_at=clock_timestamp() WHERE id=$1",
+      "duration": 0,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.793Z",
+      "kind": "finish",
+      "id": 478,
+      "method": "OAuthService.consume",
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.793Z",
+      "kind": "query-start",
+      "id": 486,
+      "sql": "COMMIT"
+    },
+    {
+      "at": "2026-10-26T16:05:03.794Z",
+      "kind": "query-end",
+      "id": 486,
+      "sql": "COMMIT",
+      "duration": 1,
+      "ok": true
+    },
+    {
+      "at": "2026-10-26T16:05:03.794Z",
+      "kind": "start",
+      "id": 488,
+      "method": "OAuthService.bind",
+      "provider": "github"
+    },
+    {
+      "at": "2026-10-26T16:05:03.794Z",
+      "kind": "query-start",
+      "id": 489,
+      "sql": "SELECT status FROM platform_users WHERE id=$1"
+    },
+    {
+      "at": "2026-10-26T16:05:03.794Z",
+      "kind": "query-start",
+      "id": 490,
+      "sql": "SELECT user_id FROM platform_login_identities WHERE provider=$1 AND subject=$2"
+    },
+    {
+      "at": "2026-10-26T16:05:03.796Z",
+      "kind": "finish",
+      "id": 488,
+      "method": "OAuthService.bind",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "IDENTITY_CONFLICT"
+      }
+    },
+    {
+      "at": "2026-10-26T16:05:03.796Z",
+      "kind": "finish",
+      "id": 474,
+      "method": "OAuthService.callback",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "IDENTITY_CONFLICT"
+      }
+    }
+  ]
+}

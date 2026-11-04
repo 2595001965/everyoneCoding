@@ -1,0 +1,7 @@
+import {createHash} from 'node:crypto';
+import type {Pool,PoolClient} from 'pg';
+import {ledgerReady} from '../ledger/migration.js';
+const sql=`CREATE TABLE platform_usage_budgets(user_id uuid NOT NULL REFERENCES platform_users(id),key text NOT NULL,rule jsonb NOT NULL,version integer NOT NULL CHECK(version>0),PRIMARY KEY(user_id,key));`;
+export const budgetMigrationHash=createHash('sha256').update(sql).digest('hex');
+export async function budgetReady(c:Pool|PoolClient){try{const r=await c.query('SELECT version,checksum FROM platform_budget_migrations ORDER BY version');return r.rows.length===1&&r.rows[0].version===1&&r.rows[0].checksum===budgetMigrationHash;}catch{return false;}}
+export async function migrateBudget(pool:Pool){const c=await pool.connect();try{await c.query('BEGIN');await c.query('SELECT pg_advisory_xact_lock(731057)');if(!await ledgerReady(c))throw Error('Verified ledger migration required');await c.query('CREATE TABLE IF NOT EXISTS platform_budget_migrations(version integer PRIMARY KEY,checksum text NOT NULL)');const r=await c.query('SELECT version,checksum FROM platform_budget_migrations ORDER BY version');if(r.rows.length&&!await budgetReady(c))throw Error('Unsupported budget migration; preserve database');if(!r.rows.length){await c.query(sql);await c.query('INSERT INTO platform_budget_migrations VALUES(1,$1)',[budgetMigrationHash]);}await c.query('COMMIT');}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}

@@ -1,0 +1,124 @@
+✔ T010-A wechat protocol: official endpoints/scope, secret stays server-side, unionid preferred over openid (45.5101ms)
+✔ T010-A wechat errors and redaction: errcode mapping, upstream faults and log-safe URLs (4.8403ms)
+✔ T010 upstream JSON and identity mismatches fail closed (1.8999ms)
+✔ T010-A wechat configuration: all four inputs travel together or the feature is unavailable (0.3006ms)
+✔ T010-A wechat contracts: strict shapes shared by service, HTTP and portal (2.0155ms)
+✔ T010-A wechat HTTP surface: unavailable without a database and never echoes credentials (329.4733ms)
+✔ window preferences preserve independent project layouts through queued atomic writes and actual reopen (22.7671ms)
+✔ corrupt preferences stay byte-for-byte intact and write failures do not invent persisted layouts (9.282ms)
+▶ T011 desktop auth: real account HTTP, identity ownership, loopback, bindings and rotation recovery
+  ✔ email session stored encrypted; separate account data never consumes local projects (512.9844ms)
+  ✔ loopback rejects foreign origin/wrong state, returns Google, stale migration refused, full local identity adopted (168.9503ms)
+  ✖ GitHub + WeChat + verified email bind to the same Google account, unique usable method protected concurrently (847.2572ms)
+  ✖ refresh rotates; lost response clears pointer before rotation and never replays it (0.7578ms)
+  ✔ cancel closes one-use listener and invalidates upstream; server outage keeps local files accessible (29.1995ms)
+✖ T011 desktop auth: real account HTTP, identity ownership, loopback, bindings and rotation recovery (12005.8555ms)
+▶ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP
+  ✔ strict shared email/password contract preserves tags and rejects injection/roles (1.7302ms)
+  ✔ additive v2 migration preserves v1 account, is concurrent/idempotent and rejects tampering/future (578.6838ms)
+  ✔ registration issues observable local mail without unverified user or password (637.5198ms)
+  ✔ verified registration activates immediately, hashes password, replays fail and login reuses account (554.3824ms)
+  ✔ expiry, wrong purpose, resend and durable per-email rate limits reject stale proofs (820.4433ms)
+  ✔ recovery response cannot enumerate accounts and successful reset revokes every old session (1809.7067ms)
+  ✔ concurrent verification consumes once and creates only one identity (593.7431ms)
+  ✔ credential write failure rolls back account/session/proof and permits explicit retry (799.7268ms)
+  ✔ failed or interrupted delivery remains unknown and is never blindly replayed (823.1828ms)
+  ✔ safe HTTP failures, disabled account, no credential leakage and SMTP requires TLS (328.1874ms)
+✔ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP (15517.7047ms)
+▶ T009-A google/github OAuth: principal-gated bind, unavailable, no-merge, cancel, replay/expiry/tamper, chinese safe errors
+  ✔ unconfigured provider returns UNAVAILABLE without secret leakage (7.5357ms)
+  ✔ login callback creates session; same subject reuses account; tampered/expired/replayed state rejected (46.9525ms)
+  ✔ same email never merges: only provider+subject maps (21.8878ms)
+  ✔ cancel rejects callback and creates no account (5.0169ms)
+  ✔ HTTP: bind requires principal; unconfigured provider is 503 with chinese message and no secret (276.5029ms)
+  ✔ HTTP: bind flow works with principal and conflict message is chinese (127.2859ms)
+✔ T009-A google/github OAuth: principal-gated bind, unavailable, no-merge, cancel, replay/expiry/tamper, chinese safe errors (9195.0861ms)
+▶ T007 native PostgreSQL migrations, accounts, sessions and HTTP permissions
+  ✔ migration is atomic, idempotent and rejects future/tampered history (1326.9088ms)
+  ✔ parallel verified logins deduplicate identity, activate immediately and never merge by email (424.4722ms)
+  ✔ real HTTP derives scope and roles from session; tenant/user/header claims cannot cross accounts (67.1574ms)
+  ✔ refresh rotates tokens, commits replay revocation and logout survives a new API instance (181.4147ms)
+  ✔ expiry, disabled users and simultaneous refresh fail safely (18.9052ms)
+  ✔ malformed, oversized and future inputs are bounded and never echo tokens (84.1453ms)
+  ✔ persistent rate limiting cannot be bypassed by spoofing proxy headers or restarting API (1090.7651ms)
+  ✔ unconfigured and disconnected account APIs return safe 503 and preserve the database (18.46ms)
+✔ T007 native PostgreSQL migrations, accounts, sessions and HTTP permissions (12321.4436ms)
+▶ T010 real HTTP and native PostgreSQL repairs, failures and concurrency
+  ✔ v4 database upgrades without changing historical checksums or observations (105.1559ms)
+  ✔ HTTP registration, repeat login and Bearer binding query use shared account contracts (230.2166ms)
+  ✔ binding conflict is HTTP 409, durable and never discloses or steals the owner (143.2872ms)
+  ✖ successful bind and parallel unbind preserve at least one usable login (162.5877ms)
+  ✔ openid-only login persists NULL unionid and upserts repeat observations (20.2753ms)
+  ✔ tampered, expired, cancelled and replayed proofs never reach the upstream (99.0474ms)
+  ✔ unknown exchange result survives API service recreation and refuses cross-transaction replay (13.7246ms)
+  ✔ parallel callbacks make one exchange and polling cannot expire an in-flight claim (27.4145ms)
+  ✔ revoked binding session cannot finish an authorization or create a new session (59.1775ms)
+  ✔ unconfigured website application returns a WeChat-specific safe failure (69.4632ms)
+✖ T010 real HTTP and native PostgreSQL repairs, failures and concurrency (9515.2825ms)
+✔ T010-B wechat: start/status/cancel/callback/bind/unbind, AppSecret never in client (9519.6324ms)
+✔ real SQLite restart preserves all objects, historical relations and paths; atomic failures rollback (192.6286ms)
+✔ two identities and two projects each isolate get/list/search/history/snapshots/paths, reject absent scope and reference leakage (304.0213ms)
+✔ optimistic writers use actual independent connections; archived and restored versions never overwrite history (185.1266ms)
+✔ scoped snapshots restore related objects and paths atomically; preserve new versions and other scopes (203.9161ms)
+✔ migration exception and actual abrupt process exit keep old data and validated pre-migration copies; applied migrations execute once (347.0929ms)
+✔ future/unrecognized formats are refused; corrupt applied migration metadata and secrets do not silently persist (168.0062ms)
+✔ real storage service checks active scope, payload, request correlation and restores failed operations without mock data (90.6986ms)
+✔ all 17 core kinds and long-term memory persist through the shared contract without turning unknown usage into zero (143.6571ms)
+✔ actual process crash preserves committed autosave and rolls back a later uncommitted write; maximum valid body roundtrips in snapshot (637.5375ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 57
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74900.4567
+
+✖ failing tests:
+
+test at tests\integration\desktop-auth.test.mjs:42:13
+✖ GitHub + WeChat + verified email bind to the same Google account, unique usable method protected concurrently (847.2572ms)
+  TypeError: Cannot read properties of undefined (reading 'account')
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/desktop-auth.test.mjs:46:217)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/desktop-auth.test.mjs:42:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\integration\desktop-auth.test.mjs:53:13
+✖ refresh rotates; lost response clears pointer before rotation and never replays it (0.7578ms)
+  TypeError: Cannot read properties of undefined (reading 'session')
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/desktop-auth.test.mjs:54:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at TestContext.test (node:internal/test_runner/test:400:20)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/desktop-auth.test.mjs:53:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\integration\wechat-http.test.mjs:38:39
+✖ successful bind and parallel unbind preserve at least one usable login (162.5877ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      200,
+  +   401
+  -   403
+    ]
+  
+      at file:///F:/code/program/everyonecode/tests/integration/wechat-http.test.mjs:104:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/wechat-http.test.mjs:39:68)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/wechat-http.test.mjs:100:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, 401 ],
+    expected: [ 200, 403 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-10-26T09:19:29.308Z",
+  "scopeId": "windows-web-android-v1",
+  "result": "passed",
+  "sourceFrozen": true,
+  "results": [
+    {
+      "name": "providers-build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/providers/tsconfig.json"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "agent-build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/agent-runtime/tsconfig.json"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "node_modules/eslint/bin/eslint.js",
+        "packages/providers/src/openai/count.ts",
+        "packages/providers/src/openai/index.ts",
+        "packages/agent-runtime/src/index.ts",
+        "packages/agent-runtime/src/context-budget.ts",
+        "tests/runtime/context-responses-budget.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "context-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/runtime/context-responses-budget.test.mjs",
+        "tests/runtime/context-agent.test.mjs",
+        "tests/runtime/agent.test.mjs",
+        "tests/integration/skills.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/providers/src/openai/count.ts",
+      "sha256": "343085fdcf81d0e2643f13d5f634eabf2c22f302a70f24e1608797178818f863"
+    },
+    {
+      "path": "packages/providers/src/openai/index.ts",
+      "sha256": "dbf537fd426a1e88231408164b72b14f81c2ab8c50f2a9a057dd635ff3744c54"
+    },
+    {
+      "path": "packages/agent-runtime/src/index.ts",
+      "sha256": "4ebe390f9cdaf066c05c5cfd50aa9ce8b7f3ba6dc7596e8851c776f5961b4399"
+    },
+    {
+      "path": "packages/agent-runtime/src/context-budget.ts",
+      "sha256": "53f7a11dcc58cbdd65294d57feb158fec0c6b6a5d955aa3c14a1ef94ad97a2a5"
+    },
+    {
+      "path": "tests/runtime/context-responses-budget.test.mjs",
+      "sha256": "29d43a976c6fe1ea29893d6edf58ef9ee019acbf9a7010e53aa273fd0ee2da58"
+    }
+  ],
+  "officialSources": [
+    "https://developers.openai.com/api/docs/guides/token-counting",
+    "https://developers.openai.com/api/docs/guides/reasoning"
+  ],
+  "boundary": "Real local HTTP/protocol/file/SQLite/Agent/skill tests; no claim of external provider or publication acceptance."
+}

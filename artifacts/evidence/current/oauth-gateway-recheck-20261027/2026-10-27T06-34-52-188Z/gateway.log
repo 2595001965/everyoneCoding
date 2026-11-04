@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing
+    # Subtest: migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users
+    ok 1 - migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users
+      ---
+      duration_ms: 325.8387
+      type: 'test'
+      ...
+    # Subtest: both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace
+    ok 2 - both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace
+      ---
+      duration_ms: 267.6801
+      type: 'test'
+      ...
+    # Subtest: 12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused
+    ok 3 - 12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused
+      ---
+      duration_ms: 186.158
+      type: 'test'
+      ...
+    # Subtest: persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge
+    ok 4 - persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge
+      ---
+      duration_ms: 257.1452
+      type: 'test'
+      ...
+    # Subtest: partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs
+    ok 5 - partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs
+      ---
+      duration_ms: 5363.6955
+      type: 'test'
+      ...
+    # Subtest: stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target
+    ok 6 - stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target
+      ---
+      duration_ms: 69.6987
+      type: 'test'
+      ...
+    # Subtest: actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload
+    ok 7 - actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload
+      ---
+      duration_ms: 233.1764
+      type: 'test'
+      ...
+    # Subtest: completed supplier response IDs settle without fake HTTP IDs; full observed TTL totals price exactly, incomplete TTL and partial output stay unknown
+    ok 8 - completed supplier response IDs settle without fake HTTP IDs; full observed TTL totals price exactly, incomplete TTL and partial output stay unknown
+      ---
+      duration_ms: 217.741
+      type: 'test'
+      ...
+    # Subtest: Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price
+    ok 9 - Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price
+      ---
+      duration_ms: 67.5872
+      type: 'test'
+      ...
+    # Subtest: Heju exact log fallback recovers unknown cost once, preserves stream and freezes concurrent evidence
+    ok 10 - Heju exact log fallback recovers unknown cost once, preserves stream and freezes concurrent evidence
+      ---
+      duration_ms: 147.688
+      type: 'test'
+      ...
+    1..10
+ok 1 - T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing
+  ---
+  duration_ms: 15994.6547
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16308.2774

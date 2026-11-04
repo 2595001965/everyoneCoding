@@ -1,0 +1,66 @@
+{
+  "recordedAt": "2026-10-20T05:04:50.778Z",
+  "task": "T055",
+  "scope": "offline-real-evidence-audit",
+  "status": "implemented",
+  "contractReady": true,
+  "sourceBaseline": "artifacts/evidence/T055/chat-upstream-error/2026-10-20T01-48-36Z/handoff.json",
+  "sourceAndConfigHashesMatched": 26,
+  "artifactHashesMatched": 132,
+  "reportExcludedFromPriorHashComparison": "Report is appendable; current pre-edit version preserved under original/.",
+  "realRun": {
+    "directory": "artifacts/evidence/T055/external/2026-10-20T04-58-30.657Z",
+    "gatewayInvocations": 1,
+    "httpStatus": 503,
+    "requestId": "202610200459401740449678268d9d6GORZHxo6",
+    "observedAt": "2026-10-20T04:59:10.933Z",
+    "outcome": "unknown",
+    "settlement": "reconciling",
+    "consumptionLogFallbackReached": false,
+    "errorBodyRead": false,
+    "exactSupplierErrorCode": null
+  },
+  "realFiles": [
+    {
+      "path": "artifacts/evidence/T055/external/2026-10-20T04-58-30.657Z/gateway-external.json",
+      "sha256": "154a70c9b5db4a20229997bd777207756318219888ca0a1b3352d43e138bef43"
+    },
+    {
+      "path": "artifacts/evidence/T055/external/2026-10-20T04-58-30.657Z/channel-0.json",
+      "sha256": "9060c5c9675209e8dde44765e4adfd22335d2fa5ba0dc474adc64088294d490c"
+    },
+    {
+      "path": "artifacts/evidence/T055/external/2026-10-20T04-58-30.657Z/transport.json",
+      "sha256": "6b66de18b6e9d2a0a2810f44e8eeb4a32d0c801a266d7f8cc0ef7eb8f0a3c183"
+    }
+  ],
+  "userObservation": {
+    "source": "latest user message",
+    "consumptionRecordVisible": false,
+    "independentlyVerified": false
+  },
+  "documentation": [
+    {
+      "url": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/log",
+      "finding": "Consumption logging and error logging are separately controlled; not every failure produces an Error row. This is a general New API behavior, not a verified Heju deployment setting."
+    },
+    {
+      "url": "https://www.hejuapi.com/status",
+      "finding": "The retrieved page shows statistics updated 2026-10-18 15:31:07 +08:00 and no gpt-6-luna entry. It cannot establish availability at the time of this request."
+    }
+  ],
+  "newModelInvocationsByAgentThisTurn": 0,
+  "supplierLogQueriesThisTurn": 0,
+  "ledgerWritesThisTurn": 0,
+  "supportMessagesThisTurn": 0,
+  "credentialQuestionsThisTurn": 0,
+  "productionCodeChangedThisTurn": false,
+  "testsRerunThisTurn": false,
+  "realChannelsPassed": 1,
+  "secondRealChannelAccepted": false,
+  "otherTasksAndPrdUnchanged": true,
+  "releaseReady": false,
+  "goalAchieved": false,
+  "remaining": "Second channel requires a complete live stream, actual tool-result roundtrip and exact settlement. Existing Responses failures and inherited external validation remain open.",
+  "nextAction": "Do not repeat the same paid probe solely because there is no consumption record. Continue real acceptance when the configured route can return a successful stream; preserve this request and unknown fee state. No ticket submission."
+}

@@ -1,0 +1,244 @@
+{
+  "at": "2026-10-22T07:27:01.764Z",
+  "task": {
+    "id": "T059",
+    "title": "实现 OpenCode 会话与 skill 适配器",
+    "phase": "S4",
+    "dependencies": [
+      "T058"
+    ],
+    "paths": [
+      "packages/importers/opencode",
+      "tests/fixtures/importers/opencode"
+    ],
+    "implementation": [
+      "查验目标版本官方文档及样本，优先适配官方 JSON 会话导出，并记录版本与来源",
+      "发现本地公开支持的 skill 根目录/资源，转换名称、作用域和依赖信息",
+      "提供原始 ID+摘要去重、失败报告及脱敏样本"
+    ],
+    "acceptance": [
+      "真实目标版本导出的会话角色、消息、工具与顺序被正确导入",
+      "skill 指令和资源可读取，缺资源被标明",
+      "相同来源重复导入零重复，未知版本明确拒绝或降级"
+    ],
+    "boundary": "未验证的本地数据库/目录格式不得猜测；无法读取时提供官方导出入口并如实记录未覆盖项。",
+    "status": "implemented",
+    "requirements": [
+      "MIGRATE-01",
+      "MIGRATE-02",
+      "MIGRATE-03",
+      "MIGRATE-04",
+      "MIGRATE-06",
+      "MIGRATE-07",
+      "MIGRATE-09"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T059.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T059.md",
+    "reportFile": "docs/coding/reports/T059.md"
+  },
+  "baselineSelectedFiles": 783,
+  "unchangedSelectedFiles": 771,
+  "changedSelectedFiles": [
+    "apps/desktop/package.json",
+    "apps/desktop/src/node/storage-worker.ts",
+    "apps/desktop/src/renderer/features/importers/importers-panel.tsx",
+    "packages/importers/core/src/adapter.ts",
+    "packages/importers/core/src/index.ts",
+    "packages/importers/core/src/protocol.ts",
+    "tooling/verify-task.mjs",
+    "tooling/workspace.mjs",
+    "docs/architecture/importers-v1.md",
+    "docs/coding/tasks.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml"
+  ],
+  "onlyChosenTaskThreeFieldsChanged": true,
+  "existingReportFilesPreserved": 46,
+  "predecessorEvidenceFilesPreserved": 18075,
+  "verifiedSourceFilesFrozen": 576,
+  "verification": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T059\\runs\\2026-10-22T07-18-40.263Z-verify",
+  "localResult": "passed",
+  "externalResult": "incomplete",
+  "strictCommandObservedOuterExit": 1,
+  "strictBranchConfiguredExit": 2,
+  "fixtureProvenanceVerified": true,
+  "reportSHA256": "257e1923cfd3f44c9d13bcb09875a85931c63452dcd57186d8c44ca2ed6cea0f",
+  "gates": [
+    {
+      "id": "T045",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ],
+      "ready": false
+    },
+    {
+      "id": "T066",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ],
+      "ready": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "apps/desktop/dist/node/agent-host.js",
+      "sha256": "0969a1e71dd6fc636c8c35c9e594a76902e3f8dee68cb8fe1729bcfbfa3f1b3f"
+    },
+    {
+      "path": "apps/desktop/dist/node/anthropic-host.js",
+      "sha256": "8030beac6115c5681fec9c7bddee423e920e3dea3c1f05980074b82bbcb4ba01"
+    },
+    {
+      "path": "apps/desktop/dist/node/builds-host.js",
+      "sha256": "6be26d10a8db90b5bc9bd9f2916b7b2413be519688ab6ad0d8b6606290b9bb0a"
+    },
+    {
+      "path": "apps/desktop/dist/node/health-worker.js",
+      "sha256": "9fe9ebabb7ba96b86907d14eab502d7d7cb967fde66b5b159d3cd7c6e80d24c7"
+    },
+    {
+      "path": "apps/desktop/dist/node/main.js",
+      "sha256": "4aff4fd8b46a82a28a2ba3b195c002da0836c410a0d1f899d16c6b8ede392e9c"
+    },
+    {
+      "path": "apps/desktop/dist/node/openai-host.js",
+      "sha256": "d47bdabed017c1a0a20ea720a09b32949148e69264e979bb31379ea0fe8715dc"
+    },
+    {
+      "path": "apps/desktop/dist/node/preload.cjs",
+      "sha256": "cf0b13b69bdaec3b3ba4d4c36b2aa1449f29760e0ef14e72c2902c55d23210e5"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview-control.js",
+      "sha256": "1af3d2350101b13b9ecda05ff8396eae6c9f5786aa8e0a65bd2b348a07177ec1"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview.js",
+      "sha256": "17d43731363d3072dcd60cbb3fc8ceb88b3a0e057ce4bc98bc86bb9f287e3f6e"
+    },
+    {
+      "path": "apps/desktop/dist/node/provider-host.js",
+      "sha256": "e7e87e730a872ef6583f97550a6dc3e6d4ba464cf95f395b848f107a6967204d"
+    },
+    {
+      "path": "apps/desktop/dist/node/runtime-worker.js",
+      "sha256": "f8c433d3c2e3319e73276c1f2b8684cf1de0ff9b6439258974fab9a05352da29"
+    },
+    {
+      "path": "apps/desktop/dist/node/storage-worker.js",
+      "sha256": "aad2b8b8c5e164f72208346b1a56424910a310b0279d72fa283ba06d26a47441"
+    },
+    {
+      "path": "apps/desktop/dist/node/window-state.js",
+      "sha256": "f0b9c53198371f052883f19fb613f41373dd23c56c4be8b4f016cd8d2e3c15b6"
+    },
+    {
+      "path": "apps/desktop/dist/node/workflow-host.js",
+      "sha256": "66428b67e793f48152806f332b857fd6086c03d94077cef8487a61932d017d24"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-qWXhjCwq.css",
+      "sha256": "7df79e83ac19b996caf53c9c24c55eeb1a01dbd4d9d2bc3031a8ce7b6ecdad4c"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-r3wlhMko.js",
+      "sha256": "1e52e3534e8fbca99a4b8d0e9ba5f3b1872499617f1d5de52f3cab6392997a15"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/index.html",
+      "sha256": "366335a8ea3f27f9a47cd98654f37b12aa31c73314f00ed2b0fedeb916de78ca"
+    },
+    {
+      "path": "packages/importers/core/dist/adapter.d.ts",
+      "sha256": "9f130ec1980962a058c060ecb59e7d5fda6f56dbcac78df4fdd16ce95c8d3b05"
+    },
+    {
+      "path": "packages/importers/core/dist/adapter.js",
+      "sha256": "c1343c58b714007a1afb361cca15fd39d31846d86bbab0c90580e12efc74a5bf"
+    },
+    {
+      "path": "packages/importers/core/dist/index.d.ts",
+      "sha256": "5ecd3fc912411b0ae36a83881f2b68874da066761185a1f5b289dd256f5588d6"
+    },
+    {
+      "path": "packages/importers/core/dist/index.js",
+      "sha256": "ce885deacf95113af78ee817f8da7026a84285c3ff18fe54743e751429a23788"
+    },
+    {
+      "path": "packages/importers/core/dist/protocol.d.ts",
+      "sha256": "faa901718a0bc8bfe8ed6d0f4edb8895bddf122195d223f6d1bcd750de41e27d"
+    },
+    {
+      "path": "packages/importers/core/dist/protocol.js",
+      "sha256": "a96c055207f7aa622c0494187e5eaff4960d5995f07bca529a89b3bf0ce08b90"
+    },
+    {
+      "path": "packages/importers/opencode/dist/index.d.ts",
+      "sha256": "81eeb098e787caa9a28d24c3d9089a9169248632ddea895d80fabf5587282a33"
+    },
+    {
+      "path": "packages/importers/opencode/dist/index.js",
+      "sha256": "123f1c178fb07c8c6053e8e8a1ee7a58167a91928d3b9d4cab5c68f2474042bb"
+    }
+  ],
+  "brokenReportLinks": []
+}

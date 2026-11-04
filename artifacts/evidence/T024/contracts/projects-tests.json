@@ -1,0 +1,194 @@
+{
+  "recordedAt": "2026-10-14T02:33:56.449Z",
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4",
+  "results": [
+    {
+      "name": "lifecycle-files-identities-and-metadata-CAS",
+      "result": "passed",
+      "scope": {
+        "identityId": "3dab5873-b447-4139-a0a8-eea08471d6ee",
+        "projectId": "b6da8792-ad08-469d-bd43-aed0e0106334"
+      },
+      "source": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\生命周期项目"
+    },
+    {
+      "name": "real-dependency-health-HTTP-logs-idempotency-and-tree-stop",
+      "result": "passed",
+      "planDigest": "5fec03601eae3e2ed4d3fa98eeb39ddb7536084400423bd05e3198981147276d",
+      "groupId": "e01cfdff-e44f-4931-ad1c-21b8b74ca0bc",
+      "data": {
+        "frontend": "前端",
+        "backend": {
+          "service": "后端",
+          "items": [
+            {
+              "id": "sample-1",
+              "title": "真实业务后端响应"
+            }
+          ]
+        }
+      },
+      "pids": [
+        27120,
+        26688,
+        11796,
+        27796
+      ],
+      "order": {
+        "backend": {
+          "name": "后端",
+          "at": 1791945134903,
+          "upstreamChecked": false
+        },
+        "frontend": {
+          "name": "前端",
+          "at": 1791945136616,
+          "upstreamChecked": true
+        }
+      }
+    },
+    {
+      "name": "actual-port-conflict-stale-config-and-reordered-plan-refusal",
+      "result": "passed",
+      "port": 58526
+    },
+    {
+      "name": "real-nonzero-failure-reason-stderr-and-full-tree-cleanup",
+      "result": "passed",
+      "group": {
+        "schemaVersion": 1,
+        "id": "43a8a02d-ceb4-4ca4-aab1-79e1d60fc3c0",
+        "scope": {
+          "identityId": "3dab5873-b447-4139-a0a8-eea08471d6ee",
+          "projectId": "660c578b-715e-4ec0-8672-968ba98034c1"
+        },
+        "configVersion": 2,
+        "config": {
+          "schemaVersion": 1,
+          "services": [
+            {
+              "id": "6b22e3a7-d33d-4118-8a7f-737e309a69f6",
+              "name": "后端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "58570",
+                "后端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\组合启动失败\\pid-0-1791945151408.json",
+                "0",
+                "normal",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\组合启动失败\\pid-0-1791945151408.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 58570,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            },
+            {
+              "id": "3dc1c89b-8274-42ad-ba6f-a6c156e2eec9",
+              "name": "前端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "58571",
+                "前端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\组合启动失败\\pid-1-1791945151408.json",
+                "58570",
+                "fail",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\组合启动失败\\pid-1-1791945151408.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [
+                "6b22e3a7-d33d-4118-8a7f-737e309a69f6"
+              ],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 58571,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            }
+          ]
+        },
+        "state": "failed",
+        "createdAt": "2026-10-14T02:32:37.775Z",
+        "updatedAt": "2026-10-14T02:32:52.675Z",
+        "message": "前端 启动进程退出：退出码 13；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+        "services": [
+          {
+            "id": "6b22e3a7-d33d-4118-8a7f-737e309a69f6",
+            "jobId": "fcde8f60-c421-47bb-ae4c-44f0440fe4e4",
+            "state": "stopped",
+            "message": "Process cancelled; contained process tree terminated"
+          },
+          {
+            "id": "3dc1c89b-8274-42ad-ba6f-a6c156e2eec9",
+            "jobId": "83ad1439-1bd3-404b-9bdb-58bcf58cb6cf",
+            "state": "failed",
+            "message": "Process exited with a nonzero exit code",
+            "exitCode": 13
+          }
+        ]
+      },
+      "pids": [
+        43800,
+        13120,
+        49232
+      ]
+    },
+    {
+      "name": "real-unhealthy-cleanup",
+      "result": "passed",
+      "groupId": "dddf244f-faae-4c06-bffa-96294dfcdcb5",
+      "message": "前端 健康检查超时；核对日志、端口和健康路径；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        33604,
+        29876,
+        33812,
+        52248
+      ]
+    },
+    {
+      "name": "real-late-fail-cleanup",
+      "result": "passed",
+      "groupId": "766cc4b4-29a1-4c60-b70a-bbefa9e5c8fd",
+      "message": "前端 运行进程退出：退出码 17；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        34116,
+        33992,
+        13580,
+        35932
+      ]
+    },
+    {
+      "name": "v3-v4-transactional-migration-existing-data-retained",
+      "result": "passed",
+      "oldPath": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-xcTCh4\\v3.sqlite"
+    },
+    {
+      "name": "real-stalled-startup-health-cancellation-full-tree-cleanup",
+      "result": "passed",
+      "groupId": "8e1aeff6-8f0e-4e67-b83c-7cdfc62c4d89",
+      "pids": [
+        39488,
+        45528,
+        43712,
+        45840
+      ]
+    }
+  ]
+}

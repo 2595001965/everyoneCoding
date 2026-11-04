@@ -1,0 +1,39 @@
+{
+  "id": "T024",
+  "title": "实现 Flutter Android/iOS 工程生成",
+  "phase": "S1",
+  "dependencies": [
+    "T006",
+    "T021",
+    "T022"
+  ],
+  "paths": [
+    "packages/codegen-flutter",
+    "templates/flutter-app",
+    "tooling/dart"
+  ],
+  "implementation": [
+    "从设计模型生成标准 Flutter/Dart 工程、Widget、路由、状态、校验与 API 客户端，两移动端均有配置",
+    "建立元素 ID 到 Dart 节点/符号的映射，平台差异使用显式扩展属性",
+    "通过 Dart 分析/格式化工具验证增量回写，保留用户手工逻辑并报告冲突"
+  ],
+  "acceptance": [
+    "生成项目通过 Dart 静态分析和组件测试，Android/iOS 配置齐全",
+    "表单、列表、导航和异步接口状态在运行样本中可验证",
+    "一次局部元素修改不重写无关 Dart 文件，ID 及备注映射持续有效"
+  ],
+  "boundary": "本任务负责工程生成；真实 Android 和 iOS 启动/构建分别在 T028/T030 验证，Flutter Web 预览不替代原生验收。",
+  "status": "done",
+  "requirements": [
+    "DESIGN-04",
+    "DESIGN-06",
+    "DESIGN-07",
+    "DESIGN-09",
+    "GEN-01"
+  ],
+  "contractReady": false,
+  "report": "docs/coding/reports/T024.md",
+  "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+  "taskFile": "docs/coding/tasks/T024.md",
+  "reportFile": "docs/coding/reports/T024.md"
+}

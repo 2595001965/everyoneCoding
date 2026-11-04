@@ -1,0 +1,47 @@
+✔ strict snapshot paths, aliases, sensitive paths, budget and argv reject untrusted parameters (2.225ms)
+✔ fixed tool plans distinguish simulator, signed IPA and Xcode archive (5.2073ms)
+✔ real HTTP authenticates every route and reports absent macOS capability truthfully (155.7979ms)
+✖ one idempotency key executes once; conflicting content is rejected before a second execution (51.8417ms)
+✔ nonzero exit and zero-exit missing output both fail without a publishable artifact (443.2816ms)
+✔ cancel and timeout terminate a live process tree; capacity and terminal states remain consistent (2984.2639ms)
+✔ runner restart preserves running intent as unknown and never re-executes it (12.0659ms)
+✔ corrupt dedupe row stops startup instead of silently forgetting an execution (6.4279ms)
+✔ snapshot source bytes are preserved, credential files omitted and symbolic/hard links refused (5.3174ms)
+✔ streamed secrets and split bearer tokens do not reach durable logs or child environment (242.131ms)
+✔ desktop persists intent before lost response; restart queries the same job and downloads verified bytes (266.2792ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4335.5024
+
+✖ failing tests:
+
+test at tests\runtime\remote-build.test.mjs:76:1
+✖ one idempotency key executes once; conflicting content is rejected before a second execution (51.8417ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Idempotency/. Input:
+  
+  'Error: 400 CONFLICT: Contract validation failed. Correct the indicated field and retry.'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/remote-build.test.mjs:81:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: 400 CONFLICT: Contract validation failed. Correct the indicated field and retry.
+        at RemoteBuildClient.<anonymous> (file:///F:/code/program/everyonecode/packages/remote-build/dist/client.js:79:23)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async RemoteBuildClient.submit (file:///F:/code/program/everyonecode/packages/remote-build/dist/client.js:19:44)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/remote-build.test.mjs:81:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /Idempotency/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

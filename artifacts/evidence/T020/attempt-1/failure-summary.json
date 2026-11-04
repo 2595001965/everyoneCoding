@@ -1,0 +1,17 @@
+{
+  "result": "failed",
+  "nativeExitCode": 1,
+  "tests": 11,
+  "passed": 5,
+  "failed": 6,
+  "skipped": 0,
+  "note": "First actual native test result recorded from tool output; this is a failure summary, not a reconstructed raw log.",
+  "failures": [
+    { "name": "immutable source snapshots", "reason": "DocumentCenter.confirm rejected unreviewed affected objects; test setup must perform the real review step." },
+    { "name": "global relevance", "reason": "Fixture passed target:undefined instead of omitting the optional JSON field." },
+    { "name": "storage worker", "reason": "Test ran before rebuilding the changed desktop worker; old compiled worker rejected context.execute." },
+    { "name": "openai-chat envelope budget", "reason": "9000 Token budget was sufficient for the actual request, so the expected failed state was incorrect; fixed to derive a one Token short budget from the observed envelope." },
+    { "name": "openai-responses envelope budget", "reason": "Same budget setup error as Chat." },
+    { "name": "anthropic-messages envelope budget", "reason": "Same budget setup error as Chat." }
+  ]
+}

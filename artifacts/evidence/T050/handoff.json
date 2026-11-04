@@ -1,0 +1,517 @@
+{
+  "recordedAt": "2026-10-24T04:50:20.747Z",
+  "task": "T050",
+  "state": "implemented",
+  "contractReady": true,
+  "taskOnly": true,
+  "unexpected": [],
+  "changed": [
+    {
+      "path": "apps/desktop/src/node/main.ts",
+      "sha256": "4e6176bed92d9d77c79015dff2a19978b537ed93e6b9591b25287db0c488ab54"
+    },
+    {
+      "path": "apps/desktop/src/node/preload.cts",
+      "sha256": "3f940ff99ebd12de6acd25e12448a2b43d4c857eaff6c818b41022b4d890421c"
+    },
+    {
+      "path": "apps/desktop/src/node/runtime-worker.ts",
+      "sha256": "a80a46b58e27563ad9c1428e667d8f0eb4b3d22c996f663d1388dea2cb8b2efb"
+    },
+    {
+      "path": "apps/desktop/src/renderer/main.tsx",
+      "sha256": "a3b33f3cd401728c8eae21b4b4e5984e7e0a71581601a63021de18660435f0d0"
+    },
+    {
+      "path": "packages/agent-runtime/src/index.ts",
+      "sha256": "0f6c8c226f4b7e554e69eab27699cf4014160b1f9babd4ce183d763415ba30ef"
+    },
+    {
+      "path": "packages/agent-runtime/src/protocol.ts",
+      "sha256": "7e537a4b2b416e37a8eea56dac2c08ebed12b3bf17cb1d71659fc6eabc22bfc4"
+    },
+    {
+      "path": "packages/git/src/conflicts/index.ts",
+      "sha256": "434e84ef88251ec69f03765f58b024ed55d259ed11992da1d01295caa24947b6"
+    },
+    {
+      "path": "packages/git/src/index.ts",
+      "sha256": "f11b197d48eab7422311835cbe7d580279e131745255321c994c7d623fd2f083"
+    },
+    {
+      "path": "packages/storage/src/index.ts",
+      "sha256": "1b0652a4935b0e4ab4188ee06b6d6ddc0200ba841960bb4803509cad48057b98"
+    },
+    {
+      "path": "packages/ui/src/workbench-protocol.ts",
+      "sha256": "4b4af78525dae4d074ce17e291d5965b8c1ebfa6d98019c6e94034b69ba7e66b"
+    },
+    {
+      "path": "packages/ui/src/workbench.tsx",
+      "sha256": "f3b8f275f240a2ddc5d84eb33d65f1bd0140aae5cafbe0f4939e9703b30b861e"
+    },
+    {
+      "path": "docs/coding/tasks.json",
+      "sha256": "99980c683341c80d828300b5f88ab4119a5ee38413ff629622f903d430e563c4"
+    },
+    {
+      "path": "tests/e2e/contracts-smoke.mjs",
+      "sha256": "e956ed92a49b94c5b3d7fb7a92efb81a13472c59d6dc202e8a55e51bf23a5181"
+    },
+    {
+      "path": "tests/e2e/engineering-smoke.mjs",
+      "sha256": "dcd050134aa851edf14457d34bc48d3eb6570dcf9af914b6c6f007ebf4e5bbe3"
+    },
+    {
+      "path": "tooling/verify-task.mjs",
+      "sha256": "930b433ff0073a83b7bb58f803320fd204a9e719b2c56f036620a702a3772c44"
+    },
+    {
+      "path": "tooling/workspace.mjs",
+      "sha256": "b5f8f1cf6a5e275f15c1a6cc91f4f9785dfafc5f746becb16989337d373ea4f9"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "b5c4ba6d71f1f948128e7a086a71e6d717f55b80418e2ab4655713a40ad0202d"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "sha256": "eda5acecbb31ee20685d203d20b4ee51baebcb295a26d4e7d808a4870f8b4d14"
+    }
+  ],
+  "preservedFiles": 841,
+  "reportsPreserved": true,
+  "frozenInputDrift": [],
+  "verification": {
+    "task": "T050",
+    "recordedAt": "2026-10-24T04:43:45.338Z",
+    "evidence": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T050\\runs\\2026-10-24T04-20-16.945Z-verify",
+    "localResult": "passed",
+    "externalResult": "incomplete",
+    "releaseReady": false,
+    "sourceFrozen": true,
+    "predecessorEvidencePreserved": true,
+    "sourceFiles": 687,
+    "predecessorEvidenceFiles": 19107,
+    "results": [
+      {
+        "name": "lint",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tooling/workspace.mjs",
+          "lint"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "typecheck",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tooling/workspace.mjs",
+          "typecheck"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "build",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tooling/workspace.mjs",
+          "build"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "contracts-and-consumers",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=600000",
+          "tests/runtime/orchestrator.test.mjs",
+          "tests/runtime/agent.test.mjs",
+          "tests/runtime/context-agent.test.mjs",
+          "tests/contracts/planner.test.mjs",
+          "tests/runtime/changesets.test.mjs",
+          "tests/runtime/git-conflicts.test.mjs",
+          "tests/contracts/workbench.test.mjs",
+          "tests/contracts/openai.test.mjs",
+          "tests/contracts/anthropic.test.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "orchestrator-ui",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tests/e2e/orchestrator-smoke.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "agent-ui",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tests/e2e/agent-smoke.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "planner-ui",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tests/e2e/planner-smoke.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "contracts-ui",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tests/e2e/contracts-smoke.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      },
+      {
+        "name": "engineering-ui",
+        "command": [
+          "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+          "tests/e2e/engineering-smoke.mjs"
+        ],
+        "exitCode": 0,
+        "result": "passed"
+      }
+    ],
+    "inheritedExternalChecks": [
+      {
+        "name": "real-provider-parallel-Agents",
+        "result": "not_run",
+        "reason": "本轮四Agent负载为明确SSE协议样本；文件/SQLite/ChangeSet/进程/桌面真实。不以协议样本冒充实际外部模型并发。T013/T014完整流/工具/缓存/用量、旧未知费用及T035真实三端工作流仍待验"
+      },
+      {
+        "name": "Apple-native",
+        "result": "not_run",
+        "reason": "继承T029/T030/T031/T032/T033/T036认证macOS/Xcode/iOS运行、备注选择、修改重跑、构建签名及故障；不以Windows/Android/Flutter Tester代替"
+      },
+      {
+        "name": "Git-and-other-inherited",
+        "result": "incomplete",
+        "reason": "T042真实AI合并、T041系统Git凭据/外部私库/真实AI建议；真实邮件/Google/GitHub/微信回调（T010契约仍false）、Android物理ARM64/USB/插件生产签名、T026最终消费者、Windows安装更新签名/新机器/云CI、五来源实际skill调用、部署运维恢复和支付商业输入、T005/T006/T017旧证据缺口均保持。已通过Flutter/Android/PostgreSQL/T055事实不改写为缺工具"
+      }
+    ]
+  },
+  "reportSha256": "83276ee884e500158fa9b3706a7dd368ad39682b1388031ecbbbb9fa2086fa5a",
+  "externalLockUnchanged": true,
+  "artifacts": [
+    {
+      "path": "packages/agent-orchestrator/dist/index.d.ts",
+      "sha256": "462e8a152a5717789dc1e4d783b36ac369e7d06a6b0a1c673233527c685b423d"
+    },
+    {
+      "path": "packages/agent-orchestrator/dist/index.js",
+      "sha256": "e89c2f754e7ec79771cac8d51a2dffe2a8bcd433cab73b3d1f52e0a575a7814b"
+    },
+    {
+      "path": "packages/agent-orchestrator/dist/protocol.d.ts",
+      "sha256": "f1c3a3ad5e8bb6788e08938b7b728e721b1327e8c5ce7acc15f24585b5638e75"
+    },
+    {
+      "path": "packages/agent-orchestrator/dist/protocol.js",
+      "sha256": "7a965f855f7e173bb84acdc71bde0a0e474b890de811d65954e599b1d988cd59"
+    },
+    {
+      "path": "packages/agent-orchestrator/dist/workspace.d.ts",
+      "sha256": "e21ebc959b0df498252a6c8f2899cd23a5d6432534d6129772a13d79d74a6637"
+    },
+    {
+      "path": "packages/agent-orchestrator/dist/workspace.js",
+      "sha256": "b567c0f7e9fa8197a0ea4071b6649d0eb462e1358556b94f809b57642721a0da"
+    },
+    {
+      "path": "packages/agent-runtime/dist/index.d.ts",
+      "sha256": "5bd23714ddbe315ebd0757789449853574adb1735028a720365297906679dad0"
+    },
+    {
+      "path": "packages/agent-runtime/dist/index.js",
+      "sha256": "9e47d4712e4272593335b11d90f9a2277f04b231b8181ce7a297c8d6ef4735ce"
+    },
+    {
+      "path": "packages/agent-runtime/dist/memory-extraction.d.ts",
+      "sha256": "a1fef339de154b629ac33509d622704658313f004c4aaf6cddf27b52fdc5965b"
+    },
+    {
+      "path": "packages/agent-runtime/dist/memory-extraction.js",
+      "sha256": "7810d55a04f311c5ab38df2165a8271e22e3455651e1caa8d3c187dbada1f951"
+    },
+    {
+      "path": "packages/agent-runtime/dist/protocol.d.ts",
+      "sha256": "663055fc7bf122c343f86aab750944983bb7e9642665b488473608f3d4d3cd0a"
+    },
+    {
+      "path": "packages/agent-runtime/dist/protocol.js",
+      "sha256": "79c22c9054b3200d09cd8cedd6aecad319fca48541b17e2214942208d4b86cec"
+    },
+    {
+      "path": "packages/agent-runtime/dist/tools.d.ts",
+      "sha256": "3f3455e87770dfcf6e6ca5e0af3402f1427c93c6aca082b9c6b09f6f9f8ee313"
+    },
+    {
+      "path": "packages/agent-runtime/dist/tools.js",
+      "sha256": "e9640b93cddae25735e177d9038a1d021beebacb40a6f1d96233ad484e382202"
+    },
+    {
+      "path": "packages/git/dist/ai.d.ts",
+      "sha256": "fe8fa635f40676790ab6531b82dbd677594a9c1245e6a50b9f9e73e069000dce"
+    },
+    {
+      "path": "packages/git/dist/ai.js",
+      "sha256": "be90895131dbfe6760ccb1a25b0cab0d982aecb6544a36fbf6005e2905653571"
+    },
+    {
+      "path": "packages/git/dist/conflicts/blob.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/git/dist/conflicts/blob.js",
+      "sha256": "405f96b62f171f60019db434ebf81e429acfb4b03fd61a7e8213bffe02b03c0a"
+    },
+    {
+      "path": "packages/git/dist/conflicts/index.d.ts",
+      "sha256": "05680cecadf58b773a8e556d274b3774923592e7f4d0a8c3b4efe1cfcac3b550"
+    },
+    {
+      "path": "packages/git/dist/conflicts/index.js",
+      "sha256": "972b7140cc9cd2f0bf0460ae49d257780eeb694e20ac5b6aefd54cf4612c8c47"
+    },
+    {
+      "path": "packages/git/dist/conflicts/protocol.d.ts",
+      "sha256": "b321c4aaaa216b14951adf8d6bbc6a7e2298eeab62362dea4a55c4b636b98b22"
+    },
+    {
+      "path": "packages/git/dist/conflicts/protocol.js",
+      "sha256": "83cf0eb67a2fa6a8d5015ebd7134aecd3f1c77349ecf5e63ce1720b7584f0d53"
+    },
+    {
+      "path": "packages/git/dist/conflicts/snapshot.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/git/dist/conflicts/snapshot.js",
+      "sha256": "c5bcda94dc6f459c42cbd70715fb2b6a29c1634286ff4d5323da5198cdcc8dbc"
+    },
+    {
+      "path": "packages/git/dist/failure.d.ts",
+      "sha256": "d7683cd13430ab8f5ae64c15a195a8df2de68fa7be16e0c43e135660e0e8bc8f"
+    },
+    {
+      "path": "packages/git/dist/failure.js",
+      "sha256": "022a5abbf7db22cc5f6571c57a97073ffd5f7cd6feeaccd347b07aecdcc06d82"
+    },
+    {
+      "path": "packages/git/dist/index.d.ts",
+      "sha256": "e4271a7d0609d02aac8e5b202740761f9e20d4ebd39c66c256323bb73e3ba754"
+    },
+    {
+      "path": "packages/git/dist/index.js",
+      "sha256": "e72f5081107cbe91498df63d49c1c6ad92ded7780fb42b939e776a95601d6570"
+    },
+    {
+      "path": "packages/git/dist/probe.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/git/dist/probe.js",
+      "sha256": "569b3d10aa8c51a49acbe6252a3f389c15aff3bdd65b20bf5fac68d0e6235eff"
+    },
+    {
+      "path": "packages/git/dist/protocol.d.ts",
+      "sha256": "9aae643c751601f9432f8e498259da7fedf11770957f42f228c3901af2483227"
+    },
+    {
+      "path": "packages/git/dist/protocol.js",
+      "sha256": "5f44a3b25d45c069ba9e533bbbb42aecc83c6b99f54e7dfecf10fd3ffacad7d7"
+    },
+    {
+      "path": "packages/storage/dist/index.d.ts",
+      "sha256": "f7bb09de6c018941cc9fefdf8484f6adc1d9bf1d6fe0a0e8283b91e3c0493f35"
+    },
+    {
+      "path": "packages/storage/dist/index.js",
+      "sha256": "df5f41879efeaf45e30e15b58359ca904a1bbe60c531cdba03127136ac545964"
+    },
+    {
+      "path": "packages/storage/dist/migrations.d.ts",
+      "sha256": "182834328b15c895544c0ca6798585371eea4bed2cfe64c20e5115bfdc454714"
+    },
+    {
+      "path": "packages/storage/dist/migrations.js",
+      "sha256": "dc4c1cfbc6d0e5a72f4f34fe555a39cfb38d079b57d94373daf59dd4a6412632"
+    },
+    {
+      "path": "packages/storage/dist/protocol.d.ts",
+      "sha256": "ff5ae8111419f480df7637091b362744603f438b3c6f9b486adffc65495d1468"
+    },
+    {
+      "path": "packages/storage/dist/protocol.js",
+      "sha256": "f546b1dd8477c94b14a6bf2b5667ac4475407cf60f709b62443b8502c692f4d9"
+    },
+    {
+      "path": "packages/storage/dist/service.d.ts",
+      "sha256": "993b197445700ea79754a4dd6f64910b943506c45d7beb7629e170b61248623e"
+    },
+    {
+      "path": "packages/storage/dist/service.js",
+      "sha256": "414011da4cd73294836f113e8c50319ba9639b15f1f49724668d84a0c58f9069"
+    },
+    {
+      "path": "apps/desktop/dist/node/agent-host.js",
+      "sha256": "1fcc23e8c20ae7e79302d62e92848cbb45ce85313a3bd5bf590bddf7d00cce8d"
+    },
+    {
+      "path": "apps/desktop/dist/node/anthropic-host.js",
+      "sha256": "8030beac6115c5681fec9c7bddee423e920e3dea3c1f05980074b82bbcb4ba01"
+    },
+    {
+      "path": "apps/desktop/dist/node/builds-host.js",
+      "sha256": "6be26d10a8db90b5bc9bd9f2916b7b2413be519688ab6ad0d8b6606290b9bb0a"
+    },
+    {
+      "path": "apps/desktop/dist/node/health-worker.js",
+      "sha256": "9fe9ebabb7ba96b86907d14eab502d7d7cb967fde66b5b159d3cd7c6e80d24c7"
+    },
+    {
+      "path": "apps/desktop/dist/node/main.js",
+      "sha256": "18bb53b8635a9afa66d3203e5a07b3179b34bd5d6f4ab7d569402b9c94f9bfc8"
+    },
+    {
+      "path": "apps/desktop/dist/node/openai-host.js",
+      "sha256": "d47bdabed017c1a0a20ea720a09b32949148e69264e979bb31379ea0fe8715dc"
+    },
+    {
+      "path": "apps/desktop/dist/node/preload.cjs",
+      "sha256": "5686f96aa3c8f568c873c5cb5417994a15f1fac448327273dfa218d359b672ec"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview-control.js",
+      "sha256": "1af3d2350101b13b9ecda05ff8396eae6c9f5786aa8e0a65bd2b348a07177ec1"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview.js",
+      "sha256": "17d43731363d3072dcd60cbb3fc8ceb88b3a0e057ce4bc98bc86bb9f287e3f6e"
+    },
+    {
+      "path": "apps/desktop/dist/node/provider-host.js",
+      "sha256": "e7e87e730a872ef6583f97550a6dc3e6d4ba464cf95f395b848f107a6967204d"
+    },
+    {
+      "path": "apps/desktop/dist/node/runtime-worker.js",
+      "sha256": "da833fd5ef18ffde54493d07199a0de8bf5550d0fd39087006a19163ca13c4c0"
+    },
+    {
+      "path": "apps/desktop/dist/node/storage-worker.js",
+      "sha256": "a0f207b61a765708e2836450b69bb69d8770b3a6e41b7883f3f60d01ff30aee6"
+    },
+    {
+      "path": "apps/desktop/dist/node/window-state.js",
+      "sha256": "f0b9c53198371f052883f19fb613f41373dd23c56c4be8b4f016cd8d2e3c15b6"
+    },
+    {
+      "path": "apps/desktop/dist/node/workflow-host.js",
+      "sha256": "66428b67e793f48152806f332b857fd6086c03d94077cef8487a61932d017d24"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-BMjVNUWh.js",
+      "sha256": "973acd414ff2fc1930fbe91248192221a4e005fdab38c396a6dc28993a1ba67e"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-BnmdOI8c.css",
+      "sha256": "8fb99ad40943dcfae4f352033362d4ce1a9b657c148aa77ad84cd7fa6348b65f"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/index.html",
+      "sha256": "2efd31c55dff872011ad003e085315659a2b8ed81800e77676a9d4dd0e10ebde"
+    }
+  ],
+  "releaseGates": [
+    {
+      "task": "T045",
+      "required": "all_done",
+      "incomplete": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ]
+    },
+    {
+      "task": "T066",
+      "required": "all_done",
+      "incomplete": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ]
+    }
+  ],
+  "userProcessIncident": "pre-existing proxy mistakenly terminated in PID traversal; exact observed launch restored and original port confirmed, see proxy-restoration-verified.json"
+}

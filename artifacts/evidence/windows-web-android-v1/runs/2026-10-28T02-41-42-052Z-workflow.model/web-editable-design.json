@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "ref": {
+    "identityId": "cc5708e1-d7d2-4059-ab65-130f3b649532",
+    "projectId": "239ce19e-6af1-4ad6-a85f-d7e435c60114",
+    "stableId": "e0ba3b0e-ea31-4f30-88e2-5d4d5c0eb443",
+    "version": 2,
+    "kind": "document"
+  },
+  "name": "从零事项管理真实模型流程 · web",
+  "target": "web",
+  "pages": [
+    {
+      "id": "d7cd1871-4546-4b2d-b661-a98605fb9399",
+      "name": "事项列表与新建",
+      "route": "/",
+      "rootNodeId": "c043da3d-0556-4c85-9030-f193e665fcd7"
+    },
+    {
+      "id": "a4276f9a-8e95-4da8-a786-cc48be537496",
+      "name": "事项详情",
+      "route": "/items/:id",
+      "rootNodeId": "28b048b8-2164-40c7-ac91-0c964f8fcd09"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c043da3d-0556-4c85-9030-f193e665fcd7",
+      "name": "事项列表与新建页面",
+      "kind": "container",
+      "children": [
+        "469ddf63-8e87-4c56-bde5-3a2f2b9dc683",
+        "64c7157e-c17f-461a-aad8-809002a78e59",
+        "60ac6168-5f8b-43b8-8b2d-607085f317ad"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "469ddf63-8e87-4c56-bde5-3a2f2b9dc683",
+      "name": "列表说明与服务端状态提示",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "我的事项｜从真实后端加载当前登录用户的事项。加载中显示进度；无事项时提示创建；网络失败可重试；未登录或无权限时显示原因并引导安全返回。（当前设计编辑验收）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "64c7157e-c17f-461a-aad8-809002a78e59",
+      "name": "新事项标题",
+      "kind": "input",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "value": "",
+        "placeholder": "输入事项标题（2～80字）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "60ac6168-5f8b-43b8-8b2d-607085f317ad",
+      "name": "创建事项",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "校验标题并提交创建；标题无效时保留输入并提示原因，API失败时保留输入并提供重试或返回编辑。创建成功后返回列表，由后端数据刷新列表。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "28b048b8-2164-40c7-ac91-0c964f8fcd09",
+      "name": "事项详情页面",
+      "kind": "container",
+      "children": [
+        "2fd9f5b7-9411-4780-9ccd-d99cf03a0cb1",
+        "8c75f274-0985-4433-9783-6c5c6e2c629b"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "2fd9f5b7-9411-4780-9ccd-d99cf03a0cb1",
+      "name": "事项详情与加载状态",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "事项详情｜按路由事项 ID 从真实后端读取标题和完成状态。显示加载中、读取失败与重试提示；无权限时说明原因并返回安全页面。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "8c75f274-0985-4433-9783-6c5c6e2c629b",
+      "name": "切换完成状态",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "切换完成状态并提交真实 API；以服务端响应更新界面。请求失败时保留原状态、显示错误并允许重试。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    }
+  ],
+  "components": [],
+  "states": [],
+  "platformExtensions": {},
+  "sources": []
+}

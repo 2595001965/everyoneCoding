@@ -1,0 +1,5 @@
+import { readFile, writeFile } from 'node:fs/promises';
+for (const file of ['apps/desktop/package.json', 'apps/platform-api/package.json', 'apps/portal/package.json']) { const json = JSON.parse(await readFile(file, 'utf8')); json.dependencies['@everyonecode/pricing'] = 'workspace:*'; await writeFile(file, JSON.stringify(json, null, 2) + '\n'); }
+const file = 'tooling/workspace.mjs', text = await readFile(file, 'utf8'); await writeFile(file, text.replace("'packages/usage/tsconfig.json',", "'packages/usage/tsconfig.json', 'packages/pricing/tsconfig.json',"));
+const indexFile = 'docs/coding/tasks.json', index = JSON.parse(await readFile(indexFile, 'utf8')), task = index.tasks.find(task => task.id === 'T053'); task.status = 'in_progress'; await writeFile(indexFile, JSON.stringify(index, null, 2) + '\n');
+const usageFile = 'apps/desktop/src/renderer/features/usage/usage-panel.tsx'; await writeFile(usageFile, (await readFile(usageFile, 'utf8')).replace('价格未知；费用待核对；不提供余额。', '费用来源与明细见价格与费用核对；服务端已结算金额尚未提供，不提供余额。'));

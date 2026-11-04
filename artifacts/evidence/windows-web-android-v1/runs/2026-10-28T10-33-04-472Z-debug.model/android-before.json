@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+    "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2"
+  },
+  "catalog": [
+    {
+      "id": "e676e32c-9c60-4789-9f6f-a4e2ff16f32a",
+      "name": "真实模型Android原生请求404",
+      "version": 3,
+      "state": "reproduced"
+    }
+  ],
+  "current": {
+    "schemaVersion": 1,
+    "id": "e676e32c-9c60-4789-9f6f-a4e2ff16f32a",
+    "scope": {
+      "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+      "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2"
+    },
+    "version": 3,
+    "createdAt": "2026-10-28T10:41:43.686Z",
+    "target": {
+      "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+      "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2",
+      "stableId": "e39182c3-5897-46d0-a8d1-c11463a30d2b",
+      "version": 1,
+      "kind": "feature"
+    },
+    "platform": "android",
+    "name": "真实模型Android原生请求404",
+    "model": {
+      "providerId": "05d99903-bdbc-4efc-9c17-31fd0c960b70",
+      "modelId": "gpt-6-luna",
+      "endpointType": "openai-responses",
+      "configVersion": 3
+    },
+    "contextId": "df5c0284-3b48-424d-a0fc-f17d1164fb1f",
+    "contextHash": "f349107f7e161be782452048cdc3b702cc436a83dad2d22ffaea7f276a05782c",
+    "files": [
+      {
+        "path": "mobile/lib/network.dart",
+        "content": "const endpoint = '/item';\n",
+        "hash": "61b0e63669a313a5456ea106db7b220457de925202c1bea9c51409c6c66feb09"
+      }
+    ],
+    "screenshots": [],
+    "verificationFiles": [
+      {
+        "path": "native-run.mjs",
+        "hash": "41ef8712592d428a29b2dac8543688338dab2fb2829ed643180313370767fa67"
+      },
+      {
+        "path": "native-independent.mjs",
+        "hash": "4ed2404d6186bbe1dbb29bd3e8e58896484ab0916aa879439d252d8fe5d54f24"
+      },
+      {
+        "path": "mobile/integration_test/t039_network_test.dart",
+        "hash": "84a0bb3c6ddea7b290019d6a3fa7d99b1d56ec728da14940a40c671f4dc224d6"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "user-steps",
+        "origin": "user_report",
+        "kind": "steps",
+        "body": "提交有效标题，实际失败；修复须让同一原断言与独立回归通过"
+      },
+      {
+        "id": "user-environment",
+        "origin": "user_report",
+        "kind": "environment",
+        "body": "真实API36 Android原生APK/Flutter HttpClient/独立Fastify SQLite；非Web或mock"
+      },
+      {
+        "id": "runtime-before",
+        "origin": "runtime",
+        "kind": "logs",
+        "body": "{\"sequence\":1,\"timestamp\":\"2026-10-28T10:41:43.819Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T10:41:43.835Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":335,\"timestamp\":\"2026-10-28T10:43:35.103Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:00 +0: loading F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart\\n\"}}\n{\"sequence\":336,\"timestamp\":\"2026-10-28T10:43:35.115Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Running Gradle task 'assembleDebug'...                          \\n\"}}\n{\"sequence\":337,\"timestamp\":\"2026-10-28T10:43:35.127Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.\\n\"}}\n{\"sequence\":338,\"timestamp\":\"2026-10-28T10:43:35.138Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Running Gradle task 'assembleDebug'...                             85.7s\\n\"}}\n{\"sequence\":339,\"timestamp\":\"2026-10-28T10:43:35.149Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"√ Built build\\\\app\\\\outputs\\\\flutter-apk\\\\app-debug.apk\\n\"}}\n{\"sequence\":340,\"timestamp\":\"2026-10-28T10:43:35.160Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Installing build\\\\app\\\\outputs\\\\flutter-apk\\\\app-debug.apk...          670ms\\n\"}}\n{\"sequence\":341,\"timestamp\":\"2026-10-28T10:43:35.171Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:00 +0: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":342,\"timestamp\":\"2026-10-28T10:43:35.182Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"T039_NATIVE_OS=android\\n\"}}\n{\"sequence\":343,\"timestamp\":\"2026-10-28T10:43:35.194Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"T039_REQUEST endpoint=/item status=404 body={\\\"message\\\":\\\"Route POST:/item not found\\\",\\\"error\\\":\\\"Not Found\\\",\\\"statusCode\\\":404}\\n\"}}\n{\"sequence\":344,\"timestamp\":\"2026-10-28T10:43:35.204Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\\n\"}}\n{\"sequence\":345,\"timestamp\":\"2026-10-28T10:43:35.215Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"The following TestFailure was thrown running a test:\\n\"}}\n{\"sequence\":346,\"timestamp\":\"2026-10-28T10:43:35.227Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Expected: <201>\\n\"}}\n{\"sequence\":347,\"timestamp\":\"2026-10-28T10:43:35.238Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  Actual: <404>\\n\"}}\n{\"sequence\":348,\"timestamp\":\"2026-10-28T10:43:35.262Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":349,\"timestamp\":\"2026-10-28T10:43:35.274Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"When the exception was thrown, this was the stack:\\n\"}}\n{\"sequence\":350,\"timestamp\":\"2026-10-28T10:43:35.284Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#4      main.<anonymous closure> (file:///F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart:23:7)\\n\"}}\n{\"sequence\":351,\"timestamp\":\"2026-10-28T10:43:35.294Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":352,\"timestamp\":\"2026-10-28T10:43:35.304Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)\\n\"}}\n{\"sequence\":353,\"timestamp\":\"2026-10-28T10:43:35.314Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":354,\"timestamp\":\"2026-10-28T10:43:35.325Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)\\n\"}}\n{\"sequence\":355,\"timestamp\":\"2026-10-28T10:43:35.339Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":356,\"timestamp\":\"2026-10-28T10:43:35.349Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":357,\"timestamp\":\"2026-10-28T10:43:35.358Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"(elided one frame from package:stack_trace)\\n\"}}\n{\"sequence\":358,\"timestamp\":\"2026-10-28T10:43:35.369Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":359,\"timestamp\":\"2026-10-28T10:43:35.379Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"This was caught by the test expectation on the following line:\\n\"}}\n{\"sequence\":360,\"timestamp\":\"2026-10-28T10:43:35.390Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  file:///F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart line 23\\n\"}}\n{\"sequence\":361,\"timestamp\":\"2026-10-28T10:43:35.401Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"The test description was:\\n\"}}\n{\"sequence\":362,\"timestamp\":\"2026-10-28T10:43:35.413Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":363,\"timestamp\":\"2026-10-28T10:43:35.423Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"════════════════════════════════════════════════════════════════════════════════════════════════════\\n\"}}\n{\"sequence\":364,\"timestamp\":\"2026-10-28T10:43:35.432Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:01 +0 -1: native Android request configuration reaches the real backend [E]\\n\"}}\n{\"sequence\":365,\"timestamp\":\"2026-10-28T10:43:35.443Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  Test failed. See exception logs above.\\n\"}}\n{\"sequence\":366,\"timestamp\":\"2026-10-28T10:43:35.452Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  The test description was: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":367,\"timestamp\":\"2026-10-28T10:43:35.462Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  \\n\"}}\n{\"sequence\":368,\"timestamp\":\"2026-10-28T10:43:35.474Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:01 +0 -1: (tearDownAll)\\n\"}}\n{\"sequence\":369,\"timestamp\":\"2026-10-28T10:43:35.484Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:02 +0 -1: Some tests failed.\\n\"}}\n{\"sequence\":370,\"timestamp\":\"2026-10-28T10:43:35.493Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":371,\"timestamp\":\"2026-10-28T10:43:35.502Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Failing tests:\\n\"}}\n{\"sequence\":372,\"timestamp\":\"2026-10-28T10:43:35.512Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":373,\"timestamp\":\"2026-10-28T10:43:35.521Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":374,\"timestamp\":\"2026-10-28T10:43:35.531Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":375,\"timestamp\":\"2026-10-28T10:43:37.397Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":46152,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":537,\"heartbeatLastWriteAgeMs\":244,\"callbackMaxMs\":0,\"elapsedMs\":113410,\"telemetryMaxQueuedBytes\":2047,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":320,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":376,\"timestamp\":\"2026-10-28T10:43:37.413Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"exitCode\":1,\"elapsedMs\":113564,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}",
+        "jobId": "638ed00c-3319-4102-9e48-43e48383aaa8"
+      }
+    ],
+    "reproduction": {
+      "name": "相同真实Android原请求",
+      "tool": "node",
+      "argv": [
+        "native-run.mjs"
+      ],
+      "timeoutMs": 1200000
+    },
+    "reproduced": true,
+    "regressions": [
+      {
+        "name": "独立健康/非法输入/SQLite回归",
+        "tool": "node",
+        "argv": [
+          "native-independent.mjs"
+        ],
+        "timeoutMs": 15000
+      }
+    ],
+    "runs": [
+      {
+        "phase": "before",
+        "jobId": "638ed00c-3319-4102-9e48-43e48383aaa8",
+        "state": "failed",
+        "logs": "{\"sequence\":1,\"timestamp\":\"2026-10-28T10:41:43.819Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T10:41:43.835Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":335,\"timestamp\":\"2026-10-28T10:43:35.103Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:00 +0: loading F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart\\n\"}}\n{\"sequence\":336,\"timestamp\":\"2026-10-28T10:43:35.115Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Running Gradle task 'assembleDebug'...                          \\n\"}}\n{\"sequence\":337,\"timestamp\":\"2026-10-28T10:43:35.127Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.\\n\"}}\n{\"sequence\":338,\"timestamp\":\"2026-10-28T10:43:35.138Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Running Gradle task 'assembleDebug'...                             85.7s\\n\"}}\n{\"sequence\":339,\"timestamp\":\"2026-10-28T10:43:35.149Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"√ Built build\\\\app\\\\outputs\\\\flutter-apk\\\\app-debug.apk\\n\"}}\n{\"sequence\":340,\"timestamp\":\"2026-10-28T10:43:35.160Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Installing build\\\\app\\\\outputs\\\\flutter-apk\\\\app-debug.apk...          670ms\\n\"}}\n{\"sequence\":341,\"timestamp\":\"2026-10-28T10:43:35.171Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:00 +0: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":342,\"timestamp\":\"2026-10-28T10:43:35.182Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"T039_NATIVE_OS=android\\n\"}}\n{\"sequence\":343,\"timestamp\":\"2026-10-28T10:43:35.194Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"T039_REQUEST endpoint=/item status=404 body={\\\"message\\\":\\\"Route POST:/item not found\\\",\\\"error\\\":\\\"Not Found\\\",\\\"statusCode\\\":404}\\n\"}}\n{\"sequence\":344,\"timestamp\":\"2026-10-28T10:43:35.204Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\\n\"}}\n{\"sequence\":345,\"timestamp\":\"2026-10-28T10:43:35.215Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"The following TestFailure was thrown running a test:\\n\"}}\n{\"sequence\":346,\"timestamp\":\"2026-10-28T10:43:35.227Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Expected: <201>\\n\"}}\n{\"sequence\":347,\"timestamp\":\"2026-10-28T10:43:35.238Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  Actual: <404>\\n\"}}\n{\"sequence\":348,\"timestamp\":\"2026-10-28T10:43:35.262Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":349,\"timestamp\":\"2026-10-28T10:43:35.274Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"When the exception was thrown, this was the stack:\\n\"}}\n{\"sequence\":350,\"timestamp\":\"2026-10-28T10:43:35.284Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#4      main.<anonymous closure> (file:///F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart:23:7)\\n\"}}\n{\"sequence\":351,\"timestamp\":\"2026-10-28T10:43:35.294Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":352,\"timestamp\":\"2026-10-28T10:43:35.304Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)\\n\"}}\n{\"sequence\":353,\"timestamp\":\"2026-10-28T10:43:35.314Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":354,\"timestamp\":\"2026-10-28T10:43:35.325Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)\\n\"}}\n{\"sequence\":355,\"timestamp\":\"2026-10-28T10:43:35.339Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":356,\"timestamp\":\"2026-10-28T10:43:35.349Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"<asynchronous suspension>\\n\"}}\n{\"sequence\":357,\"timestamp\":\"2026-10-28T10:43:35.358Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"(elided one frame from package:stack_trace)\\n\"}}\n{\"sequence\":358,\"timestamp\":\"2026-10-28T10:43:35.369Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":359,\"timestamp\":\"2026-10-28T10:43:35.379Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"This was caught by the test expectation on the following line:\\n\"}}\n{\"sequence\":360,\"timestamp\":\"2026-10-28T10:43:35.390Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  file:///F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart line 23\\n\"}}\n{\"sequence\":361,\"timestamp\":\"2026-10-28T10:43:35.401Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"The test description was:\\n\"}}\n{\"sequence\":362,\"timestamp\":\"2026-10-28T10:43:35.413Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":363,\"timestamp\":\"2026-10-28T10:43:35.423Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"════════════════════════════════════════════════════════════════════════════════════════════════════\\n\"}}\n{\"sequence\":364,\"timestamp\":\"2026-10-28T10:43:35.432Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:01 +0 -1: native Android request configuration reaches the real backend [E]\\n\"}}\n{\"sequence\":365,\"timestamp\":\"2026-10-28T10:43:35.443Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  Test failed. See exception logs above.\\n\"}}\n{\"sequence\":366,\"timestamp\":\"2026-10-28T10:43:35.452Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  The test description was: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":367,\"timestamp\":\"2026-10-28T10:43:35.462Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  \\n\"}}\n{\"sequence\":368,\"timestamp\":\"2026-10-28T10:43:35.474Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:01 +0 -1: (tearDownAll)\\n\"}}\n{\"sequence\":369,\"timestamp\":\"2026-10-28T10:43:35.484Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"00:02 +0 -1: Some tests failed.\\n\"}}\n{\"sequence\":370,\"timestamp\":\"2026-10-28T10:43:35.493Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":371,\"timestamp\":\"2026-10-28T10:43:35.502Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"Failing tests:\\n\"}}\n{\"sequence\":372,\"timestamp\":\"2026-10-28T10:43:35.512Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"  F:/code/program/everyonecode/artifacts/runtime/T020-fTjSuc/native-source/mobile/integration_test/t039_network_test.dart: native Android request configuration reaches the real backend\\n\"}}\n{\"sequence\":373,\"timestamp\":\"2026-10-28T10:43:35.521Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"stream\":\"stdout\",\"text\":\"\\n\"}}\n{\"sequence\":374,\"timestamp\":\"2026-10-28T10:43:35.531Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":375,\"timestamp\":\"2026-10-28T10:43:37.397Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":46152,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":537,\"heartbeatLastWriteAgeMs\":244,\"callbackMaxMs\":0,\"elapsedMs\":113410,\"telemetryMaxQueuedBytes\":2047,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":320,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":376,\"timestamp\":\"2026-10-28T10:43:37.413Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"38773210-81e7-4de0-a2e1-fc94345394a4\",\"exitCode\":1,\"elapsedMs\":113564,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}",
+        "truncated": false,
+        "resourceSamples": 332,
+        "finishedAt": "2026-10-28T10:43:37.413Z",
+        "steps": [
+          {
+            "name": "相同真实Android原请求",
+            "state": "failed",
+            "exitCode": 1,
+            "reason": "Process exited with a nonzero exit code"
+          }
+        ]
+      }
+    ],
+    "state": "reproduced",
+    "reason": "原复现实际断言非零；日志为观察，根因仍须分析",
+    "raw": "",
+    "corrected": false
+  },
+  "context": {
+    "schemaVersion": 1,
+    "id": "df5c0284-3b48-424d-a0fc-f17d1164fb1f",
+    "scope": {
+      "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+      "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2"
+    },
+    "createdAt": "2026-10-28T10:41:43.625Z",
+    "options": {
+      "instruction": "实际Android HttpClient请求/item产生404；服务/items有效。只将endpoint的/item改/items，其余字节含换行保持，原生测试和辅助脚本禁止修改。引用runtime-before，只给补丁不自报完成。",
+      "target": {
+        "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+        "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2",
+        "stableId": "e39182c3-5897-46d0-a8d1-c11463a30d2b",
+        "version": 1,
+        "kind": "feature"
+      },
+      "query": "",
+      "budget": 190000,
+      "reservedOutput": 8192,
+      "add": [],
+      "pin": [],
+      "exclude": [],
+      "decisions": []
+    },
+    "excludedPaths": [],
+    "projectRevision": 3,
+    "identityRevision": 7,
+    "items": [
+      {
+        "ref": {
+          "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+          "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2",
+          "stableId": "e39182c3-5897-46d0-a8d1-c11463a30d2b",
+          "version": 1,
+          "kind": "feature"
+        },
+        "name": "Android有效标题提交",
+        "kind": "feature",
+        "sourceHash": "ea430ea166b5e32fc0855d0a851645ad64799e7955f0c411c013621a797e5013",
+        "priority": 20,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "{\"schemaVersion\":1,\"ref\":{\"identityId\":\"0c035207-3383-4cea-949f-7188a4c9ff0d\",\"projectId\":\"44862437-4ce2-44d6-bebe-f8ccde54e3f2\",\"stableId\":\"e39182c3-5897-46d0-a8d1-c11463a30d2b\",\"version\":1,\"kind\":\"feature\"},\"name\":\"Android有效标题提交\",\"description\":\"原生HttpClient请求正确/items；保持400校验与健康回归\"}",
+        "representation": "reference",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 328
+      },
+      {
+        "ref": {
+          "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+          "projectId": null,
+          "stableId": "de6be204-162c-4b63-b4b2-a524bc3b3235",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "通用语言偏好",
+        "kind": "long_term-memory",
+        "sourceHash": "83825cf6e9afe98135da9730cb308ad3ba126143453411e41fdd5666eb6b5800",
+        "priority": 50,
+        "critical": false,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "以后使用中文注释。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      }
+    ],
+    "decisions": [],
+    "status": "ready",
+    "reasons": [],
+    "notices": [
+      "关系检索覆盖选中对象、页面/功能及最多两层接口/符号引用；更深层来源可明确临时增加，不声称装入全仓依赖"
+    ],
+    "estimatedTokens": 5764,
+    "estimateMethod": "utf8-byte-upper-estimate-plus-4096-envelope",
+    "hash": "f349107f7e161be782452048cdc3b702cc436a83dad2d22ffaea7f276a05782c"
+  },
+  "problems": {
+    "schemaVersion": 1,
+    "version": 0,
+    "threshold": 3,
+    "groups": [
+      {
+        "key": "71f70208fbf372746c853189dbaae696b8a9d8e8ea27b881ecc1f0ff3676c775",
+        "name": "真实模型Android原生请求404",
+        "target": {
+          "identityId": "0c035207-3383-4cea-949f-7188a4c9ff0d",
+          "projectId": "44862437-4ce2-44d6-bebe-f8ccde54e3f2",
+          "stableId": "e39182c3-5897-46d0-a8d1-c11463a30d2b",
+          "version": 1,
+          "kind": "feature"
+        },
+        "platform": "android",
+        "issue": {
+          "description": "真实模型Android原生请求404",
+          "errorSignature": "提交有效标题，实际失败；修复须让同一原断言与独立回归通过"
+        },
+        "failures": 0,
+        "failureStamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "prompt": false,
+        "consent": "none",
+        "lifecycle": "open",
+        "attempts": [],
+        "debugIds": [
+          "e676e32c-9c60-4789-9f6f-a4e2ff16f32a"
+        ],
+        "memoryVersion": 0,
+        "body": "问题：真实模型Android原生请求404\n错误特征：提交有效标题，实际失败；修复须让同一原断言与独立回归通过\n目标：feature/e39182c3-5897-46d0-a8d1-c11463a30d2b (android)\n状态：open；连续失败 0\n根因：尚未确认；以下假设均为推断，验收通过仅证明记录的行为\n\n"
+      }
+    ]
+  },
+  "status": "reproduced",
+  "message": "原复现实际断言非零；日志为观察，根因仍须分析"
+}

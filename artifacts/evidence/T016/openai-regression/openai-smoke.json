@@ -1,0 +1,261 @@
+{
+  "recordedAt": "2026-10-13T03:16:38.757Z",
+  "result": "passed",
+  "userData": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T013-desktop-vWyCWt",
+  "checks": [
+    {
+      "name": "both-modes-real-Electron-DPAPI-IPC-HTTP-persisted-output",
+      "result": "passed"
+    },
+    {
+      "name": "tools-roundtrip-no-execution-replay-dedupe-scope-rejection",
+      "result": "passed"
+    },
+    {
+      "name": "authentication-unknown-usage-interrupted-stream-cancellation",
+      "result": "passed"
+    },
+    {
+      "name": "actual-app-exit-reopen-unknown-no-replay-and-handler-disconnection",
+      "result": "passed"
+    }
+  ],
+  "requests": [
+    {
+      "address": "/v1/chat/completions",
+      "body": {
+        "model": "chat-fixture",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "仅回复中文"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "a54ae8b0-8a51-493e-801e-bbe28b1c5a6f"
+    },
+    {
+      "address": "/v1/responses",
+      "body": {
+        "model": "responses-fixture",
+        "stream": true,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "仅回复中文"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "a5cf3272-256a-4aeb-a315-67dc01fd5e2f"
+    },
+    {
+      "address": "/v1/responses",
+      "body": {
+        "model": "responses-fixture",
+        "stream": true,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "请返回中文并调用两个工具"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "description": "查询资料",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "credentialMatches": true,
+      "attempt": "1b560974-6810-4ee2-af3e-d9466d4e12ef"
+    },
+    {
+      "address": "/v1/responses",
+      "body": {
+        "model": "responses-fixture",
+        "stream": true,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "请返回中文并调用两个工具"
+          },
+          {
+            "role": "assistant",
+            "content": "你好，世界🙂"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call-one",
+            "name": "lookup",
+            "arguments": "{\"query\":\"北京\"}"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call-two",
+            "name": "lookup",
+            "arguments": "{\"query\":\"上海\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call-one",
+            "output": "明确返回的资料结果"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call-two",
+            "output": "明确返回的资料结果"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "description": "查询资料",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "credentialMatches": true,
+      "attempt": "d0917af7-4cf0-4386-bb4a-713bc7a969a9"
+    },
+    {
+      "address": "/v1/responses",
+      "body": {
+        "model": "responses-fixture",
+        "stream": true,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "仅回复中文"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "0b9e9fb1-fa40-41cd-81d2-4fafd4e1efd0"
+    },
+    {
+      "address": "/v1/responses",
+      "body": {
+        "model": "responses-fixture",
+        "stream": true,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "仅回复中文"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "61cb82e7-c318-44a0-a928-2e1bf3ae5bff"
+    },
+    {
+      "address": "/v1/chat/completions",
+      "body": {
+        "model": "chat-fixture",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "仅回复中文"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "cf6435e3-3bee-4d7c-a403-ff8853463c1a"
+    },
+    {
+      "address": "/v1/chat/completions",
+      "body": {
+        "model": "chat-fixture",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "等待后取消"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "b69838f7-f4fd-4cbb-9cb9-9abb4d39523a"
+    },
+    {
+      "address": "/v1/chat/completions",
+      "body": {
+        "model": "chat-fixture",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "真实客户端中断后核对"
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "attempt": "30fae9c2-abb5-4007-81bd-2ab904a42367"
+    }
+  ],
+  "note": "Real Windows safeStorage/SQLite/Electron/IPC/file journal and HTTP. Synthetic SSE protocol fixture does not prove external model acceptance."
+}

@@ -1,0 +1,162 @@
+✔ all stable entities and examples survive JSON roundtrip without filling absent fields (20.2717ms)
+✔ bad payloads, impossible dates, undefined and unsafe non-JSON data have bounded explicit errors (2.6964ms)
+✔ renaming changes version while identity and all annotation references remain stable (0.3384ms)
+✔ feature-page links are many-to-many and enforce typed identity/project boundaries (0.9877ms)
+✔ Provider/Model composite identity distinguishes same names and retains configuration snapshots (0.2025ms)
+✔ compatibility rejects major versions, new required features and unknown fields; minor extensions stay data (0.2981ms)
+✔ source, capabilities and runtime instances cannot imply reliable editing from line numbers or rendering (0.4405ms)
+✔ job events preserve sequence and correlation and reject conflicting identities (0.2768ms)
+✔ real worker consumes canonical contracts and rejects a response for another request (42.2997ms)
+✔ pricing acceptance: exact disjoint categories, TTL, threshold and rounding goldens (14.2669ms)
+✔ reasoning remains inclusive output; exact multiplier, fixed and measured tool fees (0.8063ms)
+✔ missing fields and TTL conflicts stay unknown; explicit zero is not missing; unknown extras cannot be free (7.8845ms)
+✔ server pin wins; same-name channels, unconfirmed origins, stale official, future/config versions never match (4.2411ms)
+✔ native scoped persistence, CAS, duplicate request, immutable history and corrupt-file retention (113.9591ms)
+✔ multiple currencies remain separated; sourced FX is exact, explicit and stale data rejected (3.3609ms)
+✔ official row parser uses an exact model and USD/MTok; ambiguity or unknown version is refused (0.9474ms)
+▶ T052 actual PostgreSQL catalog, immutable prices, HTTP authorization and identity cache
+  ✔ real migrations are idempotent and catalog version corruption blocks reads (853.7162ms)
+  ✔ same model IDs in two channels have exact independent prices and public payload has no upstream secrets (265.0582ms)
+  ✔ roles are server derived and concurrent writes use PostgreSQL CAS without losing updates (167.6535ms)
+  ✔ published and scheduled price rules cannot be rewritten; disabling is explicit and preserves history (149.1588ms)
+  ✔ real HTTP refresh persists a scoped cache, preserves defaults and pins configuration and price version (230.3449ms)
+  ✔ malformed, future, downgraded, oversized, redirected and cancelled refreshes preserve the last valid bytes (180.7646ms)
+✔ T052 actual PostgreSQL catalog, immutable prices, HTTP authorization and identity cache (10764.3605ms)
+▶ T007 native PostgreSQL migrations, accounts, sessions and HTTP permissions
+  ✖ migration is atomic, idempotent and rejects future/tampered history (1207.9842ms)
+  ✖ parallel verified logins deduplicate identity, activate immediately and never merge by email (475.0196ms)
+  ✖ real HTTP derives scope and roles from session; tenant/user/header claims cannot cross accounts (1.8044ms)
+  ✖ refresh rotates tokens, commits replay revocation and logout survives a new API instance (6.6701ms)
+  ✔ expiry, disabled users and simultaneous refresh fail safely (35.0779ms)
+  ✖ malformed, oversized and future inputs are bounded and never echo tokens (0.5104ms)
+  ✖ persistent rate limiting cannot be bypassed by spoofing proxy headers or restarting API (3.1412ms)
+  ✔ unconfigured and disconnected account APIs return safe 503 and preserve the database (144.495ms)
+✖ T007 native PostgreSQL migrations, accounts, sessions and HTTP permissions (11550.6758ms)
+✔ real PostgreSQL pricing extension, authenticated preview, immutable published versions and operator isolation (12335.595ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 26
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36637.5127
+
+✖ failing tests:
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ migration is atomic, idempotent and rejects future/tampered history (1207.9842ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '3' !== '2'
+  
+      at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:51:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async check (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:21:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:27:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '3',
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ parallel verified logins deduplicate identity, activate immediately and never merge by email (475.0196ms)
+  [TypeError: Failed to parse URL from undefined/v1/login] {
+    [cause]: TypeError: Invalid URL
+        at new URL (node:internal/url:895:25)
+        at new Request (node:internal/deps/undici/undici:12107:25)
+        at fetch (node:internal/deps/undici/undici:13032:25)
+        at fetch (node:internal/deps/undici/undici:17857:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at request (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:17:28)
+        at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:67:27
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:13)
+        at async Test.run (node:internal/test_runner/test:1409:7) {
+      code: 'ERR_INVALID_URL',
+      input: 'undefined/v1/login'
+    }
+  }
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ real HTTP derives scope and roles from session; tenant/user/header claims cannot cross accounts (1.8044ms)
+  [TypeError: Failed to parse URL from undefined/v1/account/me?userId=1e582f12-3ee8-4e87-bcc4-85f5d39c37e7] {
+    [cause]: TypeError: Invalid URL
+        at new URL (node:internal/url:895:25)
+        at new Request (node:internal/deps/undici/undici:12107:25)
+        at fetch (node:internal/deps/undici/undici:13032:25)
+        at fetch (node:internal/deps/undici/undici:17857:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at request (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:17:28)
+        at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:70:25
+        at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:19)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25) {
+      code: 'ERR_INVALID_URL',
+      input: 'undefined/v1/account/me?userId=1e582f12-3ee8-4e87-bcc4-85f5d39c37e7'
+    }
+  }
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ refresh rotates tokens, commits replay revocation and logout survives a new API instance (6.6701ms)
+  [TypeError: Failed to parse URL from undefined/v1/session/refresh] {
+    [cause]: TypeError: Invalid URL
+        at new URL (node:internal/url:895:25)
+        at new Request (node:internal/deps/undici/undici:12107:25)
+        at fetch (node:internal/deps/undici/undici:13032:25)
+        at fetch (node:internal/deps/undici/undici:17857:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at request (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:17:28)
+        at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:81:29
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:13)
+        at async Test.run (node:internal/test_runner/test:1409:7) {
+      code: 'ERR_INVALID_URL',
+      input: 'undefined/v1/session/refresh'
+    }
+  }
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ malformed, oversized and future inputs are bounded and never echo tokens (0.5104ms)
+  [TypeError: Failed to parse URL from undefined/v1/session/refresh] {
+    [cause]: TypeError: Invalid URL
+        at new URL (node:internal/url:895:25)
+        at new Request (node:internal/deps/undici/undici:12107:25)
+        at fetch (node:internal/deps/undici/undici:13032:25)
+        at fetch (node:internal/deps/undici/undici:17857:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at request (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:17:28)
+        at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:107:30
+        at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:19)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1402:25) {
+      code: 'ERR_INVALID_URL',
+      input: 'undefined/v1/session/refresh'
+    }
+  }
+
+test at tests\integration\platform-accounts.test.mjs:21:13
+✖ persistent rate limiting cannot be bypassed by spoofing proxy headers or restarting API (3.1412ms)
+  [TypeError: Failed to parse URL from undefined/v1/account/me] {
+    [cause]: TypeError: Invalid URL
+        at new URL (node:internal/url:895:25)
+        at new Request (node:internal/deps/undici/undici:12107:25)
+        at fetch (node:internal/deps/undici/undici:13032:25)
+        at fetch (node:internal/deps/undici/undici:17857:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at request (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:17:28)
+        at file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:117:57
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/platform-accounts.test.mjs:22:13)
+        at async Test.run (node:internal/test_runner/test:1409:7) {
+      code: 'ERR_INVALID_URL',
+      input: 'undefined/v1/account/me'
+    }
+  }

@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+    "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4"
+  },
+  "catalog": [
+    {
+      "id": "3904d2bb-7075-4cdc-99a5-c407d40ba380",
+      "name": "web 实际缺陷",
+      "version": 3,
+      "state": "manual_required"
+    }
+  ],
+  "current": {
+    "schemaVersion": 1,
+    "id": "3904d2bb-7075-4cdc-99a5-c407d40ba380",
+    "scope": {
+      "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+      "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4"
+    },
+    "version": 3,
+    "createdAt": "2026-10-26T16:13:42.840Z",
+    "target": {
+      "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+      "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+      "stableId": "56f494d7-acb9-4529-a310-585d7a68f893",
+      "version": 1,
+      "kind": "feature"
+    },
+    "platform": "web",
+    "name": "web 实际缺陷",
+    "model": {
+      "providerId": "5cbeaaf2-ee46-4cf1-bf5d-06a6a0928b53",
+      "modelId": "explicit-protocol-fixture",
+      "endpointType": "openai-chat",
+      "configVersion": 1
+    },
+    "contextId": "c5488d3e-f8b3-48e1-bd89-9e1a2a93e2d8",
+    "contextHash": "23dd11f05896d5db2cec1d7c60fe7da9682f976d312ca3f0b52c71fc0ca1afda",
+    "files": [
+      {
+        "path": "web.mjs",
+        "content": "export const minimum = 20;\n",
+        "hash": "8d33a196428623e012d9ce0ccfbfbfe7f7eae7a17adbf8157b98660a8825c151"
+      }
+    ],
+    "screenshots": [],
+    "verificationFiles": [
+      {
+        "path": "verify.mjs",
+        "hash": "419416c7a6f5009612a9b0fea6d5d5dba8c88e244b66baf965a12b5a4f9f5dfd"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "user-steps",
+        "origin": "user_report",
+        "kind": "steps",
+        "body": "提交有效标题，期望成功保存，实际失败"
+      },
+      {
+        "id": "user-environment",
+        "origin": "user_report",
+        "kind": "environment",
+        "body": "Windows / Edge / Fastify / SQLite；android模式仅为主机网络契约，不是原生证据"
+      },
+      {
+        "id": "runtime-before",
+        "origin": "runtime",
+        "kind": "logs",
+        "body": "{\"sequence\":1,\"timestamp\":\"2026-10-26T16:13:42.952Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-26T16:13:42.968Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-26T16:13:48.712Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-26T16:13:48.709Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-26T16:13:56.384Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"fastify-created\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.382Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-26T16:13:56.406Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"fastify-listening\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.406Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":35,\"timestamp\":\"2026-10-26T16:13:56.423Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"headless-launch\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.410Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":67,\"timestamp\":\"2026-10-26T16:14:06.494Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"headless-launched\\\",\\\"at\\\":\\\"2026-10-26T16:14:06.490Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":70,\"timestamp\":\"2026-10-26T16:14:07.018Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-26T16:14:07.018Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":89,\"timestamp\":\"2026-10-26T16:14:14.015Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":29084,\"helperExitCode\":null,\"helperSignal\":\"SIGTERM\",\"targetResultObserved\":false,\"targetExitCode\":null,\"heartbeatMaxGapMs\":1443,\"heartbeatLastWriteAgeMs\":1443,\"callbackMaxMs\":0,\"elapsedMs\":30876,\"telemetryMaxQueuedBytes\":75,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":56,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":90,\"timestamp\":\"2026-10-26T16:14:14.036Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"elapsedMs\":31056,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exceeded the step timeout; contained process tree terminated\",\"retryable\":false}}",
+        "jobId": "da462875-9731-4398-975d-c458c0a85890"
+      }
+    ],
+    "reproduction": {
+      "name": "原复现 web",
+      "tool": "node",
+      "argv": [
+        "verify.mjs",
+        "web"
+      ],
+      "timeoutMs": 30000
+    },
+    "reproduced": false,
+    "regressions": [
+      {
+        "name": "健康与非法输入回归",
+        "tool": "node",
+        "argv": [
+          "verify.mjs",
+          "regression"
+        ],
+        "timeoutMs": 30000
+      }
+    ],
+    "runs": [
+      {
+        "phase": "before",
+        "jobId": "da462875-9731-4398-975d-c458c0a85890",
+        "state": "failed",
+        "logs": "{\"sequence\":1,\"timestamp\":\"2026-10-26T16:13:42.952Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-26T16:13:42.968Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-26T16:13:48.712Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-26T16:13:48.709Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-26T16:13:56.384Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"fastify-created\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.382Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-26T16:13:56.406Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"fastify-listening\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.406Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":35,\"timestamp\":\"2026-10-26T16:13:56.423Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"headless-launch\\\",\\\"at\\\":\\\"2026-10-26T16:13:56.410Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":67,\"timestamp\":\"2026-10-26T16:14:06.494Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"headless-launched\\\",\\\"at\\\":\\\"2026-10-26T16:14:06.490Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":70,\"timestamp\":\"2026-10-26T16:14:07.018Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"stream\":\"stdout\",\"text\":\"{\\\"phase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-26T16:14:07.018Z\\\",\\\"mode\\\":\\\"web\\\"}\\n\"}}\n{\"sequence\":89,\"timestamp\":\"2026-10-26T16:14:14.015Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":29084,\"helperExitCode\":null,\"helperSignal\":\"SIGTERM\",\"targetResultObserved\":false,\"targetExitCode\":null,\"heartbeatMaxGapMs\":1443,\"heartbeatLastWriteAgeMs\":1443,\"callbackMaxMs\":0,\"elapsedMs\":30876,\"telemetryMaxQueuedBytes\":75,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":56,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":90,\"timestamp\":\"2026-10-26T16:14:14.036Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"d84e8adf-0ee5-4e66-90b3-26647acff732\",\"elapsedMs\":31056,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exceeded the step timeout; contained process tree terminated\",\"retryable\":false}}",
+        "truncated": false,
+        "resourceSamples": 80,
+        "finishedAt": "2026-10-26T16:14:14.036Z",
+        "steps": [
+          {
+            "name": "原复现 web",
+            "state": "failed",
+            "reason": "Process exceeded the step timeout; contained process tree terminated"
+          }
+        ]
+      }
+    ],
+    "state": "manual_required",
+    "reason": "原命令未可靠复现问题（通过/取消/超时/截断）；需人工复现，不显示已解决",
+    "raw": "",
+    "corrected": false
+  },
+  "context": {
+    "schemaVersion": 1,
+    "id": "c5488d3e-f8b3-48e1-bd89-9e1a2a93e2d8",
+    "scope": {
+      "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+      "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4"
+    },
+    "createdAt": "2026-10-26T16:13:42.770Z",
+    "options": {
+      "instruction": "排查所选功能的真实失败，保留无关代码与三端要求",
+      "target": {
+        "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+        "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+        "stableId": "56f494d7-acb9-4529-a310-585d7a68f893",
+        "version": 1,
+        "kind": "feature"
+      },
+      "query": "",
+      "budget": 100000,
+      "reservedOutput": 4096,
+      "add": [],
+      "pin": [],
+      "exclude": [],
+      "decisions": [
+        {
+          "source": {
+            "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+            "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+            "stableId": "e396a227-ff89-4109-bb1b-93f3104764f3",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        },
+        {
+          "source": {
+            "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+            "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+            "stableId": "d636ff66-8b5d-49a3-86d7-5d89d3a39131",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        },
+        {
+          "source": {
+            "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+            "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+            "stableId": "e5115af9-bffc-46df-acc0-62d3103fe34b",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        }
+      ]
+    },
+    "excludedPaths": [],
+    "projectRevision": 24,
+    "identityRevision": 3,
+    "items": [
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "56f494d7-acb9-4529-a310-585d7a68f893",
+          "version": 1,
+          "kind": "feature"
+        },
+        "name": "邮箱注册",
+        "kind": "feature",
+        "sourceHash": "7f1ee9727b8ab7ddc6447368cf8740d3d4bb6a0c1bc5bc0632925cfe5801891e",
+        "priority": 20,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "{\"schemaVersion\":1,\"ref\":{\"identityId\":\"45548c59-e023-406c-a008-91d4698942f7\",\"projectId\":\"8c48d09d-e3b5-4796-a858-a2f8694aa3f4\",\"stableId\":\"56f494d7-acb9-4529-a310-585d7a68f893\",\"version\":1,\"kind\":\"feature\"},\"name\":\"邮箱注册\",\"description\":\"用户邮箱注册\"}",
+        "representation": "reference",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 266
+      },
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "f6725ec5-6cda-495f-b945-1a89f012de13",
+          "version": 1,
+          "kind": "page"
+        },
+        "name": "登录页",
+        "kind": "page",
+        "sourceHash": "f15ebb48e66f36cb0feba2fbd3d692fdf20ea5915a36c2d2c5f31b8a2d801613",
+        "priority": 20,
+        "critical": false,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "{\"schemaVersion\":1,\"ref\":{\"identityId\":\"45548c59-e023-406c-a008-91d4698942f7\",\"projectId\":\"8c48d09d-e3b5-4796-a858-a2f8694aa3f4\",\"stableId\":\"f6725ec5-6cda-495f-b945-1a89f012de13\",\"version\":1,\"kind\":\"page\"},\"name\":\"登录页\",\"target\":\"web\",\"route\":\"/login\"}",
+        "representation": "reference",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 257
+      },
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "d636ff66-8b5d-49a3-86d7-5d89d3a39131",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "邮箱注册规则",
+        "kind": "feature-memory",
+        "sourceHash": "11534229ab591a1772a50277ab996f1723c3a312550bd38aa9bef2d348981759",
+        "priority": 30,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "必须防止重复提交。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      },
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "e5115af9-bffc-46df-acc0-62d3103fe34b",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "登录页规则",
+        "kind": "page-memory",
+        "sourceHash": "59503f4f692b7cefa3156a69b7c9ead2bed19e0703afa3675df41021377be87c",
+        "priority": 30,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "展示验证失败原因。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      },
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "e396a227-ff89-4109-bb1b-93f3104764f3",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "注册项目约束",
+        "kind": "project-memory",
+        "sourceHash": "613dcd311fe9928667a7ffafaee9f41db812f5b2f4f58f2fd21fec4e17136978",
+        "priority": 40,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "此项目使用真实数据。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 30
+      },
+      {
+        "ref": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": null,
+          "stableId": "bc019a74-9e57-48de-96ca-450e120a0327",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "通用语言偏好",
+        "kind": "long_term-memory",
+        "sourceHash": "1be61b2ba20407cb072280ea8ac8f1d512d39e3c3012dd9b688ab50891db0d1f",
+        "priority": 50,
+        "critical": false,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "以后使用中文注释。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      }
+    ],
+    "decisions": [
+      {
+        "source": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "e396a227-ff89-4109-bb1b-93f3104764f3",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      },
+      {
+        "source": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "d636ff66-8b5d-49a3-86d7-5d89d3a39131",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      },
+      {
+        "source": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "e5115af9-bffc-46df-acc0-62d3103fe34b",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      }
+    ],
+    "status": "ready",
+    "reasons": [],
+    "notices": [
+      "关系检索覆盖选中对象、页面/功能及最多两层接口/符号引用；更深层来源可明确临时增加，不声称装入全仓依赖"
+    ],
+    "estimatedTokens": 8437,
+    "estimateMethod": "utf8-byte-upper-estimate-plus-4096-envelope",
+    "hash": "23dd11f05896d5db2cec1d7c60fe7da9682f976d312ca3f0b52c71fc0ca1afda"
+  },
+  "problems": {
+    "schemaVersion": 1,
+    "version": 0,
+    "threshold": 3,
+    "groups": [
+      {
+        "key": "e9f05081d964dba8f2e28c4e37dee113a033d4cae132e2606d728fac6edb0c1c",
+        "name": "web 实际缺陷",
+        "target": {
+          "identityId": "45548c59-e023-406c-a008-91d4698942f7",
+          "projectId": "8c48d09d-e3b5-4796-a858-a2f8694aa3f4",
+          "stableId": "56f494d7-acb9-4529-a310-585d7a68f893",
+          "version": 1,
+          "kind": "feature"
+        },
+        "platform": "web",
+        "issue": {
+          "description": "web 实际缺陷",
+          "errorSignature": "提交有效标题，期望成功保存，实际失败"
+        },
+        "failures": 0,
+        "failureStamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "prompt": false,
+        "consent": "none",
+        "lifecycle": "open",
+        "attempts": [],
+        "debugIds": [
+          "3904d2bb-7075-4cdc-99a5-c407d40ba380"
+        ],
+        "memoryVersion": 0,
+        "body": "问题：web 实际缺陷\n错误特征：提交有效标题，期望成功保存，实际失败\n目标：feature/56f494d7-acb9-4529-a310-585d7a68f893 (web)\n状态：open；连续失败 0\n根因：尚未确认；以下假设均为推断，验收通过仅证明记录的行为\n\n"
+      }
+    ]
+  },
+  "status": "manual_required",
+  "message": "原命令未可靠复现问题（通过/取消/超时/截断）；需人工复现，不显示已解决"
+}

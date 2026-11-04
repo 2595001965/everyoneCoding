@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-10-20T05:19:44.425Z",
+  "result": "incomplete",
+  "results": [
+    {
+      "endpoint": "openai-responses",
+      "result": "failed",
+      "reason": "Real gateway stream/tool/usage/precise settlement failed; inspect sanitized channel evidence",
+      "calls": [
+        {
+          "attemptId": "f0d7ce7e-bd0f-4ba9-82d7-b010432e87e8",
+          "settlement": {
+            "status": "reconciling"
+          },
+          "httpStatuses": [
+            200
+          ],
+          "errors": [
+            {
+              "category": "protocol-or-stream",
+              "failureCode": "UNSUPPORTED_RESPONSES_EVENT"
+            }
+          ],
+          "billingDiagnostics": {
+            "schemaVersion": 1,
+            "stage": "upstream",
+            "code": "UPSTREAM_NOT_COMPLETED",
+            "outcomeState": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "anthropic-messages",
+      "result": "not_run",
+      "reason": "Explicitly excluded by --endpoint; previous evidence is not imported or counted as this run"
+    }
+  ],
+  "preflight": {
+    "phase": "channel-verification",
+    "configurationSupplied": true,
+    "credentialPrompts": 0,
+    "databaseStarted": true,
+    "gatewayInvocations": 1,
+    "modelAvailability": [
+      {
+        "endpoint": "openai-responses",
+        "status": "listed",
+        "code": "MODEL_LISTED",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "selection": {
+    "endpoints": [
+      "openai-responses"
+    ],
+    "result": "incomplete",
+    "scope": "single-channel-probe"
+  },
+  "pricingBasis": "platform-published",
+  "acceptanceScope": "Real upstream streaming/tool roundtrip/live usage and settlement at the platform price published before admission; supplier invoice/cash-cost reconciliation is separate and not verified",
+  "releaseReady": false
+}

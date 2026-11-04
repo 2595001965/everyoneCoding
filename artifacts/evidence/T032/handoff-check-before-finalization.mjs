@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { root } from '../../../tooling/process.mjs';
+import { fingerprint, sourceFingerprint } from '../../../tooling/structure-evidence.mjs';
+const kickoff = JSON.parse(await readFile(new URL('./kickoff.json', import.meta.url), 'utf8'));
+const verificationPath = process.argv[2]; assert.ok(verificationPath, 'Pass the exact final verification.json path');
+const verification = JSON.parse(await readFile(resolve(verificationPath), 'utf8'));
+const index = JSON.parse(await readFile(resolve(root, 'docs/coding/tasks.json'), 'utf8'));
+const normalize = index => ({ ...index, tasks: index.tasks.map(t => t.id === 'T032' ? { ...t, status: '_', contractReady: '_', report: '_' } : t) });
+assert.deepEqual(normalize(index), normalize(kickoff.index), 'Only T032 status/contractReady/report may change');
+const finalSources = await sourceFingerprint(); assert.deepEqual(finalSources, JSON.parse(await readFile(resolve(verification.evidence, 'sources-after.json'), 'utf8')), 'Final source differs from verified frozen source');
+assert.equal(verification.localResult, 'passed'); assert.equal(verification.sourceFrozen, true); assert.equal(verification.predecessorEvidencePreserved, true);
+const currentPredecessors = new Map((await fingerprint(['artifacts/evidence'], ['T032'])).map(f => [f.path, f.sha256]));
+for (const f of kickoff.predecessorEvidence) assert.equal(currentPredecessors.get(f.path), f.sha256, 'Predecessor evidence changed: ' + f.path);
+const changes = [];
+for (const f of kickoff.files) { let sha256; try { sha256 = createHash('sha256').update(await readFile(resolve(root, f.path))).digest('hex'); } catch { sha256 = 'missing'; } if (sha256 !== f.sha256) changes.push({ path: f.path, before: f.sha256, after: sha256 }); }
+const prd = createHash('sha256').update(await readFile(resolve(root, 'docs/软件需求文档.md'))).digest('hex'); assert.equal(prd, kickoff.index.source.sha256.toLowerCase());
+const gates = index.tasks.filter(t => ['T045','T066'].includes(t.id)).map(t => ({ id: t.id, ready: t.dependencies.every(id => index.tasks.find(d => d.id === id).status === 'done'), unsatisfied: t.dependencies.filter(id => index.tasks.find(d => d.id === id).status !== 'done') }));
+const builtArtifacts = await fingerprint(['packages/structure-index/dist', 'apps/desktop/dist', 'packages/project-adapters/dist', 'packages/codegen-flutter/dist']);
+const selected = index.tasks.find(t => t.id === 'T032'); assert.equal(selected.report, 'docs/coding/reports/T032.md');
+await writeFile(new URL('./handoff.json', import.meta.url), JSON.stringify({ recordedAt: new Date().toISOString(), task: selected, verificationPath, sourceFiles: finalSources.length, frozenSource: true, predecessorFilesPreserved: kickoff.predecessorEvidence.length, prd, onlySelectedTaskFieldsChanged: true, changedExistingFiles: changes, builtArtifacts, gates, externalResult: verification.externalResult, releaseReady: false }, null, 2));
+console.log(JSON.stringify({ selected: selected.status, contractReady: selected.contractReady, sourceFiles: finalSources.length, preservedPredecessorFiles: kickoff.predecessorEvidence.length, changedFiles: changes.length, gates, externalResult: verification.externalResult }));

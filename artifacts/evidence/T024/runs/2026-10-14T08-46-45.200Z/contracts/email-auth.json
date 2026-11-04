@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-10-14T08:49:38.277Z",
+  "database": "postgres (PostgreSQL) 18.6",
+  "nativeProcesses": [
+    {
+      "operation": "initdb",
+      "exitCode": 0,
+      "output": "The files belonging to this database system will be owned by user \"hdl\".\r\nThis user must also own the server process.\r\n\r\nThe database cluster will be initialized with locale \"C\".\r\nThe default text search configuration will be set to \"english\".\r\n\r\nData page checksums are enabled.\r\n\r\ncreating directory F:/code/program/everyonecode/artifacts/runtime/T007-postgres-ztrltr/data ... ok\r\ncreating subdirectories ... ok\r\nselecting dynamic shared memory implementation ... windows\r\nselecting default \"max_connections\" ... 100\r\nselecting default \"shared_buffers\" ... 128MB\r\nselecting default time zone ... Asia/Shanghai\r\ncreating configuration files ... ok\r\nrunning bootstrap script ... ok\r\nperforming post-bootstrap initialization ... ok\r\nsyncing data to disk ... ok\r\n\r\nSuccess. You can now start the database server using:\r\n\r\n    ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\postgres^-sdk^\\18^.6^\\pgsql^\\bin^\\pg^_ctl^\" -D ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\T007^-postgres^-ztrltr^\\data^\" -l logfile start\r\n\r\n"
+    },
+    {
+      "operation": "pg_ctl start",
+      "exitCode": 0,
+      "output": "waiting for server to start.... done\r\nserver started\r\n"
+    },
+    {
+      "operation": "pg_ctl stop",
+      "exitCode": 0,
+      "output": "waiting for server to shut down.... done\r\nserver stopped\r\n"
+    }
+  ],
+  "checks": [
+    {
+      "name": "strict shared email/password contract preserves tags and rejects injection/roles",
+      "result": "passed"
+    },
+    {
+      "name": "additive v2 migration preserves v1 account, is concurrent/idempotent and rejects tampering/future",
+      "result": "failed"
+    },
+    {
+      "name": "registration issues observable local mail without unverified user or password",
+      "result": "failed"
+    },
+    {
+      "name": "verified registration activates immediately, hashes password, replays fail and login reuses account",
+      "result": "failed"
+    },
+    {
+      "name": "expiry, wrong purpose, resend and durable per-email rate limits reject stale proofs",
+      "result": "failed"
+    },
+    {
+      "name": "recovery response cannot enumerate accounts and successful reset revokes every old session",
+      "result": "failed"
+    },
+    {
+      "name": "concurrent verification consumes once and creates only one identity",
+      "result": "failed"
+    },
+    {
+      "name": "credential write failure rolls back account/session/proof and permits explicit retry",
+      "result": "failed"
+    },
+    {
+      "name": "failed or interrupted delivery remains unknown and is never blindly replayed",
+      "result": "failed"
+    },
+    {
+      "name": "safe HTTP failures, disabled account, no credential leakage and SMTP requires TLS",
+      "result": "failed"
+    }
+  ],
+  "sender": "actual local private file inbox",
+  "protocolSimulation": "only unknown SMTP outcome / plaintext refusal",
+  "externalEmail": "not_run",
+  "releaseReady": false
+}

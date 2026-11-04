@@ -1,0 +1,320 @@
+{
+  "recordedAt": "2026-10-12T13:21:29.902Z",
+  "checks": [
+    {
+      "name": "ordered-blocks-wire-and-IDs",
+      "result": "passed",
+      "outcome": {
+        "state": "completed",
+        "text": "你好，世界🙂",
+        "content": [
+          {
+            "type": "text",
+            "text": "你好"
+          },
+          {
+            "type": "tool_use",
+            "id": "tool-one",
+            "name": "lookup",
+            "input": {
+              "query": "北京"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，世界🙂"
+          },
+          {
+            "type": "tool_use",
+            "id": "tool-two",
+            "name": "lookup",
+            "input": {
+              "query": "上海"
+            }
+          }
+        ],
+        "tools": [
+          {
+            "type": "tool_use",
+            "id": "tool-one",
+            "name": "lookup",
+            "input": {
+              "query": "北京"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "tool-two",
+            "name": "lookup",
+            "input": {
+              "query": "上海"
+            }
+          }
+        ],
+        "usage": {
+          "status": "actual",
+          "raw": {
+            "input_tokens": 12,
+            "output_tokens": 8,
+            "cache_creation_input_tokens": 7,
+            "cache_read_input_tokens": 5,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3,
+              "ephemeral_1h_input_tokens": 4
+            },
+            "provider_extension": {
+              "actual": "retained"
+            },
+            "snapshots": [
+              {
+                "input_tokens": 12,
+                "output_tokens": 1,
+                "cache_creation_input_tokens": 7,
+                "cache_read_input_tokens": 5,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3,
+                  "ephemeral_1h_input_tokens": 4
+                },
+                "provider_extension": {
+                  "actual": "retained"
+                }
+              },
+              {
+                "output_tokens": 8
+              }
+            ]
+          },
+          "ordinaryInput": 12,
+          "cacheRead": 5,
+          "cacheWrite": 7,
+          "cacheWrite5m": 3,
+          "cacheWrite1h": 4,
+          "output": 8,
+          "totalInput": 24
+        },
+        "stopReason": "tool_use",
+        "capabilities": {
+          "source": "request-observation",
+          "streaming": "observed",
+          "tools": "observed",
+          "usage": "observed",
+          "cacheFields": "observed"
+        },
+        "reason": "完整 message_stop 及内容块已校验；工具仅作为数据返回"
+      },
+      "attempts": [
+        {
+          "id": "f9147d3b-b869-42be-9685-9dd590cf3e7a",
+          "startedAt": "2026-10-12T13:21:28.092Z",
+          "state": "completed",
+          "usage": {
+            "status": "actual",
+            "raw": {
+              "input_tokens": 12,
+              "output_tokens": 8,
+              "cache_creation_input_tokens": 7,
+              "cache_read_input_tokens": 5,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 3,
+                "ephemeral_1h_input_tokens": 4
+              },
+              "provider_extension": {
+                "actual": "retained"
+              },
+              "snapshots": [
+                {
+                  "input_tokens": 12,
+                  "output_tokens": 1,
+                  "cache_creation_input_tokens": 7,
+                  "cache_read_input_tokens": 5,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 3,
+                    "ephemeral_1h_input_tokens": 4
+                  },
+                  "provider_extension": {
+                    "actual": "retained"
+                  }
+                },
+                {
+                  "output_tokens": 8
+                }
+              ]
+            },
+            "ordinaryInput": 12,
+            "cacheRead": 5,
+            "cacheWrite": 7,
+            "cacheWrite5m": 3,
+            "cacheWrite1h": 4,
+            "output": 8,
+            "totalInput": 24
+          },
+          "httpStatus": 200,
+          "upstreamRequestId": "req-anthropic-fixture",
+          "responseId": "msg-protocol-fixture"
+        }
+      ]
+    },
+    {
+      "name": "native-tool-result-roundtrip-no-execution",
+      "result": "passed"
+    },
+    {
+      "name": "disjoint-usage-raw-TTL-cumulative-and-missing",
+      "result": "passed",
+      "usage": {
+        "status": "actual",
+        "raw": {
+          "input_tokens": 12,
+          "output_tokens": 8,
+          "cache_creation_input_tokens": 7,
+          "cache_read_input_tokens": 5,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3,
+            "ephemeral_1h_input_tokens": 4
+          },
+          "provider_extension": {
+            "actual": "retained"
+          },
+          "snapshots": [
+            {
+              "input_tokens": 12,
+              "output_tokens": 1,
+              "cache_creation_input_tokens": 7,
+              "cache_read_input_tokens": 5,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 3,
+                "ephemeral_1h_input_tokens": 4
+              },
+              "provider_extension": {
+                "actual": "retained"
+              }
+            },
+            {
+              "output_tokens": 8
+            }
+          ]
+        },
+        "ordinaryInput": 12,
+        "cacheRead": 5,
+        "cacheWrite": 7,
+        "cacheWrite5m": 3,
+        "cacheWrite1h": 4,
+        "output": 8,
+        "totalInput": 24
+      },
+      "missing": {
+        "status": "actual",
+        "raw": {
+          "input_tokens": 12,
+          "output_tokens": 8,
+          "provider_extension": {
+            "actual": "retained"
+          },
+          "snapshots": [
+            {
+              "input_tokens": 12,
+              "output_tokens": 1,
+              "provider_extension": {
+                "actual": "retained"
+              }
+            },
+            {
+              "output_tokens": 8
+            }
+          ]
+        },
+        "ordinaryInput": 12,
+        "output": 8
+      }
+    },
+    {
+      "name": "protocol-eof",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-invalid",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-error",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-start",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-open",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-order",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-type",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-utf8",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-duplicate",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-decreasingUsage",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-cacheMismatch",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "protocol-unsupportedBlock",
+      "result": "passed",
+      "state": "unknown"
+    },
+    {
+      "name": "incomplete-and-unknown-extensions",
+      "result": "passed"
+    },
+    {
+      "name": "controlled-retry-and-unknown-not-replayed",
+      "result": "passed"
+    },
+    {
+      "name": "cancel-timeout-auth-redirect",
+      "result": "passed"
+    },
+    {
+      "name": "contract-pinned-config-capabilities-and-durable-intent",
+      "result": "passed"
+    },
+    {
+      "name": "split-quoted-credential-echo-no-leak",
+      "result": "passed"
+    },
+    {
+      "name": "cache-gate-structural-attributes-not-schema-property",
+      "result": "passed"
+    },
+    {
+      "name": "capacity-preserves-last-bounded-partial-output",
+      "result": "passed"
+    }
+  ],
+  "note": "Actual SQLite/HTTP/UTF-8/SSE. Response fixtures test protocol handling and do not prove real model acceptance."
+}

@@ -1,0 +1,264 @@
+{
+  "task": "T038",
+  "recordedAt": "2026-10-24T13:21:26.637Z",
+  "state": {
+    "id": "T038",
+    "title": "实现功能/页面/元素驱动的前后端生成",
+    "phase": "S1",
+    "dependencies": [
+      "T016",
+      "T020",
+      "T023",
+      "T024",
+      "T033",
+      "T036",
+      "T037"
+    ],
+    "paths": [
+      "packages/implementation-engine",
+      "templates/fastify-backend",
+      "apps/desktop/renderer/features/tasks"
+    ],
+    "implementation": [
+      "按计划读取冻结上下文，生成可运行后端路由/服务/数据访问、前端或 Dart 绑定及必要验证",
+      "对所选页面/功能/元素做局部变更，列出共享组件影响；已有代码按其约定修改",
+      "通过 ChangeSet 应用和构建/行为验证，反馈失败并允许修订或重做，保存实际产物与请求证据"
+    ],
+    "acceptance": [
+      "选表单按钮，AI 生成接口与绑定，三端客户端能真实提交并收到结果",
+      "完成项目后只修改一个业务规则，相关行为更新且无关功能通过回归",
+      "没有后端需求的元素不无故生成接口；缺业务规则保持待补充"
+    ],
+    "boundary": "不得以固定 mock 数据、空函数或只有提示词模板作为功能完成；本任务代码生成必须使用真实模型链路验证。",
+    "status": "implemented",
+    "requirements": [
+      "GEN-01",
+      "GEN-03",
+      "GEN-04",
+      "GEN-05",
+      "GEN-06",
+      "GEN-07",
+      "GEN-09",
+      "CTX-03"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T038.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T038.md",
+    "reportFile": "docs/coding/reports/T038.md"
+  },
+  "originalFiles": 1139,
+  "existingFilesChanged": [
+    "apps/desktop/package.json",
+    "apps/desktop/src/node/main.ts",
+    "apps/desktop/src/node/preload.cts",
+    "apps/desktop/src/node/runtime-worker.ts",
+    "apps/desktop/src/renderer/features/tasks/planner-panel.tsx",
+    "apps/desktop/src/renderer/main.tsx",
+    "docs/coding/tasks.json",
+    "packages/providers/src/anthropic/index.ts",
+    "packages/providers/src/openai/index.ts",
+    "packages/providers/src/openai/parsers.ts",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tests/e2e/contracts-smoke.mjs",
+    "tests/e2e/engineering-smoke.mjs",
+    "tooling/verify-task.mjs",
+    "tooling/workspace.mjs"
+  ],
+  "existingFilesPreserved": 1123,
+  "predecessorReportsPreserved": 55,
+  "predecessorEvidencePreserved": 19457,
+  "externalPackageVersionsPreserved": true,
+  "localVerification": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T038\\runs\\2026-10-24T13-02-45.283Z-verify",
+  "localResult": "passed",
+  "external": {
+    "task": "T038",
+    "recordedAt": "2026-10-24T13:19:06.477Z",
+    "externalResult": "incomplete",
+    "releaseReady": false,
+    "realGeneration": {
+      "result": "passed",
+      "logicalRequestId": "3de3d0dc-0849-487a-8df6-254dde145bcb",
+      "model": {
+        "providerId": "57f4cb57-8132-4dbb-9e49-a2107a7b13c5",
+        "modelId": "claude-sonnet-4-6",
+        "endpointType": "anthropic-messages",
+        "configVersion": 2
+      },
+      "endpoint": "https://www.hejuapi.com/v1/messages",
+      "httpStatus": 200,
+      "originalOutputRejected": true,
+      "reviewedCorrections": true,
+      "cost": "unknown-unreconciled",
+      "evidence": "product-attempt-4/actual-model-call.json"
+    },
+    "actualGeneratedWebAndSQLite": {
+      "result": "passed",
+      "evidence": "product-attempt-4/product-verification.json"
+    },
+    "actualGeneratedAndroid": {
+      "result": "passed",
+      "evidence": "mobile-rule-utf8-final/mobile-verification.json",
+      "initialASCIISubmitEvidence": "mobile-attempt-8/mobile-verification.json",
+      "ChineseSubmitAndNewRuleError": "passed",
+      "physicalARM64USBPluginsProductionSigning": "inherited-incomplete"
+    },
+    "actualGeneratedIOS": {
+      "result": "not_run",
+      "reason": "No authenticated macOS/Xcode native environment; Android and widget tests do not substitute."
+    },
+    "flutterWidgetHTTP": {
+      "result": "passed",
+      "native": false,
+      "targetPolicies": [
+        "android",
+        "iOS"
+      ]
+    },
+    "ruleOnlyChangeAndUnrelatedRegression": {
+      "result": "passed",
+      "evidence": "rule-regression-utf8-final/rule-regression.json",
+      "initialEvidence": "rule-regression/rule-regression.json",
+      "change": {
+        "identityId": "8caebb57-6667-4d88-8c32-40a263cdfd5b",
+        "projectId": "d300a8e4-7f7d-40a5-ae65-1d64759318aa",
+        "stableId": "d6866c2e-58a6-412f-9265-2283896cf6b5",
+        "version": 3,
+        "kind": "changeset"
+      },
+      "newModelRequests": 0,
+      "unrelatedTargetsPreserved": true,
+      "nativeAndroidNewRule": "passed"
+    },
+    "generatedDartUTF8Repair": {
+      "result": "passed",
+      "evidence": "mobile-utf8-revision/revision.json",
+      "change": {
+        "identityId": "8caebb57-6667-4d88-8c32-40a263cdfd5b",
+        "projectId": "d300a8e4-7f7d-40a5-ae65-1d64759318aa",
+        "stableId": "22dae96f-9a72-406f-b4e0-29d982b96d73",
+        "version": 3,
+        "kind": "changeset"
+      },
+      "newModelRequests": 0,
+      "unrelatedTargetsPreserved": true,
+      "previousFailedEvidence": "mobile-rule-final/mobile-verification.json"
+    },
+    "unknownRequests": [
+      {
+        "id": "51bb6684-2a7d-4a19-a685-c233807547aa",
+        "state": "unknown",
+        "cost": "unknown",
+        "replayed": false,
+        "evidence": "real-attempt-5/request-audit.json"
+      },
+      {
+        "id": "5db14e09-88d2-4dce-8623-cb73c3fe0ebe",
+        "state": "unknown",
+        "cost": "unknown",
+        "replayed": false,
+        "evidence": "real-attempt-6/external.json"
+      },
+      {
+        "id": "25a1bf6d-e812-4fec-8fff-2e656546c6c9",
+        "state": "unknown",
+        "cost": "unknown",
+        "replayed": false,
+        "evidence": "real-attempt-7/external.json"
+      }
+    ],
+    "inherited": [
+      "T033/T036 and prerequisite Apple native workflow, selection/annotation, changes/rerun, builds/signing/failures",
+      "T035 complete real three-stage generation",
+      "Provider full tools/cache compatibility and old unknown costs",
+      "physical Android ARM64/USB/plugins/production signing",
+      "email/OAuth/WeChat callbacks",
+      "Git external credentials/private remotes/AI suggestions/merge",
+      "Windows signed install/upgrade and fresh machine/cloud CI",
+      "five authorized import samples",
+      "deployment/operations/recovery and payment business inputs"
+    ],
+    "gates": {
+      "T045": "all prerequisites must be done",
+      "T066": "all prerequisites must be done"
+    }
+  },
+  "releaseGates": [
+    {
+      "id": "T045",
+      "executable": false,
+      "policy": "all_done",
+      "incomplete": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ]
+    },
+    {
+      "id": "T066",
+      "executable": false,
+      "policy": "all_done",
+      "incomplete": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ]
+    }
+  ],
+  "reportLinks": 56,
+  "releaseReady": false
+}

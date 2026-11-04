@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-10-14T04:01:40.187Z",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "arch": "x64",
+  "sandbox": {
+    "pipedStdioChildProcess": "denied (spawn EPERM)",
+    "ignoreStdioChildProcess": "allowed",
+    "inheritStdioChildProcess": "allowed",
+    "nodeTestFileIsolation": "denied (spawn EPERM); suites run with --test-isolation=none",
+    "consequence": "pnpm lint/typecheck/build, node --test default isolation, PostgreSQL fixtures and pnpm verify:task cannot run in this sandbox"
+  },
+  "prerequisites": {
+    "nativePostgreSql186": "present",
+    "flutterSdk": "present",
+    "wechatWebsiteApplication": "not_configured",
+    "googleClient": "not_configured",
+    "githubClient": "not_configured",
+    "platformDatabaseUrl": "not_configured"
+  },
+  "wechat": {
+    "realAuthorization": "not_run",
+    "reason": "No registered WeChat open-platform website application (AppID/AppSecret/authorized domain) and no test identity are available in this environment.",
+    "realProtocolEndpointsUsedByImplementation": [
+      "https://open.weixin.qq.com/connect/qrconnect",
+      "https://api.weixin.qq.com/sns/oauth2/access_token",
+      "https://api.weixin.qq.com/sns/userinfo"
+    ],
+    "simulatedBy": "protocol double in tests/contracts/wechat-protocol.test.mjs only",
+    "doesNotProve": [
+      "first/second real login",
+      "real redirect domain authorization",
+      "scan-to-login UI on a real WeChat client"
+    ]
+  },
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

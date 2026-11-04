@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-10-22T00:58:58.274Z",
+  "note": "以下早期测试结果根据实际命令输出记述；没有伪装为原始完整日志。聚合失败日志另存原目录。",
+  "attempts": [
+    {
+      "name": "contracts-attempt-1",
+      "result": "failed",
+      "passed": 1,
+      "failed": 5,
+      "reason": "将完整EntityRef传给只接受kind/stableId的存储读取，触发严格字段校验；已修复所有相关调用"
+    },
+    {
+      "name": "contracts-attempt-2",
+      "result": "failed",
+      "passed": 5,
+      "failed": 1,
+      "reason": "非法输出错误过于笼统，测试无法核对字段；改按stage分派结构校验并显示具体字段"
+    },
+    {
+      "name": "preaggregate-lint",
+      "result": "failed",
+      "reason": "新增验收脚本未使用导入；已移除"
+    },
+    {
+      "name": "ui-attempt-2",
+      "result": "failed",
+      "reason": "局部确认后立即并发读取，先于确认后台提交；增加可见confirmed状态等待，不降低状态断言"
+    },
+    {
+      "name": "2026-10-22T00-58-13.069Z-verify/workflow-ui",
+      "result": "failed",
+      "reason": "重开后捕获选择器旧值，返回上一流程ID；改为等待新流程名称实际选中，所有断言保留"
+    },
+    {
+      "name": "2026-10-22T01-05-47.163Z-verify/documents-ui",
+      "result": "failed",
+      "reason": "旧文档消费者重启后在异步布局就绪前uncheck，状态竞争；文档和同形设计消费者增加工作台已读取等待，不改变业务断言"
+    }
+  ]
+}

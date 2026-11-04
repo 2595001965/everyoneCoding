@@ -1,0 +1,206 @@
+[
+  {
+    "endpointType": "openai-responses",
+    "baseUrl": "https://www.hejuapi.com/v1",
+    "modelId": "gpt-6-luna",
+    "keyEnvironment": "EVERYONECODE_HEJU_VERIFY_KEY",
+    "authentication": "bearer",
+    "streamingToolsDeclared": true,
+    "price": {
+      "verified": false,
+      "source": "PENDING supplier-price reconciliation. User previously declared official OpenAI Standard/global text prices. On 2026-10-19 authenticated Heju usage UI showed candidate GPT K12 gpt-6-luna records at input $1/output $6 per 1M, group multiplier 0.1, recorded fee $0.000474 for 4472 input/43 output. Exact local request correlation, quota rounding and cache/long-context rules remain unverified. Historical official reference rules below are preserved, NOT verified current supplier billing. Evidence: artifacts/evidence/T055/transport-witness/2026-10-19T11-53-38.019Z/provider-visible-records.json",
+      "rules": {
+        "currency": "USD",
+        "input": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "0.10"
+            }
+          ]
+        },
+        "output": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "0.50"
+            }
+          ]
+        },
+        "cacheRead": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "0.01"
+            }
+          ]
+        },
+        "cacheWrite": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "0.125"
+            }
+          ]
+        },
+        "billing": {
+          "schemaVersion": 1,
+          "rounding": {
+            "decimalPlaces": 12,
+            "mode": "half-up"
+          },
+          "tokenMultiplier": "1",
+          "contextBands": [
+            {
+              "aboveInputTokens": 272000,
+              "rates": {
+                "input": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "mode": "graduated",
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "0.20"
+                    }
+                  ]
+                },
+                "output": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "mode": "graduated",
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "0.75"
+                    }
+                  ]
+                },
+                "cacheRead": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "mode": "graduated",
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "0.02"
+                    }
+                  ]
+                },
+                "cacheWrite": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "mode": "graduated",
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "0.25"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "extras": []
+        }
+      }
+    }
+  },
+  {
+    "endpointType": "anthropic-messages",
+    "baseUrl": "https://www.hejuapi.com/v1",
+    "modelId": "claude-haiku-4-5-20251001",
+    "keyEnvironment": "EVERYONECODE_HEJU_VERIFY_KEY",
+    "authentication": "api-key",
+    "streamingToolsDeclared": true,
+    "price": {
+      "verified": false,
+      "source": "PENDING actual credential route/group and supplier-price verification. User previously declared official Anthropic Standard/global prices. On 2026-10-19 Heju catalog showed this exact Haiku model in Claude Kiro at multiplier 0.3 (account-credit USD display), with no matching model in Claude Max; this does NOT establish the current credential route or explain HTTP 503. Historical official reference rules below are preserved, NOT verified current supplier billing. Evidence: artifacts/evidence/T055/transport-witness/2026-10-19T11-53-38.019Z/provider-claude-pricing-visible.json",
+      "rules": {
+        "currency": "USD",
+        "input": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "1"
+            }
+          ]
+        },
+        "output": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "5"
+            }
+          ]
+        },
+        "cacheRead": {
+          "status": "priced",
+          "unitTokens": 1000000,
+          "mode": "graduated",
+          "tiers": [
+            {
+              "fromTokens": 0,
+              "amount": "0.10"
+            }
+          ]
+        },
+        "cacheWrite": {
+          "status": "unknown",
+          "reason": "Use actual cache creation TTL below; no inferred missing usage"
+        },
+        "billing": {
+          "schemaVersion": 1,
+          "rounding": {
+            "decimalPlaces": 12,
+            "mode": "half-up"
+          },
+          "tokenMultiplier": "1",
+          "cacheWriteTtl": {
+            "fiveMinutes": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "mode": "graduated",
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1.25"
+                }
+              ]
+            },
+            "oneHour": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "mode": "graduated",
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "2"
+                }
+              ]
+            }
+          },
+          "extras": []
+        }
+      }
+    }
+  }
+]

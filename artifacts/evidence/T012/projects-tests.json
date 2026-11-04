@@ -1,0 +1,277 @@
+{
+  "recordedAt": "2026-10-12T08:29:57.248Z",
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz",
+  "results": [
+    {
+      "name": "lifecycle-files-identities-and-metadata-CAS",
+      "result": "passed",
+      "scope": {
+        "identityId": "cd3e59fe-820e-4b6f-9fc7-d778c15b5914",
+        "projectId": "bac89de6-d7c6-4e14-a0bd-2396aa344294"
+      },
+      "source": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\生命周期项目"
+    },
+    {
+      "name": "read-only-multi-app-no-Git-environment-missing-and-symlink-boundary",
+      "result": "passed",
+      "inspection": {
+        "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\多应用源码",
+        "exists": true,
+        "git": "not_git",
+        "apps": [
+          {
+            "path": "backend",
+            "kind": "node",
+            "name": "真实后端",
+            "scripts": [],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "frontend",
+            "kind": "node",
+            "name": "真实前端",
+            "scripts": [
+              {
+                "name": "dev",
+                "command": "node app.mjs"
+              },
+              {
+                "name": "postinstall",
+                "command": "node postinstall.mjs"
+              }
+            ],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "mobile",
+            "kind": "flutter",
+            "name": "mobile_sample",
+            "scripts": [],
+            "dependenciesInstalled": false
+          }
+        ],
+        "diagnostics": [
+          "backend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "frontend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "mobile：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。"
+        ],
+        "environment": [
+          {
+            "name": "node",
+            "state": "available",
+            "message": "v24.21.0",
+            "repair": "https://nodejs.org/en/download · 安装后重启客户端重新探测"
+          },
+          {
+            "name": "git",
+            "state": "available",
+            "message": "git version 2.55.0.windows.3",
+            "repair": "https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"
+          },
+          {
+            "name": "flutter",
+            "state": "missing",
+            "message": "Flutter SDK 未找到",
+            "repair": "https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"
+          },
+          {
+            "name": "android",
+            "state": "missing",
+            "message": "缺少 JDK / Android SDK / adb",
+            "repair": "https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"
+          },
+          {
+            "name": "remote_macos",
+            "state": "missing",
+            "message": "未配置认证 macOS/Xcode Runner",
+            "repair": "按 docs/engineering/environment-dependencies.md 配置；T029 接通认证与真实能力验证"
+          }
+        ],
+        "missing": [
+          "flutter",
+          "android",
+          "remote_macos"
+        ]
+      }
+    },
+    {
+      "name": "real-dependency-health-HTTP-logs-idempotency-and-tree-stop",
+      "result": "passed",
+      "planDigest": "57ddfdf543efc4d1d40214fd525e1a002a54909ca1d1d0d4a180452c1979f315",
+      "groupId": "47527159-a4b1-4750-942a-31bab4dd63ff",
+      "data": {
+        "frontend": "前端",
+        "backend": {
+          "service": "后端",
+          "items": [
+            {
+              "id": "sample-1",
+              "title": "真实业务后端响应"
+            }
+          ]
+        }
+      },
+      "pids": [
+        44080,
+        41120,
+        50348,
+        50216
+      ],
+      "order": {
+        "backend": {
+          "name": "后端",
+          "at": 1791793762415,
+          "upstreamChecked": false
+        },
+        "frontend": {
+          "name": "前端",
+          "at": 1791793764032,
+          "upstreamChecked": true
+        }
+      }
+    },
+    {
+      "name": "actual-port-conflict-stale-config-and-reordered-plan-refusal",
+      "result": "passed",
+      "port": 58969
+    },
+    {
+      "name": "real-nonzero-failure-reason-stderr-and-full-tree-cleanup",
+      "result": "passed",
+      "group": {
+        "schemaVersion": 1,
+        "id": "93bd288b-397d-4931-a765-561f825b80af",
+        "scope": {
+          "identityId": "cd3e59fe-820e-4b6f-9fc7-d778c15b5914",
+          "projectId": "ac7baf5a-4883-42cc-9205-f078ce91ac97"
+        },
+        "configVersion": 2,
+        "config": {
+          "schemaVersion": 1,
+          "services": [
+            {
+              "id": "cbcfc731-2e3d-4278-96f2-b79fbe3fc04d",
+              "name": "后端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "58978",
+                "后端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\组合启动失败\\pid-0-1791793765592.json",
+                "0",
+                "normal",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\组合启动失败\\pid-0-1791793765592.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 58978,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            },
+            {
+              "id": "a63a9433-4d77-421d-b847-ae0529f9fd61",
+              "name": "前端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "58979",
+                "前端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\组合启动失败\\pid-1-1791793765592.json",
+                "58978",
+                "fail",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\组合启动失败\\pid-1-1791793765592.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [
+                "cbcfc731-2e3d-4278-96f2-b79fbe3fc04d"
+              ],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 58979,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            }
+          ]
+        },
+        "state": "failed",
+        "createdAt": "2026-10-12T08:29:25.909Z",
+        "updatedAt": "2026-10-12T08:29:30.764Z",
+        "message": "前端 启动进程退出：退出码 13；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+        "services": [
+          {
+            "id": "cbcfc731-2e3d-4278-96f2-b79fbe3fc04d",
+            "jobId": "caf794c6-f727-403b-af19-2d827a046d89",
+            "state": "stopped",
+            "message": "Process cancelled; contained process tree terminated"
+          },
+          {
+            "id": "a63a9433-4d77-421d-b847-ae0529f9fd61",
+            "jobId": "f6e87d9c-24b7-44d1-aa2b-081f0bcbd3b8",
+            "state": "failed",
+            "message": "Process exited with a nonzero exit code",
+            "exitCode": 13
+          }
+        ]
+      },
+      "pids": [
+        52976,
+        23220,
+        8860
+      ]
+    },
+    {
+      "name": "real-unhealthy-cleanup",
+      "result": "passed",
+      "groupId": "89babaa1-ee26-44c1-9fb3-b030fffe9b2a",
+      "message": "前端 健康检查超时；核对日志、端口和健康路径；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        12140,
+        41932,
+        44260,
+        46344
+      ]
+    },
+    {
+      "name": "real-late-fail-cleanup",
+      "result": "passed",
+      "groupId": "471b2fc8-853d-4799-80e6-4d7e234c66a1",
+      "message": "前端 运行进程退出：退出码 17；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        2824,
+        50492,
+        29576,
+        2228
+      ]
+    },
+    {
+      "name": "v3-v4-transactional-migration-existing-data-retained",
+      "result": "passed",
+      "oldPath": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-BwSANz\\v3.sqlite"
+    },
+    {
+      "name": "real-stalled-startup-health-cancellation-full-tree-cleanup",
+      "result": "passed",
+      "groupId": "53f1851e-a206-4824-8212-ddf164d6d0f4",
+      "pids": [
+        39024,
+        30700,
+        9908,
+        46920
+      ]
+    }
+  ]
+}

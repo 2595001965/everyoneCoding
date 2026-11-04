@@ -1,0 +1,1165 @@
+{
+  "proposal": {
+    "schemaVersion": 1,
+    "name": "T038真实生成Android提交界面局部标记",
+    "files": [
+      {
+        "path": "mobile/lib/submit.dart",
+        "operation": "update",
+        "baseHash": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc",
+        "content": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+      }
+    ],
+    "updates": [],
+    "dependencies": [],
+    "validations": [],
+    "externalEffects": []
+  },
+  "drafted": {
+    "schemaVersion": 1,
+    "scope": {
+      "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+      "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39"
+    },
+    "catalog": [
+      {
+        "schemaVersion": 1,
+        "ref": {
+          "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+          "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39",
+          "stableId": "f90da8a4-86e5-44fc-94b4-9847887b3517",
+          "version": 1,
+          "kind": "changeset"
+        },
+        "name": "T038真实生成Android提交界面局部标记",
+        "baseRevision": "1",
+        "filePatches": [
+          {
+            "path": "mobile/lib/submit.dart",
+            "operation": "update",
+            "baseHash": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc",
+            "content": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+          }
+        ],
+        "entityUpdates": [],
+        "impacts": [],
+        "validations": [
+          {
+            "name": "project-runtime-validation",
+            "result": "not_run",
+            "reason": "代码修改后需通过项目控制台运行相应测试/构建；差异审核不代表业务验收"
+          },
+          {
+            "name": "schema-and-baseline",
+            "result": "passed",
+            "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+          }
+        ],
+        "externalEffects": [],
+        "recoveryLog": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-10-29T04:28:20.870Z",
+            "action": "snapshot:354e2543650ec2507af6a0dbe57d1095217a2bf6829acefff9b9915f7dfc669d",
+            "result": "completed"
+          }
+        ],
+        "status": "draft"
+      }
+    ],
+    "current": {
+      "schemaVersion": 1,
+      "ref": {
+        "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+        "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39",
+        "stableId": "f90da8a4-86e5-44fc-94b4-9847887b3517",
+        "version": 1,
+        "kind": "changeset"
+      },
+      "name": "T038真实生成Android提交界面局部标记",
+      "baseRevision": "1",
+      "filePatches": [
+        {
+          "path": "mobile/lib/submit.dart",
+          "operation": "update",
+          "baseHash": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc",
+          "content": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+        }
+      ],
+      "entityUpdates": [],
+      "impacts": [],
+      "validations": [
+        {
+          "name": "project-runtime-validation",
+          "result": "not_run",
+          "reason": "代码修改后需通过项目控制台运行相应测试/构建；差异审核不代表业务验收"
+        },
+        {
+          "name": "schema-and-baseline",
+          "result": "passed",
+          "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+        }
+      ],
+      "externalEffects": [],
+      "recoveryLog": [
+        {
+          "sequence": 1,
+          "timestamp": "2026-10-29T04:28:20.870Z",
+          "action": "snapshot:354e2543650ec2507af6a0dbe57d1095217a2bf6829acefff9b9915f7dfc669d",
+          "result": "completed"
+        }
+      ],
+      "status": "draft"
+    },
+    "automatic": false,
+    "checks": [],
+    "objects": [],
+    "items": [
+      {
+        "id": "file:mobile/lib/submit.dart",
+        "label": "mobile/lib/submit.dart",
+        "before": "import 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass SubmissionApp extends StatefulWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<SubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<SubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n",
+        "after": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+      }
+    ],
+    "dependencies": [],
+    "selected": [
+      "file:mobile/lib/submit.dart"
+    ],
+    "phase": "draft",
+    "message": "差异已保存；选择条目并核对验证与外部影响后应用"
+  },
+  "applied": {
+    "schemaVersion": 1,
+    "scope": {
+      "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+      "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39"
+    },
+    "catalog": [
+      {
+        "schemaVersion": 1,
+        "ref": {
+          "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+          "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39",
+          "stableId": "f90da8a4-86e5-44fc-94b4-9847887b3517",
+          "version": 3,
+          "kind": "changeset"
+        },
+        "name": "T038真实生成Android提交界面局部标记",
+        "baseRevision": "1",
+        "filePatches": [
+          {
+            "path": "mobile/lib/submit.dart",
+            "operation": "update",
+            "baseHash": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc",
+            "content": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+          }
+        ],
+        "entityUpdates": [],
+        "impacts": [],
+        "validations": [
+          {
+            "name": "project-runtime-validation",
+            "result": "not_run",
+            "reason": "代码修改后需通过项目控制台运行相应测试/构建；差异审核不代表业务验收"
+          },
+          {
+            "name": "schema-and-baseline",
+            "result": "passed",
+            "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+          }
+        ],
+        "externalEffects": [],
+        "recoveryLog": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-10-29T04:28:20.870Z",
+            "action": "snapshot:354e2543650ec2507af6a0dbe57d1095217a2bf6829acefff9b9915f7dfc669d",
+            "result": "completed"
+          },
+          {
+            "sequence": 2,
+            "timestamp": "2026-10-29T04:28:20.895Z",
+            "action": "apply:intent:194b3732e9e640ee0a6c5232756880d256efc85950e455b3accf6054a9d20039",
+            "result": "unknown"
+          },
+          {
+            "sequence": 3,
+            "timestamp": "2026-10-29T04:28:20.908Z",
+            "action": "apply:commit",
+            "result": "completed"
+          }
+        ],
+        "status": "applied"
+      }
+    ],
+    "current": {
+      "schemaVersion": 1,
+      "ref": {
+        "identityId": "ae667498-a38a-43c2-bc54-eb4bb130405f",
+        "projectId": "6c2b768f-6084-4dfc-9dd7-483dd02d6b39",
+        "stableId": "f90da8a4-86e5-44fc-94b4-9847887b3517",
+        "version": 3,
+        "kind": "changeset"
+      },
+      "name": "T038真实生成Android提交界面局部标记",
+      "baseRevision": "1",
+      "filePatches": [
+        {
+          "path": "mobile/lib/submit.dart",
+          "operation": "update",
+          "baseHash": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc",
+          "content": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+        }
+      ],
+      "entityUpdates": [],
+      "impacts": [],
+      "validations": [
+        {
+          "name": "project-runtime-validation",
+          "result": "not_run",
+          "reason": "代码修改后需通过项目控制台运行相应测试/构建；差异审核不代表业务验收"
+        },
+        {
+          "name": "schema-and-baseline",
+          "result": "passed",
+          "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+        }
+      ],
+      "externalEffects": [],
+      "recoveryLog": [
+        {
+          "sequence": 1,
+          "timestamp": "2026-10-29T04:28:20.870Z",
+          "action": "snapshot:354e2543650ec2507af6a0dbe57d1095217a2bf6829acefff9b9915f7dfc669d",
+          "result": "completed"
+        },
+        {
+          "sequence": 2,
+          "timestamp": "2026-10-29T04:28:20.895Z",
+          "action": "apply:intent:194b3732e9e640ee0a6c5232756880d256efc85950e455b3accf6054a9d20039",
+          "result": "unknown"
+        },
+        {
+          "sequence": 3,
+          "timestamp": "2026-10-29T04:28:20.908Z",
+          "action": "apply:commit",
+          "result": "completed"
+        }
+      ],
+      "status": "applied"
+    },
+    "automatic": false,
+    "checks": [],
+    "objects": [],
+    "items": [
+      {
+        "id": "file:mobile/lib/submit.dart",
+        "label": "mobile/lib/submit.dart",
+        "before": "import 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass SubmissionApp extends StatefulWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<SubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<SubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n",
+        "after": "import 'package:flutter/material.dart' as ec_acceptance;\nimport 'dart:convert';\nimport 'dart:io';\n\nimport 'package:flutter/material.dart';\n\nFuture<Map<String, dynamic>> createItem(String baseUrl, String title) async {\n  final uri = Uri.parse(baseUrl).resolve('/items');\n  final client = HttpClient();\n  try {\n    final request = await client.postUrl(uri);\n    request.headers.contentType = ContentType.json;\n    request.write(jsonEncode({'title': title}));\n    final response = await request.close();\n    final body = await utf8.decoder.bind(response).join();\n    final decoded = body.isEmpty ? <String, dynamic>{} : jsonDecode(body);\n    if (response.statusCode < 200 || response.statusCode >= 300) {\n      final message = decoded is Map && decoded['error'] is String\n          ? decoded['error'] as String\n          : '创建失败（${response.statusCode}）';\n      throw HttpException(message, uri: uri);\n    }\n    if (decoded is! Map<String, dynamic>) {\n      throw const FormatException('服务器返回了无效响应');\n    }\n    return decoded;\n  } finally {\n    client.close(force: true);\n  }\n}\n\nclass EcAcceptanceOriginalSubmissionApp extends StatefulWidget {\n  const EcAcceptanceOriginalSubmissionApp({super.key, required this.baseUrl});\n\n  final String baseUrl;\n\n  @override\n  State<EcAcceptanceOriginalSubmissionApp> createState() => _SubmissionAppState();\n}\n\nclass _SubmissionAppState extends State<EcAcceptanceOriginalSubmissionApp> {\n  final _controller = TextEditingController();\n  String? _result;\n  String? _error;\n  bool _submitting = false;\n\n  @override\n  void dispose() {\n    _controller.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    setState(() {\n      _submitting = true;\n      _error = null;\n      _result = null;\n    });\n    try {\n      final item = await createItem(widget.baseUrl, _controller.text);\n      if (!mounted) return;\n      setState(() {\n        _result = item['title'] as String;\n        _controller.clear();\n      });\n    } catch (error) {\n      if (!mounted) return;\n      setState(() => _error = error.toString());\n    } finally {\n      if (mounted) setState(() => _submitting = false);\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('创建事项')),\n        body: Padding(\n          padding: const EdgeInsets.all(16),\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              TextField(\n                key: const Key('title'),\n                controller: _controller,\n                decoration: const InputDecoration(labelText: '标题'),\n                maxLength: 80,\n              ),\n              ElevatedButton(\n                key: const Key('submit'),\n                onPressed: _submitting ? null : _submit,\n                child: Text(_submitting ? '提交中…' : '创建事项'),\n              ),\n              if (_result != null) Text(_result!, key: const Key('result')),\n              if (_error != null) Text(_error!, key: const Key('error')),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\n// Explicit local ChangeSet: retain the real generated business widget and add a\n// visible revision indicator. This is not a replacement implementation or mock.\nclass SubmissionApp extends ec_acceptance.StatelessWidget {\n  const SubmissionApp({super.key, required this.baseUrl});\n  final String baseUrl;\n  @override\n  ec_acceptance.Widget build(ec_acceptance.BuildContext context) => ec_acceptance.Directionality(\n    textDirection: ec_acceptance.TextDirection.ltr,\n    child: ec_acceptance.Stack(fit: ec_acceptance.StackFit.expand, children: [\n      EcAcceptanceOriginalSubmissionApp(baseUrl: baseUrl),\n      const ec_acceptance.Positioned(top: 0, right: 0, child: ec_acceptance.IgnorePointer(\n        child: ec_acceptance.Material(child: ec_acceptance.Text('T038 LOCAL CHANGE VERIFIED')))),\n    ]));\n}\n"
+      }
+    ],
+    "dependencies": [],
+    "selected": [
+      "file:mobile/lib/submit.dart"
+    ],
+    "phase": "applied",
+    "message": "已应用，资料与源码一致；验证记录及外部影响仍需核对",
+    "snapshot": "20971759-cb8c-4348-b909-216bafb00ec0"
+  },
+  "before": [
+    {
+      "path": "backend/main.mjs",
+      "sha256": "e93e40b6d9b290f78fa4901025b618b0839e990eb8f988175073842bba2fc222"
+    },
+    {
+      "path": "backend/repository.mjs",
+      "sha256": "97197a4dce7b306ee94ac861c0645013b9df6c3c9f81ac8589e87a4ca042060d"
+    },
+    {
+      "path": "backend/routes.mjs",
+      "sha256": "c7296b317156e70c6bc22ac398565a5d2d705088cedebe0d2a6b717b4ce5bac4"
+    },
+    {
+      "path": "backend/service.mjs",
+      "sha256": "ceb1632b31e4e00c0aa86d39b32836f652c99736cf498fc1028a7852c816d304"
+    },
+    {
+      "path": "behavior.mjs",
+      "sha256": "f44e549de5184aa8355d40c530a684d2a3eeddb5bec25b47b65309285219d873"
+    },
+    {
+      "path": "items.sqlite",
+      "sha256": "72d6ded46f78f16418609c3ea29704b64d216bb3c6756a4e491edb692db33af1"
+    },
+    {
+      "path": "mobile/.gitignore",
+      "sha256": "0581d23086f7283dc97d2d5bde4f60724f8115f67baa76949596790ab9800dd7"
+    },
+    {
+      "path": "mobile/.idea/libraries/Dart_SDK.xml",
+      "sha256": "0b0b9c7ddbc773fb261de07eba01931dd1d3dd325d5e51ebcbde48803bd5ab09"
+    },
+    {
+      "path": "mobile/.idea/libraries/KotlinJavaRuntime.xml",
+      "sha256": "124b21c81c4a853e4dab5e4aa40c6502d5c09f4a9b2a6fdba540e10f67e43738"
+    },
+    {
+      "path": "mobile/.idea/modules.xml",
+      "sha256": "e27a5c1682a2552d54390e45a695782ee1dbc40306d825fb3260f09b87bc5770"
+    },
+    {
+      "path": "mobile/.idea/runConfigurations/main_dart.xml",
+      "sha256": "75188212480010c08797294663d15f00fd5ca1f474173a5d919493b17b6d9518"
+    },
+    {
+      "path": "mobile/.idea/workspace.xml",
+      "sha256": "5a51b5c6f5c6600657ffe1142a4604838d68311f9dcf0a4c3703b76fc6fbe0f3"
+    },
+    {
+      "path": "mobile/.metadata",
+      "sha256": "b9c5fbb3caafe9d9d4bdba09ad852b1728cae9042f7820c98f698be203bd7d09"
+    },
+    {
+      "path": "mobile/analysis_options.yaml",
+      "sha256": "c4bc74f55cc31570ab9b41e4c5e7c4795f537214f0b5a5f210944ec221be3bee"
+    },
+    {
+      "path": "mobile/android/.gitignore",
+      "sha256": "c9af75dbc2c8aa867476a09426c80b178c4aeed8b9393ae48503eedfa3273d71"
+    },
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "sha256": "8315c2253cca9d423b1ad1cff9e756e05384897812379204bf0728c1e096a730"
+    },
+    {
+      "path": "mobile/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "2ec9c0555c7991c4646a61950c422692f0e96bf307a0273a853d5fdfeda4f71e"
+    },
+    {
+      "path": "mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "6e0db7c86fab66c34645f98bd6164fd195bb423a599654509ee8cb0581fd55ff"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "sha256": "d7f6fca2e77f91bc202be83d7797f434e489c3cb552a73a1e27e44e93dcb20e4"
+    },
+    {
+      "path": "mobile/android/app/src/main/kotlin/com/example/everyonecode_mobile/MainActivity.kt",
+      "sha256": "902662977ad68a82c874c8057ef783c42851903920f18d38abc2bd211d80b07a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516"
+    },
+    {
+      "path": "mobile/android/app/src/profile/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "mobile/android/build.gradle.kts",
+      "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454"
+    },
+    {
+      "path": "mobile/android/everyonecode_mobile_android.iml",
+      "sha256": "c8e0091edeca4e766e9dcf948e59c86a0427381fb5e31768ae396eedde5f1dfc"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "594a00250ef7a36609a01f3263bf5ed63963afaf9ca9f82f2cd1de0f6f056383"
+    },
+    {
+      "path": "mobile/android/gradle.properties",
+      "sha256": "6ffa2de6f431399d51b9e320ff94f112fde527c8c69b729478733b10404955d7"
+    },
+    {
+      "path": "mobile/android/gradlew",
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
+    },
+    {
+      "path": "mobile/android/gradlew.bat",
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    },
+    {
+      "path": "mobile/android/local.properties",
+      "sha256": "e6e446df61e1b430274be7968dac247a3e7f22fe65db0566aa102a50c7cc6e3c"
+    },
+    {
+      "path": "mobile/android/settings.gradle.kts",
+      "sha256": "092ba880c8d4a07591aafc082f45deedc9afcf60c113a4bb3d13cbe1a1fce9de"
+    },
+    {
+      "path": "mobile/dev-bridge/bridge.dart",
+      "sha256": "dfe17c1305f0b1093f0412aebde3e5a986f0070516c4b61ba8adfe8926575f5b"
+    },
+    {
+      "path": "mobile/dev-bridge/ios.dart",
+      "sha256": "074e4209aab658b17da72e90e558de07565cd1551fcb0d8269f89217b07fec53"
+    },
+    {
+      "path": "mobile/everyonecode_mobile.iml",
+      "sha256": "d2052ef022de364483e3823043cb6a5be1c3f33217cae65c1a40b48b17669199"
+    },
+    {
+      "path": "mobile/integration_test/ec_current_test.dart",
+      "sha256": "0293e412569f8fd37e6046552ec0d75faabdd594db56b8a5a6fe9a85107d7591"
+    },
+    {
+      "path": "mobile/ios/.gitignore",
+      "sha256": "e85b4db8ba6ed14708e5f7d3c60336e5a3067ce11329b84aa8ba5d98603ee253"
+    },
+    {
+      "path": "mobile/ios/Flutter/AppFrameworkInfo.plist",
+      "sha256": "e51cfa76fca1ae586244b43bf97423577315d2906394c1e7768ef43b8d23e161"
+    },
+    {
+      "path": "mobile/ios/Flutter/Debug.xcconfig",
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/.swift_pm.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "sha256": "05cfe3977fdee593efad2049a4f62d374e55c69cedc8aabeee5566b37acb8384"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_lldbinit",
+      "sha256": "eaec5f5268e3a5024d9703046f4097701107d574d0de7a2d8d81f0bf4644a333"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_native_integration.env",
+      "sha256": "aacf01a9ec8ca5522fb8f7f79f53ecdae02dc86418fdd88bcbd6947a9ffb525f"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift",
+      "sha256": "c59649b8eb9e7f78fbf8dc7f9254012fad2cbb594b19cc83640a5afc59e40e20"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Sources/FlutterGeneratedPluginSwiftPackage/FlutterGeneratedPluginSwiftPackage.swift",
+      "sha256": "8518fb048c29925943b03de7f45c9d5232c0b46d2cc97d36f83ff501e1ffb9ba"
+    },
+    {
+      "path": "mobile/ios/Flutter/flutter_export_environment.sh",
+      "sha256": "1c6ef3ae980a4147a0ce615b293eca20a50e8d5a20b545673b41dc2b686bfd28"
+    },
+    {
+      "path": "mobile/ios/Flutter/Generated.xcconfig",
+      "sha256": "2efa5b3c73e38686b370747e835b5a28e0154b9438318658cdbaa763b3566c76"
+    },
+    {
+      "path": "mobile/ios/Flutter/Release.xcconfig",
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "mobile/ios/Runner/AppDelegate.swift",
+      "sha256": "54a5e98d6c3e8a79413ad50607b83aac8ded8828bc913eda1fe86bb33a66cd5d"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "5f8b941b774bde4496d73347c1f79cbdd786bb76fbdab9ed1f3f0cb78a0fb0d3"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "sha256": "7770183009e914112de7d8ef1d235a6a30c5834424858e0d2f8253f6b8d31926"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "sha256": "cab10a0d391ec5bc09ef50ce49e8ad401cee7ef03707ec0923a222c5c2b3d212"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "sha256": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "sha256": "c6e6d3b215ae744a9c391f4c4d44157eff5e739d6ad6c39f9bfa5df66dddd267"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "sha256": "5dee24dc104ac76dc162e42ae0beb163d426bf365562ee28ba7b3ad368559a60"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "sha256": "a9b21eb6f4271385655a8771f76e29eef8c1107d7879cbcfc567e6619d1f716a"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "sha256": "e677d701ffe4af7bc2935098d6b3984cc9ab7ace573e6900955a5535b12410cf"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "sha256": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "sha256": "7c61c42fc7b657d9cf314d32a4ec458f0647c3aaf360be1b9377857266ec2499"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "sha256": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "sha256": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "sha256": "4209a49e44a92ec40a327d3455eb1b1c153ee83d75de1c2be0a12ab18b2ff9de"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "sha256": "836c918cb613249eba0483a6b02fa3df3c1c0a89a315ee4d3b88509b83c7ab73"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "sha256": "41c7d42f6e61f8fe7f30b1ffa2256aecbc9682be06d18c4a3062043e1a2e547c"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "sha256": "5d7e5bdf01b93802bc973345b3a78c038907147625035952a08a115a563b7f81"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+      "sha256": "fbd112a9f3b541a1d811f71ac8e4fe68b6176687d973a5f4d99b7aa4a722e94e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+      "sha256": "853ac958e2416fe2540f6f61165283a3618b71a7ba5f85f65ac41c2158dfcd21"
+    },
+    {
+      "path": "mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "sha256": "bc3644fbb251ff1e18de25a4932c927850ae1a025be3dd1447940429633fe4b2"
+    },
+    {
+      "path": "mobile/ios/Runner/Base.lproj/Main.storyboard",
+      "sha256": "dcea4686c02065e56217fd19fcfb73d7509b41872e7486126149d47a18559363"
+    },
+    {
+      "path": "mobile/ios/Runner/GeneratedPluginRegistrant.h",
+      "sha256": "a5f88cc6415d2e639d2cb549348b84e02a7fdd0261603b0063abef6fa11f075a"
+    },
+    {
+      "path": "mobile/ios/Runner/GeneratedPluginRegistrant.m",
+      "sha256": "df93f6b301fed20407ba1279878596b8004aae964e79b332f1a0fd163b2c6581"
+    },
+    {
+      "path": "mobile/ios/Runner/Info.plist",
+      "sha256": "b873678c22dd543f9f50dc0fd483b0c54e07f8ea0f829c56837e229bcb9d5f71"
+    },
+    {
+      "path": "mobile/ios/Runner/Runner-Bridging-Header.h",
+      "sha256": "efe657d8b27f7f8595a0d416bffb33fe7d93bd2869d81f7353b556c439d7a1a7"
+    },
+    {
+      "path": "mobile/ios/Runner/SceneDelegate.swift",
+      "sha256": "edce811c671ca0a6ccb14753e14e16deb0d89a0adf4f1b685e362d87d8f4c366"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.pbxproj",
+      "sha256": "788efe37e1595dc107d3c166335e3c1ccae02728eccc424a2970a31ebad52939"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "ac28b35c2b940210bec0fff8e424b07fd0efe9112ab178a10533583f251a386c"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "sha256": "a46c0d064503db8bf9f452b492c61fdf76f9febb8894005fe30b2facec21e550"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "sha256": "706a4c812f2a1e220e6785c27580020d58048e2ae4d30d1280f3c43344ce6b38"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "mobile/ios/RunnerTests/RunnerTests.swift",
+      "sha256": "c0e04141287eb7f9c9f3d31cf5be8cb626a9ea71351206c9121578e8b8f480c3"
+    },
+    {
+      "path": "mobile/lib/generated/app.dart",
+      "sha256": "a4abbd594dfa787ea955fb27d360e316781c1ebde000add24bcd30bd964eef0c"
+    },
+    {
+      "path": "mobile/lib/generated/model.dart",
+      "sha256": "64074a2fbdad4da9a2fd0bd77ce052d33e0f308f2a31eb04548c85b3e178ea24"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "sha256": "9fb272287d07f858983ffb4962e5cccb9cd3f00c3241433f15bbf79ce67480cf"
+    },
+    {
+      "path": "mobile/lib/runtime.dart",
+      "sha256": "d7fc0ce88379d5bea35424e4b701877900344dc704b4c6e837c941aa376d5536"
+    },
+    {
+      "path": "mobile/lib/submit.dart",
+      "sha256": "b70864d2487ac4094920c68bbfca4d424f81eb0cce81051ce5806e5fa713e5cc"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "2bd276296d0e4321b183ae5286a8a018ce1b9e92549db9f5584d9d917da09786"
+    },
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "b7aea6c9153d932ed431162a3ca89b78f9bb9a9ee85dd8aeeb951aff6598eba3"
+    },
+    {
+      "path": "mobile/README.md",
+      "sha256": "8573d6269b2f5f4cf6604ede2217dbf5a82dbf221851885e766bc1445e2d85fe"
+    },
+    {
+      "path": "mobile/test/widget_test.dart",
+      "sha256": "ba25adfcd6b06c81aa96bbb7ea38b24f216828cea21da13e79e8f9f852544a32"
+    },
+    {
+      "path": "package.json",
+      "sha256": "267e2a42293a13027a444bf246470348c7757cf8649830530094a760293aa9dd"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e67c53d329045f589a979b36c9c86fe6ff2d5e4e977b3b4793f0d7e18ed5c515"
+    },
+    {
+      "path": "server.ts",
+      "sha256": "a2ad9f0eb0a5a45d39cb71c82b7733790e06669679bfb7e435fb663f38376ecb"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "f89ac403d309b38a3466b312cdcee3284a5017e4c770be7690f6e23b15b89517"
+    },
+    {
+      "path": "web/src/api.ts",
+      "sha256": "77b2ade58f0532a563568219f2ada4def45e1a83b163d4e112967d32163620cf"
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sha256": "a87b84a8fa711fca789c48dfd5984b979f26893d47a6619326476eb70168724b"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "sha256": "5ec9e6ae483e1486861aac718043cdaf64a7649a498c105629a88d19dd2a77f5"
+    },
+    {
+      "path": "web/src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "sha256": "ad7de3680115fdda677028d1b67272388b21a4d7a7f5aeaafa8e51790a4eaa4a"
+    }
+  ],
+  "after": [
+    {
+      "path": "backend/main.mjs",
+      "sha256": "e93e40b6d9b290f78fa4901025b618b0839e990eb8f988175073842bba2fc222"
+    },
+    {
+      "path": "backend/repository.mjs",
+      "sha256": "97197a4dce7b306ee94ac861c0645013b9df6c3c9f81ac8589e87a4ca042060d"
+    },
+    {
+      "path": "backend/routes.mjs",
+      "sha256": "c7296b317156e70c6bc22ac398565a5d2d705088cedebe0d2a6b717b4ce5bac4"
+    },
+    {
+      "path": "backend/service.mjs",
+      "sha256": "ceb1632b31e4e00c0aa86d39b32836f652c99736cf498fc1028a7852c816d304"
+    },
+    {
+      "path": "behavior.mjs",
+      "sha256": "f44e549de5184aa8355d40c530a684d2a3eeddb5bec25b47b65309285219d873"
+    },
+    {
+      "path": "items.sqlite",
+      "sha256": "72d6ded46f78f16418609c3ea29704b64d216bb3c6756a4e491edb692db33af1"
+    },
+    {
+      "path": "mobile/.gitignore",
+      "sha256": "0581d23086f7283dc97d2d5bde4f60724f8115f67baa76949596790ab9800dd7"
+    },
+    {
+      "path": "mobile/.idea/libraries/Dart_SDK.xml",
+      "sha256": "0b0b9c7ddbc773fb261de07eba01931dd1d3dd325d5e51ebcbde48803bd5ab09"
+    },
+    {
+      "path": "mobile/.idea/libraries/KotlinJavaRuntime.xml",
+      "sha256": "124b21c81c4a853e4dab5e4aa40c6502d5c09f4a9b2a6fdba540e10f67e43738"
+    },
+    {
+      "path": "mobile/.idea/modules.xml",
+      "sha256": "e27a5c1682a2552d54390e45a695782ee1dbc40306d825fb3260f09b87bc5770"
+    },
+    {
+      "path": "mobile/.idea/runConfigurations/main_dart.xml",
+      "sha256": "75188212480010c08797294663d15f00fd5ca1f474173a5d919493b17b6d9518"
+    },
+    {
+      "path": "mobile/.idea/workspace.xml",
+      "sha256": "5a51b5c6f5c6600657ffe1142a4604838d68311f9dcf0a4c3703b76fc6fbe0f3"
+    },
+    {
+      "path": "mobile/.metadata",
+      "sha256": "b9c5fbb3caafe9d9d4bdba09ad852b1728cae9042f7820c98f698be203bd7d09"
+    },
+    {
+      "path": "mobile/analysis_options.yaml",
+      "sha256": "c4bc74f55cc31570ab9b41e4c5e7c4795f537214f0b5a5f210944ec221be3bee"
+    },
+    {
+      "path": "mobile/android/.gitignore",
+      "sha256": "c9af75dbc2c8aa867476a09426c80b178c4aeed8b9393ae48503eedfa3273d71"
+    },
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "sha256": "8315c2253cca9d423b1ad1cff9e756e05384897812379204bf0728c1e096a730"
+    },
+    {
+      "path": "mobile/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "2ec9c0555c7991c4646a61950c422692f0e96bf307a0273a853d5fdfeda4f71e"
+    },
+    {
+      "path": "mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "6e0db7c86fab66c34645f98bd6164fd195bb423a599654509ee8cb0581fd55ff"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "sha256": "d7f6fca2e77f91bc202be83d7797f434e489c3cb552a73a1e27e44e93dcb20e4"
+    },
+    {
+      "path": "mobile/android/app/src/main/kotlin/com/example/everyonecode_mobile/MainActivity.kt",
+      "sha256": "902662977ad68a82c874c8057ef783c42851903920f18d38abc2bd211d80b07a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516"
+    },
+    {
+      "path": "mobile/android/app/src/profile/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "mobile/android/build.gradle.kts",
+      "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454"
+    },
+    {
+      "path": "mobile/android/everyonecode_mobile_android.iml",
+      "sha256": "c8e0091edeca4e766e9dcf948e59c86a0427381fb5e31768ae396eedde5f1dfc"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "594a00250ef7a36609a01f3263bf5ed63963afaf9ca9f82f2cd1de0f6f056383"
+    },
+    {
+      "path": "mobile/android/gradle.properties",
+      "sha256": "6ffa2de6f431399d51b9e320ff94f112fde527c8c69b729478733b10404955d7"
+    },
+    {
+      "path": "mobile/android/gradlew",
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
+    },
+    {
+      "path": "mobile/android/gradlew.bat",
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    },
+    {
+      "path": "mobile/android/local.properties",
+      "sha256": "e6e446df61e1b430274be7968dac247a3e7f22fe65db0566aa102a50c7cc6e3c"
+    },
+    {
+      "path": "mobile/android/settings.gradle.kts",
+      "sha256": "092ba880c8d4a07591aafc082f45deedc9afcf60c113a4bb3d13cbe1a1fce9de"
+    },
+    {
+      "path": "mobile/dev-bridge/bridge.dart",
+      "sha256": "dfe17c1305f0b1093f0412aebde3e5a986f0070516c4b61ba8adfe8926575f5b"
+    },
+    {
+      "path": "mobile/dev-bridge/ios.dart",
+      "sha256": "074e4209aab658b17da72e90e558de07565cd1551fcb0d8269f89217b07fec53"
+    },
+    {
+      "path": "mobile/everyonecode_mobile.iml",
+      "sha256": "d2052ef022de364483e3823043cb6a5be1c3f33217cae65c1a40b48b17669199"
+    },
+    {
+      "path": "mobile/integration_test/ec_current_test.dart",
+      "sha256": "0293e412569f8fd37e6046552ec0d75faabdd594db56b8a5a6fe9a85107d7591"
+    },
+    {
+      "path": "mobile/ios/.gitignore",
+      "sha256": "e85b4db8ba6ed14708e5f7d3c60336e5a3067ce11329b84aa8ba5d98603ee253"
+    },
+    {
+      "path": "mobile/ios/Flutter/AppFrameworkInfo.plist",
+      "sha256": "e51cfa76fca1ae586244b43bf97423577315d2906394c1e7768ef43b8d23e161"
+    },
+    {
+      "path": "mobile/ios/Flutter/Debug.xcconfig",
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/.swift_pm.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "sha256": "05cfe3977fdee593efad2049a4f62d374e55c69cedc8aabeee5566b37acb8384"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_lldbinit",
+      "sha256": "eaec5f5268e3a5024d9703046f4097701107d574d0de7a2d8d81f0bf4644a333"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/flutter_native_integration.env",
+      "sha256": "aacf01a9ec8ca5522fb8f7f79f53ecdae02dc86418fdd88bcbd6947a9ffb525f"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift",
+      "sha256": "c59649b8eb9e7f78fbf8dc7f9254012fad2cbb594b19cc83640a5afc59e40e20"
+    },
+    {
+      "path": "mobile/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Sources/FlutterGeneratedPluginSwiftPackage/FlutterGeneratedPluginSwiftPackage.swift",
+      "sha256": "8518fb048c29925943b03de7f45c9d5232c0b46d2cc97d36f83ff501e1ffb9ba"
+    },
+    {
+      "path": "mobile/ios/Flutter/flutter_export_environment.sh",
+      "sha256": "1c6ef3ae980a4147a0ce615b293eca20a50e8d5a20b545673b41dc2b686bfd28"
+    },
+    {
+      "path": "mobile/ios/Flutter/Generated.xcconfig",
+      "sha256": "2efa5b3c73e38686b370747e835b5a28e0154b9438318658cdbaa763b3566c76"
+    },
+    {
+      "path": "mobile/ios/Flutter/Release.xcconfig",
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "mobile/ios/Runner/AppDelegate.swift",
+      "sha256": "54a5e98d6c3e8a79413ad50607b83aac8ded8828bc913eda1fe86bb33a66cd5d"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "5f8b941b774bde4496d73347c1f79cbdd786bb76fbdab9ed1f3f0cb78a0fb0d3"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "sha256": "7770183009e914112de7d8ef1d235a6a30c5834424858e0d2f8253f6b8d31926"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "sha256": "cab10a0d391ec5bc09ef50ce49e8ad401cee7ef03707ec0923a222c5c2b3d212"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "sha256": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "sha256": "c6e6d3b215ae744a9c391f4c4d44157eff5e739d6ad6c39f9bfa5df66dddd267"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "sha256": "5dee24dc104ac76dc162e42ae0beb163d426bf365562ee28ba7b3ad368559a60"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "sha256": "a9b21eb6f4271385655a8771f76e29eef8c1107d7879cbcfc567e6619d1f716a"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "sha256": "e677d701ffe4af7bc2935098d6b3984cc9ab7ace573e6900955a5535b12410cf"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "sha256": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "sha256": "7c61c42fc7b657d9cf314d32a4ec458f0647c3aaf360be1b9377857266ec2499"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "sha256": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "sha256": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "sha256": "4209a49e44a92ec40a327d3455eb1b1c153ee83d75de1c2be0a12ab18b2ff9de"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "sha256": "836c918cb613249eba0483a6b02fa3df3c1c0a89a315ee4d3b88509b83c7ab73"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "sha256": "41c7d42f6e61f8fe7f30b1ffa2256aecbc9682be06d18c4a3062043e1a2e547c"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "sha256": "5d7e5bdf01b93802bc973345b3a78c038907147625035952a08a115a563b7f81"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+      "sha256": "fbd112a9f3b541a1d811f71ac8e4fe68b6176687d973a5f4d99b7aa4a722e94e"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+      "sha256": "853ac958e2416fe2540f6f61165283a3618b71a7ba5f85f65ac41c2158dfcd21"
+    },
+    {
+      "path": "mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "sha256": "bc3644fbb251ff1e18de25a4932c927850ae1a025be3dd1447940429633fe4b2"
+    },
+    {
+      "path": "mobile/ios/Runner/Base.lproj/Main.storyboard",
+      "sha256": "dcea4686c02065e56217fd19fcfb73d7509b41872e7486126149d47a18559363"
+    },
+    {
+      "path": "mobile/ios/Runner/GeneratedPluginRegistrant.h",
+      "sha256": "a5f88cc6415d2e639d2cb549348b84e02a7fdd0261603b0063abef6fa11f075a"
+    },
+    {
+      "path": "mobile/ios/Runner/GeneratedPluginRegistrant.m",
+      "sha256": "df93f6b301fed20407ba1279878596b8004aae964e79b332f1a0fd163b2c6581"
+    },
+    {
+      "path": "mobile/ios/Runner/Info.plist",
+      "sha256": "b873678c22dd543f9f50dc0fd483b0c54e07f8ea0f829c56837e229bcb9d5f71"
+    },
+    {
+      "path": "mobile/ios/Runner/Runner-Bridging-Header.h",
+      "sha256": "efe657d8b27f7f8595a0d416bffb33fe7d93bd2869d81f7353b556c439d7a1a7"
+    },
+    {
+      "path": "mobile/ios/Runner/SceneDelegate.swift",
+      "sha256": "edce811c671ca0a6ccb14753e14e16deb0d89a0adf4f1b685e362d87d8f4c366"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.pbxproj",
+      "sha256": "788efe37e1595dc107d3c166335e3c1ccae02728eccc424a2970a31ebad52939"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "ac28b35c2b940210bec0fff8e424b07fd0efe9112ab178a10533583f251a386c"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "sha256": "a46c0d064503db8bf9f452b492c61fdf76f9febb8894005fe30b2facec21e550"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "sha256": "706a4c812f2a1e220e6785c27580020d58048e2ae4d30d1280f3c43344ce6b38"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "mobile/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "mobile/ios/RunnerTests/RunnerTests.swift",
+      "sha256": "c0e04141287eb7f9c9f3d31cf5be8cb626a9ea71351206c9121578e8b8f480c3"
+    },
+    {
+      "path": "mobile/lib/generated/app.dart",
+      "sha256": "a4abbd594dfa787ea955fb27d360e316781c1ebde000add24bcd30bd964eef0c"
+    },
+    {
+      "path": "mobile/lib/generated/model.dart",
+      "sha256": "64074a2fbdad4da9a2fd0bd77ce052d33e0f308f2a31eb04548c85b3e178ea24"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "sha256": "9fb272287d07f858983ffb4962e5cccb9cd3f00c3241433f15bbf79ce67480cf"
+    },
+    {
+      "path": "mobile/lib/runtime.dart",
+      "sha256": "d7fc0ce88379d5bea35424e4b701877900344dc704b4c6e837c941aa376d5536"
+    },
+    {
+      "path": "mobile/lib/submit.dart",
+      "sha256": "f7b508f4ad2b70e22e519854599aa8483d2911b6cd8a22e6d72123a123c2d2ff"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "2bd276296d0e4321b183ae5286a8a018ce1b9e92549db9f5584d9d917da09786"
+    },
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "b7aea6c9153d932ed431162a3ca89b78f9bb9a9ee85dd8aeeb951aff6598eba3"
+    },
+    {
+      "path": "mobile/README.md",
+      "sha256": "8573d6269b2f5f4cf6604ede2217dbf5a82dbf221851885e766bc1445e2d85fe"
+    },
+    {
+      "path": "mobile/test/widget_test.dart",
+      "sha256": "ba25adfcd6b06c81aa96bbb7ea38b24f216828cea21da13e79e8f9f852544a32"
+    },
+    {
+      "path": "package.json",
+      "sha256": "267e2a42293a13027a444bf246470348c7757cf8649830530094a760293aa9dd"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e67c53d329045f589a979b36c9c86fe6ff2d5e4e977b3b4793f0d7e18ed5c515"
+    },
+    {
+      "path": "server.ts",
+      "sha256": "a2ad9f0eb0a5a45d39cb71c82b7733790e06669679bfb7e435fb663f38376ecb"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "f89ac403d309b38a3466b312cdcee3284a5017e4c770be7690f6e23b15b89517"
+    },
+    {
+      "path": "web/src/api.ts",
+      "sha256": "77b2ade58f0532a563568219f2ada4def45e1a83b163d4e112967d32163620cf"
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sha256": "a87b84a8fa711fca789c48dfd5984b979f26893d47a6619326476eb70168724b"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "sha256": "5ec9e6ae483e1486861aac718043cdaf64a7649a498c105629a88d19dd2a77f5"
+    },
+    {
+      "path": "web/src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "sha256": "ad7de3680115fdda677028d1b67272388b21a4d7a7f5aeaafa8e51790a4eaa4a"
+    }
+  ],
+  "unrelatedFilesUnchanged": true,
+  "marker": "T038 LOCAL CHANGE VERIFIED"
+}

@@ -1,0 +1,144 @@
+✖ five real production importer paths check/enable/freeze body and resources, controlled HTTP/file roundtrip, source immutable and scripts inert (223.8929ms)
+✖ model load_skill policy and persisted result on openai-chat (179.9608ms)
+✖ model load_skill policy and persisted result on openai-responses (178.9132ms)
+✖ model load_skill policy and persisted result on anthropic-messages (172.7923ms)
+✖ disabled/missing resources/unknown plugin/forbidden model and relative traversal are rejected without execution; no scan installs (166.2671ms)
+✖ same name/version conflicts need independent aliases; personal scope crosses project within identity, project scope and foreign identity refuse; CAS and restart persist (184.1263ms)
+✖ budget includes body/necessary resources before HTTP, loaded tool limits are enforced and disabled/revised source cannot continue (170.4875ms)
+✖ activation metadata hidden from document/context consumers, restore remaps source and disables authorization (160.0489ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2003.8953
+
+✖ failing tests:
+
+test at tests\integration\skills.test.mjs:18:1
+✖ five real production importer paths check/enable/freeze body and resources, controlled HTTP/file roundtrip, source immutable and scripts inert (223.8929ms)
+  AssertionError [ERR_ASSERTION]: {"source":{"identityId":"5b4764c8-c49b-4629-b656-502c34cca1ba","projectId":"e6d1b64a-f3fe-4e85-a90c-290eacc7c892","stableId":"b81bd953-8642-4a23-9829-dc9b0b451868","version":1,"kind":"document"},"name":"不可用 skill","alias":"unavailable","adapter":"unknown","version":"unknown","scope":"project","enabled":false,"compatibility":"unavailable","reasons":["Unknown field; extensions require explicit compatibility metadata"],"tools":[],"invocation":{"user":false,"model":false},"resources":[]}
+  + actual - expected
+  
+  + 'unavailable'
+  - 'ready'
+  
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:21:122)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration\skills.test.mjs:28:79
+✖ model load_skill policy and persisted result on openai-chat (179.9608ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.get (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:149:99)
+      at #source (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:23:94)
+      at SkillCenter.configure (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:113:34)
+      at enable (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:15:50)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:30:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\integration\skills.test.mjs:28:79
+✖ model load_skill policy and persisted result on openai-responses (178.9132ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.get (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:149:99)
+      at #source (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:23:94)
+      at SkillCenter.configure (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:113:34)
+      at enable (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:15:50)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:30:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\integration\skills.test.mjs:28:79
+✖ model load_skill policy and persisted result on anthropic-messages (172.7923ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.get (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:149:99)
+      at #source (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:23:94)
+      at SkillCenter.configure (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:113:34)
+      at enable (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:15:50)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:30:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\integration\skills.test.mjs:32:1
+✖ disabled/missing resources/unknown plugin/forbidden model and relative traversal are rejected without execution; no scan installs (166.2671ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unavailable'
+  - 'needs-conversion'
+  
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:34:74)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'needs-conversion',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration\skills.test.mjs:42:1
+✖ same name/version conflicts need independent aliases; personal scope crosses project within identity, project scope and foreign identity refuse; CAS and restart persist (184.1263ms)
+  Error: {"id":"3fdbe990-abed-4d00-a5b5-c652f722a79e","adapterId":"workbuddy","revision":2,"source":"F:\\code\\program\\everyonecode\\artifacts\\runtime\\T016-I7kwiw\\skills\\workbuddy\\same-name\\SKILL.md","entries":[],"diagnostics":[{"path":"SKILL.md","code":"INVALID_VALUE","message":"Contract validation failed. Correct the indicated field and retry. $.version: WorkBuddy 字符串缺失/为空","severity":"error"}],"files":1,"bytes":230}
+      at importSkill (file:///F:/code/program/everyonecode/tests/fixtures/skills.mjs:22:146)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:44:81)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\integration\skills.test.mjs:51:1
+✖ budget includes body/necessary resources before HTTP, loaded tool limits are enforced and disabled/revised source cannot continue (170.4875ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.get (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:149:99)
+      at #source (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:23:94)
+      at SkillCenter.configure (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:113:34)
+      at enable (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:15:50)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:53:136)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\integration\skills.test.mjs:59:1
+✖ activation metadata hidden from document/context consumers, restore remaps source and disables authorization (160.0489ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.get (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:149:99)
+      at #source (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:23:94)
+      at SkillCenter.configure (file:///F:/code/program/everyonecode/packages/skills/dist/index.js:113:34)
+      at enable (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:15:50)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/skills.test.mjs:60:92)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }

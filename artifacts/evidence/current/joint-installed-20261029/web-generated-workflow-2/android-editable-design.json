@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "ref": {
+    "identityId": "5a0db66b-0bab-46ea-af7b-f9e917181070",
+    "projectId": "0d8dff60-65f4-4ef5-855f-0010b0c846fb",
+    "stableId": "9bf4ab0e-e60b-435f-8c8e-62b687a13511",
+    "version": 2,
+    "kind": "document"
+  },
+  "name": "从零事项管理真实模型流程 · android",
+  "target": "android",
+  "pages": [
+    {
+      "id": "8708839a-3fcf-4e2f-9ecb-a9331c45b561",
+      "name": "事项列表与新建",
+      "route": "/",
+      "rootNodeId": "84b4b520-420a-4456-95b9-809b42b0dc40"
+    },
+    {
+      "id": "c640de8b-7e1a-4aaf-bcbf-8a1b88211f16",
+      "name": "事项详情",
+      "route": "/items/detail",
+      "rootNodeId": "91b7dfb8-cb91-4132-9c7b-758747f5ac5c"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "84b4b520-420a-4456-95b9-809b42b0dc40",
+      "name": "列表与新建页面",
+      "kind": "container",
+      "children": [
+        "90b5c500-b293-4aa7-862b-d0ee8d08d95d",
+        "de573088-895e-4179-98d8-5312b57ac350",
+        "e857c0e8-89d8-4b63-833a-0ee2d4c891fd"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "90b5c500-b293-4aa7-862b-d0ee8d08d95d",
+      "name": "列表与新建说明",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "我的事项 · 列表须通过真实后端/API加载当前已登录且有权访问的账户数据。新建标题需为2～80字。身份认证使用服务端验证的登录令牌；服务端按账户权限校验读取、创建和更新，并隔离账户数据。未登录提示登录，无权访问提示申请权限或返回；网络/API失败保留输入并提供重试。（当前设计编辑验收）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "de573088-895e-4179-98d8-5312b57ac350",
+      "name": "事项标题输入",
+      "kind": "input",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "value": "",
+        "placeholder": "输入事项标题（2～80字）",
+        "minLength": 2,
+        "maxLength": 80
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "e857c0e8-89d8-4b63-833a-0ee2d4c891fd",
+      "name": "创建事项按钮",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "创建事项",
+        "action": "验证标题长度；有效时调用真实API创建，失败保留标题并可重试；成功打开事项详情。",
+        "navigateTo": "c640de8b-7e1a-4aaf-bcbf-8a1b88211f16"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "91b7dfb8-cb91-4132-9c7b-758747f5ac5c",
+      "name": "事项详情页面",
+      "kind": "container",
+      "children": [
+        "1932e7a0-5b7d-4bb4-8b8e-c0e04177f458",
+        "07b10c7d-e9ba-4c5a-94a2-f97b221b7ca1",
+        "00c83078-53d1-43ab-a949-5e6e2168d279"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "1932e7a0-5b7d-4bb4-8b8e-c0e04177f458",
+      "name": "事项标题",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "事项标题（由列表选中事项提供；仅有权访问时通过真实API读取）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "07b10c7d-e9ba-4c5a-94a2-f97b221b7ca1",
+      "name": "完成状态",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "当前完成状态：未完成"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "00c83078-53d1-43ab-a949-5e6e2168d279",
+      "name": "切换完成状态按钮",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "切换完成状态",
+        "action": "调用真实API更新状态，服务端校验登录身份、账户权限和数据归属；失败保留当前状态并可重试。未登录提示登录，无权操作提示申请权限或返回。",
+        "navigateTo": "8708839a-3fcf-4e2f-9ecb-a9331c45b561"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    }
+  ],
+  "components": [],
+  "states": [],
+  "platformExtensions": {},
+  "sources": []
+}

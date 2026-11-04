@@ -1,0 +1,1309 @@
+{
+  "endpoint": "openai-responses",
+  "calls": [
+    {
+      "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+      "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+              "modelId": "declared-synthetic-model",
+              "endpointType": "openai-responses",
+              "configVersion": 2
+            },
+            "address": "http://127.0.0.1:59240/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+              "version": 1,
+              "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance"
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 113,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "09c5fae9-c8e0-4812-92ac-875973f83418",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "09c5fae9-c8e0-4812-92ac-875973f83418",
+            "state": "sending",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+            "responseId": null,
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723"
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "response",
+          "metadata": {
+            "responseId": "resp-d88c1ff7-ac29-4df3-a19b-4ef60965e03c"
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "tool-delta"
+        },
+        {
+          "sequence": 7,
+          "kind": "usage"
+        },
+        {
+          "sequence": 8,
+          "kind": "attempt",
+          "metadata": {
+            "id": "09c5fae9-c8e0-4812-92ac-875973f83418",
+            "state": "completed",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+            "responseId": "resp-d88c1ff7-ac29-4df3-a19b-4ef60965e03c",
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723"
+            }
+          }
+        },
+        {
+          "sequence": 9,
+          "kind": "complete"
+        },
+        {
+          "sequence": 10,
+          "kind": "settlement",
+          "metadata": {
+            "status": "settled",
+            "charged": "0.00003",
+            "replayed": false
+          }
+        },
+        {
+          "sequence": 11,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "completed",
+        "text": "",
+        "refusal": "",
+        "tools": [
+          {
+            "id": "call-649b8223-8b50-4a39-b274-6a5099f27d0d",
+            "name": "echo",
+            "arguments": "{\"value\":\"EveryoneCode-d8d97df4-0a7f-4c89-aede-e49cc4cfa388\"}"
+          }
+        ],
+        "responseContext": [],
+        "usage": {
+          "status": "actual",
+          "raw": {
+            "input_tokens": 20,
+            "output_tokens": 10,
+            "total_tokens": 30,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "input": 20,
+          "output": 10,
+          "total": 30,
+          "cacheRead": 0,
+          "reasoning": 0
+        },
+        "reason": "完整终止事件已校验；工具仅作为数据返回"
+      },
+      "settlement": {
+        "status": "settled",
+        "charged": "0.00003",
+        "replayed": false
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "settled",
+        "price": {
+          "schemaVersion": 1,
+          "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-19T23:46:21.737Z",
+          "publishedAt": "2026-10-19T23:46:21.738Z",
+          "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            }
+          }
+        },
+        "usage": {
+          "schemaVersion": 1,
+          "ref": {
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf",
+            "projectId": null,
+            "stableId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+            "version": 1,
+            "kind": "usage"
+          },
+          "name": "网关实际用量",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+          "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+          "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+          "upstreamReference": {
+            "schemaVersion": 1,
+            "kind": "http-request",
+            "id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723"
+          },
+          "correlation": {
+            "requestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+            "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+            "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49"
+          },
+          "rawUsage": {
+            "input_tokens": 20,
+            "total_tokens": 30,
+            "output_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "normalized": {
+            "input": {
+              "status": "actual",
+              "value": 20,
+              "source": "总量减已知互斥子类"
+            },
+            "output": {
+              "status": "actual",
+              "value": 10,
+              "source": "总量减已知互斥子类"
+            },
+            "cacheRead": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "cacheWrite": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "total": {
+              "status": "actual",
+              "value": 30,
+              "source": "不重复的分项合计"
+            }
+          },
+          "timestamp": "2026-10-19T23:46:21.913Z",
+          "usageInfo": {
+            "schemaVersion": 1,
+            "origin": "live",
+            "accounting": {
+              "sessionId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46"
+            },
+            "state": "completed",
+            "totalInput": {
+              "status": "actual",
+              "value": 20,
+              "source": "provider-usage"
+            },
+            "totalOutput": {
+              "status": "actual",
+              "value": 10,
+              "source": "provider-usage"
+            },
+            "reasoning": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "outputEstimate": {
+              "status": "unknown",
+              "reason": "使用上游实际用量"
+            },
+            "context": {
+              "accounting": {
+                "sessionId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46"
+              },
+              "inputEstimate": {
+                "status": "actual",
+                "value": 20,
+                "source": "provider-usage"
+              },
+              "contextLimit": {
+                "status": "unknown",
+                "reason": "用量凭证不估计上下文容量"
+              },
+              "reservedOutput": {
+                "status": "unknown",
+                "reason": "用量凭证不估计输出"
+              }
+            },
+            "startedAt": "2026-10-19T23:46:21.913Z",
+            "observedAt": "2026-10-19T23:46:21.994Z",
+            "sourceSequence": 1,
+            "issues": []
+          }
+        },
+        "quote": {
+          "schemaVersion": 1,
+          "id": "69aec29a-2fd3-46ee-ae1a-c61befbf0147",
+          "scope": {
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf",
+            "projectId": null
+          },
+          "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+          "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+          "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "requestAt": "2026-10-19T23:46:21.913Z",
+          "computedAt": "2026-10-19T23:46:22.014Z",
+          "usageHash": "c59b4456708e8478c9d93e37d8b07413b46be3370a623fa1566a411a5daa187a",
+          "settlement": "unsettled",
+          "source": {
+            "kind": "server",
+            "price": {
+              "schemaVersion": 1,
+              "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+              "model": {
+                "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+                "modelId": "declared-synthetic-model",
+                "endpointType": "openai-responses",
+                "configVersion": 2
+              },
+              "version": 1,
+              "effectiveFrom": "2026-10-19T23:46:21.737Z",
+              "publishedAt": "2026-10-19T23:46:21.738Z",
+              "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance",
+              "rules": {
+                "currency": "USD",
+                "input": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "output": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "cacheRead": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "cacheWrite": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                }
+              }
+            },
+            "capturedAt": "2026-10-19T23:46:21.913Z",
+            "evidence": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance"
+          },
+          "total": {
+            "status": "calculated",
+            "amount": "0.00003",
+            "currency": "USD"
+          },
+          "knownSubtotal": "0.00003",
+          "lines": [
+            {
+              "category": "input",
+              "quantity": 20,
+              "unitQuantity": 1000000,
+              "rate": "1",
+              "from": 0,
+              "to": 20,
+              "exact": {
+                "numerator": "1",
+                "denominator": "50000"
+              },
+              "money": {
+                "status": "calculated",
+                "amount": "0.00002",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "output",
+              "quantity": 10,
+              "unitQuantity": 1000000,
+              "rate": "1",
+              "from": 0,
+              "to": 10,
+              "exact": {
+                "numerator": "1",
+                "denominator": "100000"
+              },
+              "money": {
+                "status": "calculated",
+                "amount": "0.00001",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "cache-read",
+              "quantity": 0,
+              "money": {
+                "status": "calculated",
+                "amount": "0",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "cache-write",
+              "quantity": 0,
+              "money": {
+                "status": "calculated",
+                "amount": "0",
+                "currency": "USD"
+              }
+            }
+          ],
+          "issues": [],
+          "rounding": {
+            "decimalPlaces": 12,
+            "mode": "half-up"
+          }
+        },
+        "usageHash": "c59b4456708e8478c9d93e37d8b07413b46be3370a623fa1566a411a5daa187a"
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+        "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+        "model": {
+          "modelId": "declared-synthetic-model",
+          "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+          "endpointType": "openai-responses",
+          "configVersion": 2
+        },
+        "state": "settled",
+        "fallback": false,
+        "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+        "createdAt": "2026-10-19T23:46:21.951Z",
+        "deadline": "2026-10-19T23:49:21.928Z",
+        "upstreamReference": {
+          "id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+          "kind": "http-request",
+          "schemaVersion": 1
+        },
+        "usage": {
+          "ref": {
+            "kind": "usage",
+            "version": 1,
+            "stableId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+            "projectId": null,
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf"
+          },
+          "name": "网关实际用量",
+          "model": {
+            "modelId": "declared-synthetic-model",
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "rawUsage": {
+            "input_tokens": 20,
+            "total_tokens": 30,
+            "output_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+          "timestamp": "2026-10-19T23:46:21.913Z",
+          "usageInfo": {
+            "state": "completed",
+            "issues": [],
+            "origin": "live",
+            "context": {
+              "accounting": {
+                "sessionId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46"
+              },
+              "contextLimit": {
+                "reason": "用量凭证不估计上下文容量",
+                "status": "unknown"
+              },
+              "inputEstimate": {
+                "value": 20,
+                "source": "provider-usage",
+                "status": "actual"
+              },
+              "reservedOutput": {
+                "reason": "用量凭证不估计输出",
+                "status": "unknown"
+              }
+            },
+            "reasoning": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "startedAt": "2026-10-19T23:46:21.913Z",
+            "accounting": {
+              "sessionId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46"
+            },
+            "observedAt": "2026-10-19T23:46:21.994Z",
+            "totalInput": {
+              "value": 20,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "totalOutput": {
+              "value": 10,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "schemaVersion": 1,
+            "outputEstimate": {
+              "reason": "使用上游实际用量",
+              "status": "unknown"
+            },
+            "sourceSequence": 1
+          },
+          "normalized": {
+            "input": {
+              "value": 20,
+              "source": "总量减已知互斥子类",
+              "status": "actual"
+            },
+            "total": {
+              "value": 30,
+              "source": "不重复的分项合计",
+              "status": "actual"
+            },
+            "output": {
+              "value": 10,
+              "source": "总量减已知互斥子类",
+              "status": "actual"
+            },
+            "cacheRead": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "cacheWrite": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            }
+          },
+          "correlation": {
+            "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+            "requestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+            "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46"
+          },
+          "schemaVersion": 1,
+          "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+          "upstreamReference": {
+            "id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+            "kind": "http-request",
+            "schemaVersion": 1
+          },
+          "upstreamRequestId": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723"
+        },
+        "attempts": [
+          {
+            "id": "09c5fae9-c8e0-4812-92ac-875973f83418",
+            "state": "completed",
+            "http_status": 200,
+            "upstream_id": "synthetic-http-302fa940-6c63-4942-b100-0042d0679723",
+            "response_id": "resp-d88c1ff7-ac29-4df3-a19b-4ef60965e03c"
+          }
+        ],
+        "settlement": {
+          "status": "settled",
+          "charged": "0.000030000000",
+          "priceId": "860ce398-6d5e-4ee2-ad82-19c2226364c4"
+        }
+      },
+      "platformSettlement": {
+        "basis": "platform-published",
+        "priceId": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+        "priceVersion": 1,
+        "amount": "0.00003",
+        "currency": "USD",
+        "supplierInvoiceVerified": false
+      }
+    },
+    {
+      "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+      "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+              "modelId": "declared-synthetic-model",
+              "endpointType": "openai-responses",
+              "configVersion": 2
+            },
+            "address": "http://127.0.0.1:59240/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+              "version": 1,
+              "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance"
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 222,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "4bee1d8a-d640-47d1-b612-4a29216e96ee",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "4bee1d8a-d640-47d1-b612-4a29216e96ee",
+            "state": "sending",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+            "responseId": null,
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d"
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "response",
+          "metadata": {
+            "responseId": "resp-a3be6d26-a03a-4dbe-b382-07be83d6ce52"
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "text"
+        },
+        {
+          "sequence": 7,
+          "kind": "usage"
+        },
+        {
+          "sequence": 8,
+          "kind": "attempt",
+          "metadata": {
+            "id": "4bee1d8a-d640-47d1-b612-4a29216e96ee",
+            "state": "completed",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+            "responseId": "resp-a3be6d26-a03a-4dbe-b382-07be83d6ce52",
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d"
+            }
+          }
+        },
+        {
+          "sequence": 9,
+          "kind": "complete"
+        },
+        {
+          "sequence": 10,
+          "kind": "settlement",
+          "metadata": {
+            "status": "settled",
+            "charged": "0.00003",
+            "replayed": false
+          }
+        },
+        {
+          "sequence": 11,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "completed",
+        "text": "T055-executed-ac69da89-fa43-4c5d-8637-5bd0f6dc3953",
+        "refusal": "",
+        "tools": [],
+        "responseContext": [],
+        "usage": {
+          "status": "actual",
+          "raw": {
+            "input_tokens": 20,
+            "output_tokens": 10,
+            "total_tokens": 30,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "input": 20,
+          "output": 10,
+          "total": 30,
+          "cacheRead": 0,
+          "reasoning": 0
+        },
+        "reason": "完整终止事件已校验；工具仅作为数据返回"
+      },
+      "settlement": {
+        "status": "settled",
+        "charged": "0.00003",
+        "replayed": false
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "settled",
+        "price": {
+          "schemaVersion": 1,
+          "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-19T23:46:21.737Z",
+          "publishedAt": "2026-10-19T23:46:21.738Z",
+          "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            }
+          }
+        },
+        "usage": {
+          "schemaVersion": 1,
+          "ref": {
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf",
+            "projectId": null,
+            "stableId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+            "version": 1,
+            "kind": "usage"
+          },
+          "name": "网关实际用量",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+          "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+          "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+          "upstreamReference": {
+            "schemaVersion": 1,
+            "kind": "http-request",
+            "id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d"
+          },
+          "correlation": {
+            "requestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+            "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+            "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896"
+          },
+          "rawUsage": {
+            "input_tokens": 20,
+            "total_tokens": 30,
+            "output_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "normalized": {
+            "input": {
+              "status": "actual",
+              "value": 20,
+              "source": "总量减已知互斥子类"
+            },
+            "output": {
+              "status": "actual",
+              "value": 10,
+              "source": "总量减已知互斥子类"
+            },
+            "cacheRead": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "cacheWrite": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "total": {
+              "status": "actual",
+              "value": 30,
+              "source": "不重复的分项合计"
+            }
+          },
+          "timestamp": "2026-10-19T23:46:22.070Z",
+          "usageInfo": {
+            "schemaVersion": 1,
+            "origin": "live",
+            "accounting": {
+              "sessionId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3"
+            },
+            "state": "completed",
+            "totalInput": {
+              "status": "actual",
+              "value": 20,
+              "source": "provider-usage"
+            },
+            "totalOutput": {
+              "status": "actual",
+              "value": 10,
+              "source": "provider-usage"
+            },
+            "reasoning": {
+              "status": "actual",
+              "value": 0,
+              "source": "provider-usage"
+            },
+            "outputEstimate": {
+              "status": "unknown",
+              "reason": "使用上游实际用量"
+            },
+            "context": {
+              "accounting": {
+                "sessionId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3"
+              },
+              "inputEstimate": {
+                "status": "actual",
+                "value": 20,
+                "source": "provider-usage"
+              },
+              "contextLimit": {
+                "status": "unknown",
+                "reason": "用量凭证不估计上下文容量"
+              },
+              "reservedOutput": {
+                "status": "unknown",
+                "reason": "用量凭证不估计输出"
+              }
+            },
+            "startedAt": "2026-10-19T23:46:22.070Z",
+            "observedAt": "2026-10-19T23:46:22.094Z",
+            "sourceSequence": 1,
+            "issues": []
+          }
+        },
+        "quote": {
+          "schemaVersion": 1,
+          "id": "7ee2a310-efc3-4e52-a9a2-d0a6e5647668",
+          "scope": {
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf",
+            "projectId": null
+          },
+          "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+          "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+          "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+          "model": {
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "modelId": "declared-synthetic-model",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "requestAt": "2026-10-19T23:46:22.070Z",
+          "computedAt": "2026-10-19T23:46:22.101Z",
+          "usageHash": "a7258f1ace0e4817188c2aa74903f6581872c21e8778e6ba5d96db2808b7177e",
+          "settlement": "unsettled",
+          "source": {
+            "kind": "server",
+            "price": {
+              "schemaVersion": 1,
+              "id": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+              "model": {
+                "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+                "modelId": "declared-synthetic-model",
+                "endpointType": "openai-responses",
+                "configVersion": 2
+              },
+              "version": 1,
+              "effectiveFrom": "2026-10-19T23:46:21.737Z",
+              "publishedAt": "2026-10-19T23:46:21.738Z",
+              "source": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance",
+              "rules": {
+                "currency": "USD",
+                "input": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "output": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "cacheRead": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "cacheWrite": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1"
+                    }
+                  ],
+                  "mode": "graduated"
+                }
+              }
+            },
+            "capturedAt": "2026-10-19T23:46:22.070Z",
+            "evidence": "LOCAL SYNTHETIC HTTP fixture for CLI selection isolation; NOT supplier acceptance"
+          },
+          "total": {
+            "status": "calculated",
+            "amount": "0.00003",
+            "currency": "USD"
+          },
+          "knownSubtotal": "0.00003",
+          "lines": [
+            {
+              "category": "input",
+              "quantity": 20,
+              "unitQuantity": 1000000,
+              "rate": "1",
+              "from": 0,
+              "to": 20,
+              "exact": {
+                "numerator": "1",
+                "denominator": "50000"
+              },
+              "money": {
+                "status": "calculated",
+                "amount": "0.00002",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "output",
+              "quantity": 10,
+              "unitQuantity": 1000000,
+              "rate": "1",
+              "from": 0,
+              "to": 10,
+              "exact": {
+                "numerator": "1",
+                "denominator": "100000"
+              },
+              "money": {
+                "status": "calculated",
+                "amount": "0.00001",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "cache-read",
+              "quantity": 0,
+              "money": {
+                "status": "calculated",
+                "amount": "0",
+                "currency": "USD"
+              }
+            },
+            {
+              "category": "cache-write",
+              "quantity": 0,
+              "money": {
+                "status": "calculated",
+                "amount": "0",
+                "currency": "USD"
+              }
+            }
+          ],
+          "issues": [],
+          "rounding": {
+            "decimalPlaces": 12,
+            "mode": "half-up"
+          }
+        },
+        "usageHash": "a7258f1ace0e4817188c2aa74903f6581872c21e8778e6ba5d96db2808b7177e"
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+        "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+        "model": {
+          "modelId": "declared-synthetic-model",
+          "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+          "endpointType": "openai-responses",
+          "configVersion": 2
+        },
+        "state": "settled",
+        "fallback": false,
+        "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+        "createdAt": "2026-10-19T23:46:22.077Z",
+        "deadline": "2026-10-19T23:49:22.072Z",
+        "upstreamReference": {
+          "id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+          "kind": "http-request",
+          "schemaVersion": 1
+        },
+        "usage": {
+          "ref": {
+            "kind": "usage",
+            "version": 1,
+            "stableId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+            "projectId": null,
+            "identityId": "08d6012b-b7d8-4cc9-98e4-ccfc972214bf"
+          },
+          "name": "网关实际用量",
+          "model": {
+            "modelId": "declared-synthetic-model",
+            "providerId": "daaf2516-d042-4fbc-b240-742d123ce978",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "rawUsage": {
+            "input_tokens": 20,
+            "total_tokens": 30,
+            "output_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+          "timestamp": "2026-10-19T23:46:22.070Z",
+          "usageInfo": {
+            "state": "completed",
+            "issues": [],
+            "origin": "live",
+            "context": {
+              "accounting": {
+                "sessionId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3"
+              },
+              "contextLimit": {
+                "reason": "用量凭证不估计上下文容量",
+                "status": "unknown"
+              },
+              "inputEstimate": {
+                "value": 20,
+                "source": "provider-usage",
+                "status": "actual"
+              },
+              "reservedOutput": {
+                "reason": "用量凭证不估计输出",
+                "status": "unknown"
+              }
+            },
+            "reasoning": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "startedAt": "2026-10-19T23:46:22.070Z",
+            "accounting": {
+              "sessionId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3"
+            },
+            "observedAt": "2026-10-19T23:46:22.094Z",
+            "totalInput": {
+              "value": 20,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "totalOutput": {
+              "value": 10,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "schemaVersion": 1,
+            "outputEstimate": {
+              "reason": "使用上游实际用量",
+              "status": "unknown"
+            },
+            "sourceSequence": 1
+          },
+          "normalized": {
+            "input": {
+              "value": 20,
+              "source": "总量减已知互斥子类",
+              "status": "actual"
+            },
+            "total": {
+              "value": 30,
+              "source": "不重复的分项合计",
+              "status": "actual"
+            },
+            "output": {
+              "value": 10,
+              "source": "总量减已知互斥子类",
+              "status": "actual"
+            },
+            "cacheRead": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "cacheWrite": {
+              "value": 0,
+              "source": "provider-usage",
+              "status": "actual"
+            }
+          },
+          "correlation": {
+            "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+            "requestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+            "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3"
+          },
+          "schemaVersion": 1,
+          "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+          "upstreamReference": {
+            "id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+            "kind": "http-request",
+            "schemaVersion": 1
+          },
+          "upstreamRequestId": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d"
+        },
+        "attempts": [
+          {
+            "id": "4bee1d8a-d640-47d1-b612-4a29216e96ee",
+            "state": "completed",
+            "http_status": 200,
+            "upstream_id": "synthetic-http-e0e52ca2-10e8-4219-815e-f4329f2aa47d",
+            "response_id": "resp-a3be6d26-a03a-4dbe-b382-07be83d6ce52"
+          }
+        ],
+        "settlement": {
+          "status": "settled",
+          "charged": "0.000030000000",
+          "priceId": "860ce398-6d5e-4ee2-ad82-19c2226364c4"
+        }
+      },
+      "platformSettlement": {
+        "basis": "platform-published",
+        "priceId": "860ce398-6d5e-4ee2-ad82-19c2226364c4",
+        "priceVersion": 1,
+        "amount": "0.00003",
+        "currency": "USD",
+        "supplierInvoiceVerified": false
+      }
+    }
+  ]
+}

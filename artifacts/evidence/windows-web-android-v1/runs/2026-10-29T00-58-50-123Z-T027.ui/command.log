@@ -1,0 +1,18 @@
+actual Vite and isolated DOM connected
+actual input viewport #create-item {"x":56,"y":142,"width":1177,"height":320}
+actual input viewport #create-item {"x":56,"y":142,"width":1177,"height":320}
+actual input viewport #permission {"x":152,"y":142,"width":1177,"height":320}
+actual input viewport #navigate {"x":40,"y":222,"width":1177,"height":320}
+actual input viewport #navigate {"x":40,"y":222,"width":1177,"height":320}
+backend default-block probe
+backend explicit-grant GET probe
+file:///F:/code/program/everyonecode/tests/e2e/preview-web-smoke.mjs:64
+  const boundedPreview = expression => Promise.race([previewEval(expression), new Promise((_, reject) => { const timer = setTimeout(() => reject(Error('Backend browser probe exceeded 15 seconds')), 15000); timer.unref(); })]);
+                                                                                                                                                 ^
+
+Error: Backend browser probe exceeded 15 seconds
+    at Timeout._onTimeout (file:///F:/code/program/everyonecode/tests/e2e/preview-web-smoke.mjs:64:146)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+
+Node.js v24.21.0

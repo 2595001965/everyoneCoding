@@ -1,0 +1,34 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {parseGatewayVerificationConfig} from '../../../../../tooling/gateway-verification-input.mjs';
+const dir=dirname(fileURLToPath(import.meta.url)),root=resolve(dir,'../../../../..');
+const read=async file=>JSON.parse(await readFile(resolve(root,file),'utf8'));
+const sha=async file=>createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
+const previous=await read('artifacts/evidence/T055/responses-overload/2026-10-19T23-42-23Z/handoff.json');
+for(const entry of previous.protectedFiles)assert.equal(await sha(entry.path),entry.sha256);
+const expectedDocs=new Set(['docs/coding/reports/T055.md','docs/architecture/platform-gateway-v1.md']);
+const sources=[];for(const old of previous.sourceHashes){const actual=await sha(old.path);assert.ok(expectedDocs.has(old.path)||actual===old.sha256,old.path);sources.push({path:old.path,sha256:actual,changedSincePriorHandoff:actual!==old.sha256});}
+const fullRun=previous.verification.fullRun,full=await read(fullRun);
+let matched=0;for(const entry of full.artifacts){assert.equal(await sha(entry.path),entry.sha256,entry.path);matched++;}
+assert.equal(matched,131);assert.equal(full.localResult,'passed');assert.equal(full.releaseReady,false);
+const tasks=await read('docs/coding/tasks.json'),before=await read(resolve(dir,'original/docs/coding/tasks.json'));
+assert.deepEqual(tasks,before);const own=tasks.tasks.find(t=>t.id==='T055');assert.equal(own.status,'implemented');assert.equal(own.contractReady,true);
+assert.equal(await sha('docs/软件需求文档.md'),'672aa39151fdd34789fec44a430f66abc9469578d5148a8578f52c34ea3e41ff');
+const originalFile='artifacts/evidence/T055/authorized-channels.platform-official.json';
+assert.deepEqual(await readFile(resolve(root,originalFile)),await readFile(resolve(dir,'original',originalFile)));
+const original=parseGatewayVerificationConfig(await read(originalFile)),chat=parseGatewayVerificationConfig(await read('artifacts/evidence/T055/authorized-channels.platform-chat.json'));
+assert.equal(chat[0].endpointType,'openai-chat');assert.deepEqual(chat[0].price.rules,original[0].price.rules);assert.deepEqual(chat[1],original[1]);
+for(const key of ['baseUrl','modelId','keyEnvironment','authentication'])assert.equal(chat[0][key],original[0][key]);
+const hashes=await read(resolve(dir,'real-evidence-hashes.json'));for(const entry of hashes)assert.equal(await sha(entry.path),entry.sha256);
+for(const entry of previous.realAcceptance.files)assert.equal(await sha(entry.path),entry.sha256);
+const actual=await read('artifacts/evidence/T055/external/2026-10-19T23-52-22.845Z/gateway-external.json');
+assert.equal(actual.preflight.gatewayInvocations,1);assert.equal(actual.results[0].result,'failed');assert.equal(actual.results[1].result,'not_run');assert.equal(actual.selection.scope,'single-channel-probe');
+const observation=await read(resolve(dir,'provider-log-observation.json'));assert.equal(observation.exactMatchObserved,false);
+const gates=tasks.tasks.filter(t=>['T045','T066'].includes(t.id)).map(t=>{assert.equal(t.dependencyPolicy,'all_done');return{id:t.id,status:t.status,dependencyPolicy:t.dependencyPolicy,notDoneDependencies:t.dependencies.filter(id=>tasks.tasks.find(x=>x.id===id)?.status!=='done')};});
+const configProof=await read(resolve(dir,'chat-config-audit.json'));
+assert.equal(configProof.modelCalls,0);assert.equal(configProof.actualHejuChatResult,'not_run');
+await writeFile(resolve(dir,'handoff.json'),JSON.stringify({recordedAt:new Date().toISOString(),task:'T055',status:own.status,contractReady:own.contractReady,report:own.report,scope:'One task only; no runtime/source/test changes in this continuation; separate explicit Chat config and evidence/document updates',realChannels:{anthropicMessages:'passed',openaiResponses:'failed',openaiChat:'not_run',passedCount:1,newUserExecutedProbe:'artifacts/evidence/T055/external/2026-10-19T23-52-22.845Z',newProbeInvocations:1,newProbeSupplierRequestId:observation.targetRequestId,newSupplierResultVisible:false,previousOverloadNotAttributedToThisProbe:true,unknownCostsPreserved:true,newProbeEvidenceHashes:hashes,previousClaudeAndResponsesEvidenceUnchanged:true},acceptancePolicy:{requirement:'Two real channels with streaming, actual tool result and precise platform settlement',exactEndpointsNotSpecifiedByT055Card:true,allowedCandidatePair:['openai-chat','anthropic-messages'],mustActuallyPassBeforeCompletion:true,priorResponsesExternalValidation:'Inherited and unresolved; never reclassified as successful',noRequirementOrTaskCardChange:true},candidateConfig:configProof,verification:{reusedUnchangedImplementationRun:fullRun,nodePassed:85,portalPassed:3,desktopPassed:3,standardExternalResult:'not_run',noNewFullRunClaimed:true,artifactHashesMatched:matched,requestContract:'configuration-and-request-contract-passed',modelCallsMadeByAgent:0},sourceHashes:sources,other66TasksUnchanged:true,taskIndexUnchangedAndRechecked:true,releaseGates:gates,pendingUserInput:{command:'node tooling/verify-gateway-external.mjs --config artifacts/evidence/T055/authorized-channels.platform-chat.json --endpoint openai-chat --stdin-key --strict',input:'Same default token, hidden locally; no credential sent to chat',requestedReturn:'directory',reason:'Prior one-process key was not persisted; distinct explicit Chat probe rather than retrying the same failed Responses probe'},remaining:['Actual second-channel full stream/tool roundtrip/live usage/precise platform settlement','Preserve inherited external checks and unresolved old request costs'],releaseReady:false,goalAchieved:false},null,2)+'\n');
+console.log(JSON.stringify({sourceAndArtifactAudit:'passed',unchangedImplementationSources:sources.filter(x=>!expectedDocs.has(x.path)).length,buildArtifactsMatched:matched,otherTasksUnchanged:66,realChannelsPassed:1,chat:'not_run',taskStatus:own.status}));

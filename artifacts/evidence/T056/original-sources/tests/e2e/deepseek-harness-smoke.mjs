@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { _electron } from 'playwright';
+import { harnessFixture, nativeHarness } from '../fixtures/importers/deepseek-harness.mjs';
+import { importCommand } from '../../packages/importers/core/dist/protocol.js';
+import { until } from '../fixtures/agent.mjs';
+import { root } from '../../tooling/process.mjs';
+const evidence=resolve(process.env.EVERYONECODE_EVIDENCE_DIR??'artifacts/evidence/T063/ui-attempt');await mkdir(evidence,{recursive:true});
+const f=await harnessFixture(), first=await nativeHarness(), second=await nativeHarness(2), future=await nativeHarness();future[0].version=99;const futureDir=resolve(f.source,'sessions/future');await mkdir(futureDir);await writeFile(resolve(futureDir,'session.v99.jsonl'),future.map(JSON.stringify).join('\n')+'\n');
+const skillFile=resolve(f.skillDir,'SKILL.md');await writeFile(skillFile,(await readFile(skillFile,'utf8')).replace(/\r?\n---\r?\n/,'\ndisable-model-invocation: true\nallowed-tools: read\nmcp: original-plugin\n---\n')+'\n[missing](missing.md)\n!`never-execute`\n');f.close();
+let app,page;const checks=[];
+const panel=()=>page.getByRole('region',{name:'外部会话与 skill 导入',exact:true});
+async function pick(path){await app.evaluate(({dialog},path)=>{dialog.showOpenDialog=async(...args)=>{globalThis.harnessPickerOptions=args.at(-1);return{canceled:false,filePaths:[path]};};},path);}
+async function call(payload){const r=await page.evaluate(c=>window.everyonecode.importers(c),importCommand(f.scope,payload));assert.equal(r.ok,true,JSON.stringify(r.error));return r.value;}
+async function idle(){await until(async()=>!(await panel().getByRole('button',{name:'读取导入记录',exact:true}).isDisabled()));}
+async function capture(name,target=panel()){await target.scrollIntoViewIfNeeded();await page.screenshot({path:resolve(evidence,name)});}
+async function launch(){
+  const env={...process.env,EVERYONECODE_AUTOMATED:'1',EVERYONECODE_USER_DATA:f.directory};delete env.ELECTRON_RUN_AS_NODE;
+  app=await _electron.launch({args:['apps/desktop'],cwd:root,env,timeout:30000});page=await app.firstWindow();page.setDefaultTimeout(30000);
+  await page.getByRole('status').filter({hasText:'工作台已读取'}).waitFor();const state=await page.evaluate(()=>window.everyonecode.storage());
+  if(state.scope.projectId!==f.scope.projectId){const c={...importCommand(state.scope,{action:'read'}),name:'storage.execute',payload:{action:'select-scope',scope:f.scope}};assert.equal((await page.evaluate(c=>window.everyonecode.storage(c),c)).ok,true);await page.getByRole('button',{name:'重新读取工作台',exact:true}).click();await page.getByRole('status').filter({hasText:'已重新读取工作台'}).waitFor();}
+  await page.getByLabel('任务终端区域',{exact:true}).uncheck();await page.getByLabel('属性与上下文',{exact:true}).uncheck();const tab=page.getByRole('tab',{name:'项目控制台',exact:true});if(await tab.count())await tab.click();else await page.getByLabel('打开工作台标签',{exact:true}).selectOption('项目控制台');await panel().getByRole('button',{name:'读取导入记录',exact:true}).click();await idle();
+}
+try{
+  await launch();await panel().getByLabel('资料来源',{exact:true}).selectOption('deepseek-harness');await panel().getByLabel('DeepSeek Harness skill 来源作用域',{exact:true}).selectOption('personal');
+  await app.evaluate(({dialog})=>{dialog.showOpenDialog=async()=>({canceled:true,filePaths:[]});});await panel().getByRole('button',{name:'选择导入目录并预览',exact:true}).click();await idle();assert.equal((await call({action:'read'})).preview,undefined);checks.push({name:'cancel-picker-without-import',result:'passed'});
+  await pick(f.source);const original=await readFile(f.file);await panel().getByRole('button',{name:'选择导入目录并预览',exact:true}).click();await panel().getByRole('heading',{name:'冻结预览 · 尚未提交',exact:true}).waitFor();const p=(await call({action:'read'})).preview;assert.equal(p.entries.length,3);assert.equal(p.diagnostics.length,1);await panel().getByText(/仅支持官方Session v4及对应规范文件名/).waitFor();await capture('harness-preview.png',panel().getByLabel('外部导入预览'));
+  const index=p.entries.findIndex(e=>e.originalId===second[0].id);await panel().getByRole('checkbox').nth(index).uncheck();await panel().getByRole('button',{name:'导入选定资料',exact:true}).click();await idle();let v=await call({action:'read'});assert.equal(v.records.length,2);assert.equal(v.batches[0].state.diagnostics.length,1);assert.ok(original.equals(await readFile(f.file)));
+  await panel().getByRole('button',{name:'docs-generator · skill',exact:true}).click();await idle();const a=JSON.parse(await panel().getByLabel('导入原始副本与资源',{exact:true}).innerText());assert.equal(a.item.scope,'personal');assert.equal(a.item.invocation.model,false);assert.equal(a.enabled,false);assert.equal(a.resources.find(r=>r.path==='missing.md').state,'missing');assert.ok(a.item.dependencies.some(d=>d.includes('插件')));await capture('harness-skill.png',panel().getByLabel('导入原始副本与资源'));
+  const sessionName=v.records.find(r=>r.originalId===first[0].id).name;await panel().getByRole('button',{name:sessionName+' · session',exact:true}).click();await idle();const reference=JSON.parse(await panel().getByLabel('历史会话参考',{exact:true}).inputValue());assert.equal(reference.session.messages.length,first.length-1);assert.equal(reference.session.messages.filter(m=>m.tool).length,2);assert.equal(reference.session.interrupted,false);await capture('harness-session.png',panel().getByLabel('历史会话参考'));checks.push({name:'real-worker-partial-import-future-diagnostic-tools-disabled-skill-resource-policy',result:'passed'});
+  await pick(f.file);await panel().getByRole('button',{name:'选择导入文件并预览',exact:true}).click();await panel().getByRole('heading',{name:'冻结预览 · 尚未提交',exact:true}).waitFor();assert.deepEqual(await app.evaluate(()=>globalThis.harnessPickerOptions.filters[0].extensions),['jsonl','zstd','md']);await panel().getByRole('button',{name:'导入选定资料',exact:true}).click();await idle();v=await call({action:'read'});assert.equal(v.records.length,2);assert.equal(v.batches.at(-1).state.results[0].state,'skipped');checks.push({name:'zstd-file-picker-repeat-zero-new-records',result:'passed'});
+  await app.close();app=undefined;await launch();v=await call({action:'read'});assert.equal(v.records.length,2);const b=v.batches[0];await panel().getByRole('button',{name:'撤销本批次 '+b.ref.stableId.slice(0,8),exact:true}).click();await idle();assert.equal((await call({action:'read'})).records.length,0);await capture('harness-undo.png',panel().getByRole('heading',{name:'本次导入报告与撤销',exact:true}));checks.push({name:'full-Electron-restart-persistent-archive-and-undo',result:'passed'});
+}catch(error){console.error(error);process.exitCode=1;checks.push({name:'unexpected-failure',result:'failed',reason:String(error)});await page?.screenshot({path:resolve(evidence,'failure.png')}).catch(()=>{});}
+finally{await app?.close();await writeFile(resolve(evidence,'harness-smoke.json'),JSON.stringify({at:new Date().toISOString(),result:process.exitCode?'failed':'passed',userData:f.directory,fileDialogBoundaryInjected:true,commandsReplayed:0,actualModelCalls:0,checks},null,2));}

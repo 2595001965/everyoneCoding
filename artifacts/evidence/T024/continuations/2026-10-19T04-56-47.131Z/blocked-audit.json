@@ -1,0 +1,138 @@
+{
+  "recordedAt": "2026-10-19T04:56:48.321Z",
+  "task": "T024",
+  "goalAchieved": false,
+  "sourceCount": 598,
+  "sourceStillCurrent": true,
+  "sourceUnchanged": true,
+  "checkedScopedSourceCount": 168,
+  "changedScopedSources": [],
+  "taskIndex": {
+    "status": "done",
+    "contractReady": false,
+    "report": "docs/coding/reports/T024.md",
+    "preservedFromResume": true
+  },
+  "requirements": [
+    {
+      "requirement": "Choose one executable task from dependency graph and verify actual predecessors",
+      "result": "proved",
+      "evidence": "artifacts/evidence/T024/selection.json; current task index; implemented project/design/IPC consumers"
+    },
+    {
+      "requirement": "Standard Flutter generation with Android/iOS configuration, widgets, routes, state, validation, API and explicit extensions",
+      "result": "proved",
+      "evidence": "artifacts/evidence/T024/resumed/2026-10-19T00-59-03.352Z/contracts.log; packages/codegen-flutter; templates/flutter-files.json"
+    },
+    {
+      "requirement": "Stable Dart element/symbol mapping, real AST merge preserving manual source, unrelated files, IDs and annotations",
+      "result": "proved",
+      "evidence": "same scoped contracts; tooling/dart/bin/bridge.dart; binary ChangeSet and failure/recovery checks"
+    },
+    {
+      "requirement": "Actual generated-project analyze and Widget tests exercising forms/list/navigation/asynchronous HTTP and failure paths",
+      "result": "proved",
+      "evidence": "artifacts/evidence/T024/service-environment-recovery/2026-10-19T00-59-49.667Z/result.json; persisted install/analyze/test jobs; actual Android/iOS policy HTTP POST receipts"
+    },
+    {
+      "requirement": "Current native desktop visible entry, IPC, failure feedback, recovery and consumer regressions",
+      "result": "blocked",
+      "evidence": "artifacts/evidence/T024/continuations/2026-10-19T04-56-47.131Z/desktop-ui.json; historical UI proof retained but does not prove current native launch"
+    },
+    {
+      "requirement": "Complete current-source final integration without skipped checks or source changes",
+      "result": "incomplete",
+      "evidence": "full verification failed: 266/267 passed, one native credential failure, sourceUnchanged=false; current build/lint/typecheck/20 changed-consumer checks passed, do not replace full verification"
+    },
+    {
+      "requirement": "Preserve task scope, user edits, inherited external checks and three-platform release gates",
+      "result": "proved",
+      "evidence": "598 source fingerprints; current index; report external checks; T045/T066 all_done; no other task implemented or status promoted by this task"
+    },
+    {
+      "requirement": "Update T024 report and retain honest task status",
+      "result": "proved",
+      "evidence": "docs/coding/reports/T024.md; current existing done/contractReady=false/report preserved"
+    }
+  ],
+  "localEvidence": {
+    "scoped": "passed",
+    "controlled": "passed",
+    "build": "passed",
+    "currentChecks": "passed",
+    "latestFullVerification": "failed"
+  },
+  "blocker": {
+    "confirmedNow": true,
+    "kind": "native-desktop-environment",
+    "nativeExitCode": 2147483651,
+    "nodeModeExitCode": 0,
+    "uiExitCode": 1,
+    "identifiedFault": "sandbox::policy::Sandbox::Initialize, result 12, Win32 error 5 in prior matching-symbol dumps",
+    "hostRootCause": "not_determined",
+    "userConfirmation": "Independent Windows terminal pnpm dev:desktop also cannot open the window"
+  },
+  "blockedAuditThreshold": "Satisfied by three consecutive resumed goal turns with actual native failure evidence; pre-resume history excluded.",
+  "independentlyExecutableWorkRemaining": false,
+  "externalResult": "incomplete",
+  "contractReady": false,
+  "releaseReady": false,
+  "recoveryCondition": "Pinned Electron launches under baseline sandbox/security settings, or an equivalent authorized Windows validation host is available; then execute the complete pnpm verify:task -- T024 against unchanged source and validate all required UI/native consumers. Android/iOS native build/run and inherited external checks remain separate and incomplete.",
+  "finalizedAt": "2026-10-19T04:57:51.360Z",
+  "blockedAuditSatisfied": true,
+  "consecutiveResumedGoalTurns": [
+    {
+      "id": "01a15283-bb07-73f2-9956-84cd0011d891",
+      "status": "inProgress",
+      "startedAt": 1792385727,
+      "completedAt": null,
+      "checks": [
+        {
+          "id": "exec-01031ecd-138d-403d-852e-5dc834d3f0c8",
+          "status": "completed",
+          "wrapperExitCode": 0
+        }
+      ],
+      "nativeEvidence": "artifacts/evidence/T024/continuations/2026-10-19T04-56-47.131Z/native-probe.json"
+    },
+    {
+      "id": "01a1527d-d45a-7832-82aa-2b4e879df587",
+      "status": "completed",
+      "startedAt": 1792385340,
+      "completedAt": 1792385727,
+      "checks": [
+        {
+          "id": "exec-ef6be28a-ab79-44c3-b45d-73ab363013ea",
+          "status": "failed",
+          "wrapperExitCode": 1
+        }
+      ],
+      "nativeEvidence": "artifacts/evidence/T024/current-integration/2026-10-19T04-52-32.217Z/native-probe.json"
+    },
+    {
+      "id": "01a151a6-fc5a-7cb0-8be6-e4cd332c511f",
+      "status": "failed",
+      "startedAt": 1792371260,
+      "completedAt": 1792373823,
+      "checks": [
+        {
+          "id": "exec-fd4682f3-ff8e-4724-ad69-2dc6481ac3d3",
+          "status": "completed",
+          "wrapperExitCode": 0
+        },
+        {
+          "id": "exec-7ee22f95-8e62-4177-a2f5-5b8dd5ca6f46",
+          "status": "completed",
+          "wrapperExitCode": 0
+        }
+      ],
+      "nativeEvidence": "artifacts/evidence/T024/electron-window-mode/2026-10-19T01-30-37.481Z/result.json"
+    }
+  ],
+  "goalStateRequested": "blocked",
+  "reportValidation": {
+    "localLinkCount": 114,
+    "missingLinks": 0,
+    "taskIndexPreserved": true
+  }
+}

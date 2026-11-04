@@ -1,0 +1,235 @@
+{
+  "endpoint": "anthropic-messages",
+  "calls": [
+    {
+      "logicalRequestId": "670572a2-5dc9-4bc6-b94c-754f950b2ed6",
+      "attemptId": "7d882ddf-7129-44aa-b487-56a1809627c0",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "499f4a4d-7c4e-4e85-b4f8-48029a56c025",
+              "modelId": "claude-haiku-4-5-20251001",
+              "endpointType": "anthropic-messages",
+              "configVersion": 2
+            },
+            "address": "https://www.hejuapi.com/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "7b20f079-eefd-4452-85d9-24c7ef4a0c9c",
+              "version": 1,
+              "source": "User confirms Heju uses official Anthropic Standard/global text pricing. https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-10-14T10:25:00.940Z"
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 125,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "9ac4fda1-763a-4e70-bf50-0e26d159c46e",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "9ac4fda1-763a-4e70-bf50-0e26d159c46e",
+            "state": "unknown",
+            "httpStatus": 503,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "error",
+          "metadata": {
+            "category": "http",
+            "httpStatus": 503
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "settlement",
+          "metadata": {
+            "status": "reconciling"
+          }
+        },
+        {
+          "sequence": 7,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "unknown",
+        "text": "",
+        "content": [],
+        "tools": [],
+        "usage": {
+          "status": "unknown"
+        },
+        "capabilities": {
+          "source": "request-observation",
+          "streaming": "unknown",
+          "tools": "unknown",
+          "usage": "unknown",
+          "cacheFields": "unknown"
+        },
+        "reason": "HTTP 503；核对渠道/鉴权及上游结果；错误正文未读取，未自动重试"
+      },
+      "settlement": {
+        "status": "reconciling"
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "reconciling",
+        "price": {
+          "schemaVersion": 1,
+          "id": "7b20f079-eefd-4452-85d9-24c7ef4a0c9c",
+          "model": {
+            "providerId": "499f4a4d-7c4e-4e85-b4f8-48029a56c025",
+            "modelId": "claude-haiku-4-5-20251001",
+            "endpointType": "anthropic-messages",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-19T01:02:17.232Z",
+          "publishedAt": "2026-10-19T01:02:17.235Z",
+          "source": "User confirms Heju uses official Anthropic Standard/global text pricing. https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-10-14T10:25:00.940Z",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "1"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "5"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.10"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "unknown",
+              "reason": "Use actual cache creation TTL below; no inferred missing usage"
+            },
+            "billing": {
+              "schemaVersion": 1,
+              "rounding": {
+                "decimalPlaces": 12,
+                "mode": "half-up"
+              },
+              "tokenMultiplier": "1",
+              "cacheWriteTtl": {
+                "fiveMinutes": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "1.25"
+                    }
+                  ],
+                  "mode": "graduated"
+                },
+                "oneHour": {
+                  "status": "priced",
+                  "unitTokens": 1000000,
+                  "tiers": [
+                    {
+                      "fromTokens": 0,
+                      "amount": "2"
+                    }
+                  ],
+                  "mode": "graduated"
+                }
+              },
+              "extras": []
+            }
+          }
+        },
+        "usage": null,
+        "quote": null,
+        "usageHash": null
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "670572a2-5dc9-4bc6-b94c-754f950b2ed6",
+        "attemptId": "7d882ddf-7129-44aa-b487-56a1809627c0",
+        "model": {
+          "modelId": "claude-haiku-4-5-20251001",
+          "providerId": "499f4a4d-7c4e-4e85-b4f8-48029a56c025",
+          "endpointType": "anthropic-messages",
+          "configVersion": 2
+        },
+        "state": "reconciling",
+        "fallback": false,
+        "upstreamRequestId": null,
+        "createdAt": "2026-10-19T01:02:17.254Z",
+        "deadline": "2026-10-19T01:05:17.247Z",
+        "upstreamReference": null,
+        "usage": null,
+        "attempts": [
+          {
+            "id": "9ac4fda1-763a-4e70-bf50-0e26d159c46e",
+            "state": "unknown",
+            "http_status": 503,
+            "upstream_id": null,
+            "response_id": null
+          }
+        ],
+        "settlement": {
+          "status": "reconciling",
+          "charged": null,
+          "priceId": "7b20f079-eefd-4452-85d9-24c7ef4a0c9c"
+        }
+      }
+    }
+  ]
+}

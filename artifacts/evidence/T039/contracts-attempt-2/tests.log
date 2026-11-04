@@ -1,0 +1,32 @@
+✔ actual web reproduction, ChangeSet repair, original assertion and independent regression (30226.5526ms)
+✔ actual backend reproduction, ChangeSet repair, original assertion and independent regression (15489.4337ms)
+✔ actual android reproduction, ChangeSet repair, original assertion and independent regression (13783.2318ms)
+✔ scope filtering, redaction, forged receive and out-of-scope repair are rejected (5359.1088ms)
+✖ failed regression and absent reproduction never resolve; baseline and CAS preserve user edits (12492.3033ms)
+✔ unknown model or interrupted process has no automatic replay, checks stay immutable (6529.5362ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84286.7675
+
+✖ failing tests:
+
+test at tests\contracts\debug.test.mjs:32:1
+✖ failed regression and absent reproduction never resolve; baseline and CAS preserve user edits (12492.3033ms)
+  Error [ContractValidationError]: INVALID_JSON at $.reproduction: Expected a finite JSON value; omit absent fields
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at visit (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:28:13)
+      at visit (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:55:17)
+      at assertJson (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:60:5)
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:35)
+      at debugCommand (file:///F:/code/program/everyonecode/packages/debugger/dist/protocol.js:25:285)
+      at call (file:///F:/code/program/everyonecode/tests/fixtures/debug.mjs:41:134)
+      at Object.prepare [as prepareDebug] (file:///F:/code/program/everyonecode/tests/fixtures/debug.mjs:42:183)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/debug.test.mjs:36:10)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    issues: [ { code: 'INVALID_JSON', path: '$.reproduction', message: 'Expected a finite JSON value; omit absent fields' } ]
+  }

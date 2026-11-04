@@ -1,0 +1,116 @@
+{
+  "id": "30bfda1c-4ce9-4ce4-8642-c6cef6c45e1f",
+  "stage": "interface",
+  "model": {
+    "providerId": "0e26d1d2-cd32-4ac9-a88b-8e2c030701ed",
+    "modelId": "gpt-6-luna",
+    "endpointType": "openai-chat",
+    "configVersion": 2
+  },
+  "contextId": "569e6942-532f-4b84-a271-778beb65c78c",
+  "contextHash": "cb15a07d4b58d3ae72744ebf893c50c48bdf3d0a724d16fb959fb4b2c4ca3f40",
+  "instruction": "从空目录设计事项管理应用，交付React Web和Flutter Android，Apple暂停。用户查看事项列表、新建标题2～80字的事项、打开详情并切换完成状态；真实后端/API与账户权限在技术方案明确，失败保留输入并给恢复办法。严格返回expectedShape同一JSON结构与两个designs：每端恰好2页面（列表/创建页与详情页），每页2～4节点；保留种子ref、原页面id、原rootNodeId及原根node.id。新增id必须不同UUID，不能跨端重复。仅flow布局，axis vertical、gap12、align start。每端必须有text/input/button，可用navigate引用真实page.id；不要custom、instance、脚本或源码映射。所有node必须完整包含id/name/kind/children/layout/props/platformExtensions/events/bindings；props仅text/value/placeholder等普通JSON，platformExtensions={}，events/bindings可空。components/states空数组可保留，sources必须[]。页面的根与子节点要全在nodes且不重复归属；各端route唯一。正文只输出JSON。\n前次已完成回复未通过审阅，新的独立请求请修正：UNKNOWN_FIELD at $.designs[0].nodes[0].bindings[0].type: Unknown field; extensions require explicit compatibility metadata。以本次expectedShape身份为准。",
+  "createdAt": "2026-10-26T10:35:46.383Z",
+  "state": "adopted",
+  "reason": "验收审阅真实模型输出、契约与当前业务需求后采纳；未替换模型正文",
+  "raw": "{\"schemaVersion\":1,\"stage\":\"interface\",\"designs\":[{\"schemaVersion\":2,\"ref\":{\"identityId\":\"9ef1c155-7768-41e8-8598-58db8c4890d8\",\"projectId\":\"0732d7e9-0c5a-44dd-907f-88634555f48d\",\"stableId\":\"1742a415-e2f5-4de0-8f25-362dcfe26e1f\",\"version\":1,\"kind\":\"document\"},\"name\":\"从零事项管理真实模型流程 · web\",\"target\":\"web\",\"pages\":[{\"id\":\"3b76e2b7-d216-431b-b990-504f4b73e175\",\"name\":\"事项列表与新建\",\"route\":\"/\",\"rootNodeId\":\"177ec718-eb0a-473e-b475-3457a1d1fc64\"},{\"id\":\"a5fcbbe1-7a70-4c76-a732-177ac14fba08\",\"name\":\"事项详情\",\"route\":\"/items/:id\",\"rootNodeId\":\"7c820961-d736-4ef1-9d04-9c9b9262249c\"}],\"nodes\":[{\"id\":\"177ec718-eb0a-473e-b475-3457a1d1fc64\",\"name\":\"事项列表与新建页面\",\"kind\":\"container\",\"children\":[\"90cb87c0-4ed2-4f3a-ac26-ef5ac89456cb\",\"891b9131-83b5-46b0-8cbf-7244550d1a3a\",\"a43dd39c-90cd-4f77-a67d-165746918291\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"90cb87c0-4ed2-4f3a-ac26-ef5ac89456cb\",\"name\":\"页面标题\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"我的事项\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"891b9131-83b5-46b0-8cbf-7244550d1a3a\",\"name\":\"事项标题输入\",\"kind\":\"input\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"value\":\"\",\"placeholder\":\"新建事项标题（2～80字）\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"a43dd39c-90cd-4f77-a67d-165746918291\",\"name\":\"新建事项按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"创建事项\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"7c820961-d736-4ef1-9d04-9c9b9262249c\",\"name\":\"事项详情页面\",\"kind\":\"container\",\"children\":[\"2a49975e-75cd-40e8-a254-e0783fb1b045\",\"10eebc0c-c357-4dfa-bb75-c26525f68e39\",\"6bb709ce-2034-4da1-bf87-d9817c8dcd56\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"2a49975e-75cd-40e8-a254-e0783fb1b045\",\"name\":\"事项标题\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"事项标题\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"10eebc0c-c357-4dfa-bb75-c26525f68e39\",\"name\":\"完成状态按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"切换完成状态\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"6bb709ce-2034-4da1-bf87-d9817c8dcd56\",\"name\":\"返回列表按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"返回列表\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]}],\"components\":[],\"states\":[],\"platformExtensions\":{},\"sources\":[]},{\"schemaVersion\":2,\"ref\":{\"identityId\":\"9ef1c155-7768-41e8-8598-58db8c4890d8\",\"projectId\":\"0732d7e9-0c5a-44dd-907f-88634555f48d\",\"stableId\":\"65872d58-81b4-442b-9e3e-b0545ea5df0e\",\"version\":1,\"kind\":\"document\"},\"name\":\"从零事项管理真实模型流程 · android\",\"target\":\"android\",\"pages\":[{\"id\":\"1b575b44-9812-4a6b-ac49-812e29588a40\",\"name\":\"事项列表与新建\",\"route\":\"/\",\"rootNodeId\":\"6e7099c0-e984-44bf-a0d3-2c03dee7cf4c\"},{\"id\":\"09e8ff0a-665f-4939-b9f0-4c978d81975c\",\"name\":\"事项详情\",\"route\":\"/items/:id\",\"rootNodeId\":\"eb1963d5-c63b-458f-9758-76c2502356c3\"}],\"nodes\":[{\"id\":\"6e7099c0-e984-44bf-a0d3-2c03dee7cf4c\",\"name\":\"事项列表与新建页面\",\"kind\":\"container\",\"children\":[\"78d0da62-01b8-4495-993b-d1124069d279\",\"2c37f171-5876-4ac1-a3dc-24e389cf60eb\",\"92666a83-48ba-40be-929c-b2741184ec58\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"78d0da62-01b8-4495-993b-d1124069d279\",\"name\":\"页面标题\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"我的事项\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"2c37f171-5876-4ac1-a3dc-24e389cf60eb\",\"name\":\"事项标题输入\",\"kind\":\"input\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"value\":\"\",\"placeholder\":\"新建事项标题（2～80字）\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"92666a83-48ba-40be-929c-b2741184ec58\",\"name\":\"新建事项按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"创建事项\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"eb1963d5-c63b-458f-9758-76c2502356c3\",\"name\":\"事项详情页面\",\"kind\":\"container\",\"children\":[\"39ebc76e-974f-41c6-a967-9e38d6c161d1\",\"eef833b1-d446-4d60-8b0e-4b5f88eae190\",\"d74e08aa-93c0-4ac8-8df4-c21e3748ca5e\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"39ebc76e-974f-41c6-a967-9e38d6c161d1\",\"name\":\"事项标题\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"事项标题\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"eef833b1-d446-4d60-8b0e-4b5f88eae190\",\"name\":\"完成状态按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"切换完成状态\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"d74e08aa-93c0-4ac8-8df4-c21e3748ca5e\",\"name\":\"返回列表按钮\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"返回列表\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]}],\"components\":[],\"states\":[],\"platformExtensions\":{},\"sources\":[]}]}",
+  "sources": [
+    {
+      "ref": {
+        "identityId": "9ef1c155-7768-41e8-8598-58db8c4890d8",
+        "projectId": "0732d7e9-0c5a-44dd-907f-88634555f48d",
+        "stableId": "d0638c74-39c3-43ac-b991-02303e205aba",
+        "version": 2,
+        "kind": "document"
+      },
+      "hash": "9b67d74f977f1f828c0d0dfba03287d56c9ff4d63e4743fccaa03ad0a05d6e1b"
+    }
+  ],
+  "seeds": [
+    {
+      "schemaVersion": 2,
+      "ref": {
+        "identityId": "9ef1c155-7768-41e8-8598-58db8c4890d8",
+        "projectId": "0732d7e9-0c5a-44dd-907f-88634555f48d",
+        "stableId": "1742a415-e2f5-4de0-8f25-362dcfe26e1f",
+        "version": 1,
+        "kind": "document"
+      },
+      "name": "从零事项管理真实模型流程 · web",
+      "target": "web",
+      "pages": [
+        {
+          "id": "3b76e2b7-d216-431b-b990-504f4b73e175",
+          "name": "首页",
+          "route": "/",
+          "rootNodeId": "177ec718-eb0a-473e-b475-3457a1d1fc64"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "177ec718-eb0a-473e-b475-3457a1d1fc64",
+          "name": "页面",
+          "kind": "container",
+          "children": [],
+          "layout": {
+            "mode": "flow",
+            "axis": "vertical",
+            "gap": 12,
+            "align": "start"
+          },
+          "props": {},
+          "platformExtensions": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "components": [],
+      "states": [],
+      "platformExtensions": {},
+      "sources": []
+    },
+    {
+      "schemaVersion": 2,
+      "ref": {
+        "identityId": "9ef1c155-7768-41e8-8598-58db8c4890d8",
+        "projectId": "0732d7e9-0c5a-44dd-907f-88634555f48d",
+        "stableId": "65872d58-81b4-442b-9e3e-b0545ea5df0e",
+        "version": 1,
+        "kind": "document"
+      },
+      "name": "从零事项管理真实模型流程 · android",
+      "target": "android",
+      "pages": [
+        {
+          "id": "1b575b44-9812-4a6b-ac49-812e29588a40",
+          "name": "首页",
+          "route": "/",
+          "rootNodeId": "6e7099c0-e984-44bf-a0d3-2c03dee7cf4c"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "6e7099c0-e984-44bf-a0d3-2c03dee7cf4c",
+          "name": "页面",
+          "kind": "container",
+          "children": [],
+          "layout": {
+            "mode": "flow",
+            "axis": "vertical",
+            "gap": 12,
+            "align": "start"
+          },
+          "props": {},
+          "platformExtensions": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "components": [],
+      "states": [],
+      "platformExtensions": {},
+      "sources": []
+    }
+  ],
+  "corrected": false
+}

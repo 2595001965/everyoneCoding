@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-10-28T11:14:10.170Z",
+  "results": [
+    {
+      "name": "page-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/page-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/page-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/page-verified.json"
+      ],
+      "detail": {
+        "targetKind": "page",
+        "browser": "actual Edge form and HTTP/SQLite"
+      }
+    },
+    {
+      "name": "feature-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/feature-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/feature-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/feature-verified.json"
+      ],
+      "detail": {
+        "targetKind": "feature",
+        "actualBackend500": true
+      }
+    },
+    {
+      "name": "real-regression-and-recovery",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/recovery-proof.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/recovery-confirmation-lost.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/recovery-verified.json"
+      ],
+      "detail": {
+        "originalChangeSet": "d7c56bbc-6b88-418e-b056-7e61b9922dcc",
+        "modelReplay": 0
+      }
+    },
+    {
+      "name": "global-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/global-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/global-interface-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/global-interface-verified.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T11-10-33-659Z-debug.model/global-verified.json"
+      ],
+      "detail": {
+        "realModelFinding": "1c0241fa-9b04-4b58-91a3-dbab9e53fc8b",
+        "manualConfigurationExplicitlyLabelled": true,
+        "uninspectedRegionsRemainVisible": true
+      }
+    }
+  ],
+  "nativeAndroid": {
+    "result": "not_run",
+    "required": true,
+    "reason": "Set EVERYONECODE_DEBUG_NATIVE=1 for the new-model patch and actual original Android regression; Web passing cannot waive this requirement"
+  }
+}

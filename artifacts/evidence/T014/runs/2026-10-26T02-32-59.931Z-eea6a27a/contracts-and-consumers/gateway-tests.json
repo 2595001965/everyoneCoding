@@ -1,0 +1,66 @@
+{
+  "recordedAt": "2026-10-26T02:39:42.012Z",
+  "checks": [
+    {
+      "name": "migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users",
+      "result": "passed"
+    },
+    {
+      "name": "both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace",
+      "result": "passed"
+    },
+    {
+      "name": "12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused",
+      "result": "passed"
+    },
+    {
+      "name": "persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge",
+      "result": "passed"
+    },
+    {
+      "name": "partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs",
+      "result": "passed"
+    },
+    {
+      "name": "stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target",
+      "result": "passed"
+    },
+    {
+      "name": "actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload",
+      "result": "passed"
+    },
+    {
+      "name": "completed supplier response IDs settle without fake HTTP IDs; full observed TTL totals price exactly, incomplete TTL and partial output stay unknown",
+      "result": "passed"
+    },
+    {
+      "name": "Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price",
+      "result": "passed"
+    },
+    {
+      "name": "Heju exact log fallback recovers unknown cost once, preserves stream and freezes concurrent evidence",
+      "result": "passed"
+    }
+  ],
+  "database": "postgres (PostgreSQL) 18.6",
+  "nativeProcesses": [
+    {
+      "operation": "initdb",
+      "exitCode": 0,
+      "output": "The files belonging to this database system will be owned by user \"hdl\".\r\nThis user must also own the server process.\r\n\r\nThe database cluster will be initialized with locale \"C\".\r\nThe default text search configuration will be set to \"english\".\r\n\r\nData page checksums are enabled.\r\n\r\ncreating directory F:/code/program/everyonecode/artifacts/runtime/T007-postgres-oAM5sE/data ... ok\r\ncreating subdirectories ... ok\r\nselecting dynamic shared memory implementation ... windows\r\nselecting default \"max_connections\" ... 100\r\nselecting default \"shared_buffers\" ... 128MB\r\nselecting default time zone ... Asia/Shanghai\r\ncreating configuration files ... ok\r\nrunning bootstrap script ... ok\r\nperforming post-bootstrap initialization ... ok\r\nsyncing data to disk ... ok\r\n\r\nSuccess. You can now start the database server using:\r\n\r\n    ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\postgres^-sdk^\\18^.6^\\pgsql^\\bin^\\pg^_ctl^\" -D ^\"F^:^\\code^\\program^\\everyonecode^\\artifacts^\\runtime^\\T007^-postgres^-oAM5sE^\\data^\" -l logfile start\r\n\r\n"
+    },
+    {
+      "operation": "pg_ctl start",
+      "exitCode": 0,
+      "output": "waiting for server to start.... done\r\nserver started\r\n"
+    },
+    {
+      "operation": "pg_ctl stop",
+      "exitCode": 0,
+      "output": "waiting for server to shut down.... done\r\nserver stopped\r\n"
+    }
+  ],
+  "inputs": "Explicit protocol fixtures; real PostgreSQL, HTTP, adapters and accounting. External supplier acceptance is separate.",
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

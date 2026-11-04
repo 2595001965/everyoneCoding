@@ -1,0 +1,48 @@
+{
+  "task": {
+    "id": "T043",
+    "title": "实现源码/完整资料导出和恢复",
+    "phase": "S1",
+    "dependencies": [
+      "T003",
+      "T017",
+      "T018",
+      "T032",
+      "T037",
+      "T041"
+    ],
+    "paths": [
+      "packages/project-transfer",
+      "apps/desktop/renderer/features/transfer"
+    ],
+    "implementation": [
+      "导出普通源码目录或 ZIP，完整模式附 Markdown/JSON 文档、五类记忆、备注、结构及关系清单",
+      "导出一致快照和校验，显示长期记忆范围及可选会话/skill/Git历史；过滤密钥和缓存",
+      "导入带资料的源码时验证版本、校验和 ID/身份冲突，提供合并映射；缺元数据按普通源码处理"
+    ],
+    "acceptance": [
+      "完整导出后在新目录恢复，相同对象关系及文档版本可核对",
+      "被过滤凭据不出现于归档；损坏文件报告精确位置",
+      "导出期间发生写入时版本仍一致或主动重试，不能混用快照"
+    ],
+    "boundary": "不引入专有封装或要求所有项目携带 .everyonecode；资料内容不能自动获得执行权限。",
+    "status": "implemented",
+    "requirements": [
+      "EXPORT-01",
+      "EXPORT-02",
+      "EXPORT-03",
+      "EXPORT-04",
+      "EXPORT-05",
+      "EXPORT-06",
+      "EXPORT-07",
+      "IMPORT-01"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T043.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T043.md",
+    "reportFile": "docs/coding/reports/T043.md"
+  },
+  "reportLinksChecked": 13,
+  "result": "passed"
+}

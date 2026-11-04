@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { configureAndroidEnvironment } from '../../../tooling/android/environment.mjs';
+configureAndroidEnvironment(process.cwd());
+const previous = JSON.parse(await readFile('artifacts/evidence/T031/native-environment.json', 'utf8'));
+const home = 'C:/Users/hdl/EveryoneCode-T031/isolated-android', avdHome = resolve(home, 'avds'), userHome = resolve(home, 'user');
+const name = 'EveryoneCode_T031_API36_SwiftShader', path = resolve(avdHome, name + '.avd');
+await mkdir(avdHome, { recursive: true }); await mkdir(userHome, { recursive: true });
+let exists = false; try { await access(path); exists = true; } catch { /* creation only */ } assert.equal(exists, false, 'Never replace an existing AVD');
+const env = { ...process.env, ANDROID_AVD_HOME: avdHome, ANDROID_USER_HOME: userHome };
+const args = ['-Dcom.android.sdkmanager.toolsdir=' + resolve(previous.environment.sdk, 'cmdline-tools/latest'), '-classpath', resolve(previous.environment.sdk, 'cmdline-tools/latest/lib/avdmanager-classpath.jar'), 'com.android.sdklib.tool.AvdManagerCli', 'create', 'avd', '-n', name, '-p', path, '-k', 'system-images;android-36;default;x86_64', '-d', 'pixel_4'];
+const result = await promisify(execFile)(previous.environment.java, args, { env, encoding: 'utf8', timeout: 120000, windowsHide: true });
+await writeFile('artifacts/evidence/T031/isolated-avd-create.log', result.stdout + result.stderr);
+const configPath = resolve(path, 'config.ini'), before = await readFile(configPath, 'utf8'); let after = before;
+const options = { 'hw.gpu.enabled': 'yes', 'hw.gpu.mode': 'swiftshader', 'hw.ramSize': '3072', 'hw.cpu.ncore': '4', 'fastboot.forceColdBoot': 'yes', 'fastboot.forceFastBoot': 'no', 'fastboot.forceChosenSnapshotBoot': 'no' };
+for (const [key, value] of Object.entries(options)) { const re = new RegExp('^' + key.replaceAll('.', '\\.') + '=.*$', 'm'); after = re.test(after) ? after.replace(re, key + '=' + value) : after + '\n' + key + '=' + value + '\n'; }
+await writeFile(configPath, after); await writeFile('artifacts/evidence/T031/isolated-avd-config-before.ini', before); await writeFile('artifacts/evidence/T031/isolated-avd-config.ini', after);
+const info = { recordedAt: new Date().toISOString(), name, path, avdHome, userHome, options, reusedSdk: previous.environment.sdk, systemImage: 'system-images;android-36;default;x86_64', previousAvdUnmodified: true };
+await writeFile('artifacts/evidence/T031/isolated-avd.json', JSON.stringify(info, null, 2)); console.log(JSON.stringify(info));

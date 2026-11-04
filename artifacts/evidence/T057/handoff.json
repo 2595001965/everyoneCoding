@@ -1,0 +1,635 @@
+{
+  "task": "T057",
+  "recordedAt": "2026-10-25T10:18:55.549Z",
+  "status": {
+    "id": "T057",
+    "title": "实现统计、预算与跨 Agent 费用面板",
+    "phase": "S3",
+    "dependencies": [
+      "T015",
+      "T051",
+      "T053",
+      "T054",
+      "T055",
+      "T056"
+    ],
+    "paths": [
+      "packages/usage",
+      "packages/budget",
+      "apps/desktop/renderer/features/usage",
+      "apps/portal/usage"
+    ],
+    "implementation": [
+      "提供按日期/项目/会话/Agent/Provider/Model 的 Token、费用、缓存和余额统计与 CSV/JSON 导出",
+      "设置会话/项目/全局预算，多个 Agent 共享预算并计入在途预占，达到阈值按策略停止新调用",
+      "账单数据用服务端权威记录，自定义渠道显示参考估算；历史导入用量单列"
+    ],
+    "acceptance": [
+      "明细相加与汇总一致，父子/重试/导入记录不重复计费",
+      "多个 Agent 同时临近预算时无法各自使用过期余额继续无约束发单",
+      "无余额接口/缓存字段时显示不提供或未知；速率与上下文指标口径可核对"
+    ],
+    "boundary": "客户端离线预算只是本地保护；不能把它当作对第三方平台的实际扣款上限保证。",
+    "status": "implemented",
+    "requirements": [
+      "USAGE-05",
+      "USAGE-06",
+      "USAGE-07",
+      "USAGE-08",
+      "USAGE-09",
+      "AGENT-08"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T057.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T057.md",
+    "reportFile": "docs/coding/reports/T057.md"
+  },
+  "sourceSnapshotCount": 1013,
+  "changedExistingFiles": [
+    "apps/desktop/package.json",
+    "apps/desktop/src/node/anthropic-host.ts",
+    "apps/desktop/src/node/main.ts",
+    "apps/desktop/src/node/openai-host.ts",
+    "apps/desktop/src/node/storage-worker.ts",
+    "apps/desktop/src/renderer/features/models/models-panel.tsx",
+    "apps/platform-api/package.json",
+    "apps/platform-api/src/accounts/migrate.ts",
+    "apps/platform-api/src/modules/gateway/invoke.ts",
+    "apps/platform-api/src/modules/ledger/service.ts",
+    "apps/platform-api/src/server.ts",
+    "apps/portal/package.json",
+    "apps/portal/src/main.tsx",
+    "packages/agent-runtime/src/index.ts",
+    "packages/agent-runtime/src/memory-extraction.ts",
+    "packages/contracts/src/ledger.ts",
+    "packages/pricing/src/index.ts",
+    "packages/providers/package.json",
+    "packages/providers/src/anthropic/index.ts",
+    "packages/providers/src/gateway/protocol.ts",
+    "packages/providers/src/openai/index.ts",
+    "packages/ui/package.json",
+    "packages/ui/src/gateway-panel.tsx",
+    "packages/ui/src/index.tsx",
+    "packages/ui/src/style.css",
+    "packages/usage/package.json",
+    "tooling/verify-task.mjs",
+    "tooling/workspace.mjs",
+    "tests/fixtures/gateway.mjs",
+    "docs/coding/tasks.json",
+    "pnpm-lock.yaml",
+    "README.md"
+  ],
+  "unchangedExistingCount": 981,
+  "predecessorReportsPreserved": 62,
+  "otherTasksPreserved": 66,
+  "PRDPreserved": true,
+  "verification": "artifacts/evidence/T057/runs/2026-10-25T10-02-15.446Z",
+  "localResult": "passed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "releaseGates": [
+    {
+      "id": "T045",
+      "policy": "all_done",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ]
+    },
+    {
+      "id": "T066",
+      "policy": "all_done",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "packages/budget/dist/index.d.ts",
+      "sha256": "6d0f23ed34d71e7ede247acea5798fb03fb4450b8e216281aa082eea5f746823"
+    },
+    {
+      "path": "packages/budget/dist/index.js",
+      "sha256": "8b9bffc93865b34fa8ffe2dab9aa859d6279c09a5709d4ebf443c5b44290056a"
+    },
+    {
+      "path": "packages/budget/dist/protocol.d.ts",
+      "sha256": "1216a2d4b65627053961c153acf9d3d930559963d4af08cd382e9d9b37d6365a"
+    },
+    {
+      "path": "packages/budget/dist/protocol.js",
+      "sha256": "889a1e42df81e24d99fa1c9b2d48fa6e472021a37fce316ef45106b404737ff4"
+    },
+    {
+      "path": "packages/usage/dist/index.d.ts",
+      "sha256": "c3de03a8a718d49747053d4a69ef05be6de81970b7f27960a1397e104a300e40"
+    },
+    {
+      "path": "packages/usage/dist/index.js",
+      "sha256": "bd7a31fc063820ff4489b6a214d96273dad9566191af95ca4b6a5b51da336390"
+    },
+    {
+      "path": "packages/usage/dist/protocol.d.ts",
+      "sha256": "dda292167fde7cd2e17c8ed8cbe77256c9ecc315febd2a5d7432e24208968f9b"
+    },
+    {
+      "path": "packages/usage/dist/protocol.js",
+      "sha256": "d17445680107442c80afa50694cc59ff8ae57519370fe0f80949a4b72e9765d2"
+    },
+    {
+      "path": "packages/usage/dist/service.d.ts",
+      "sha256": "b1625249f7ba6d1526c5219e329eebe6ecf32f734d1aba735b5a97e065892fda"
+    },
+    {
+      "path": "packages/usage/dist/service.js",
+      "sha256": "a402362c76a3c3405ba6f39397f5fb4bd60512501c82ab35e3abdb23d61669fa"
+    },
+    {
+      "path": "packages/usage/dist/statistics.d.ts",
+      "sha256": "01bd5754d8a737eedcf69b2305affe11c85c60441e9ca2fd7079dcdec0ce42a0"
+    },
+    {
+      "path": "packages/usage/dist/statistics.js",
+      "sha256": "2ac1c1e64a1bd69e05bc5b87db08f6b4875bb621db96c57a71731442c64fce86"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/index.d.ts",
+      "sha256": "ac064784d088f21e0940387d61eebd58f1297cf1b1ecd633b740427caf49f34d"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/index.js",
+      "sha256": "a88924892f1087f3fe464f3e7bc0fae173a575775df278fd215ebe821546f3ff"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/parser.d.ts",
+      "sha256": "23471d180bfc3944d509c744c35c3b7bd39881f39bf83d595b58a918647012ad"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/parser.js",
+      "sha256": "16a9b06db98a26dd4c34ee8d670d512eecc50ccd8899e6f91d589cd11ae2d478"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/protocol.d.ts",
+      "sha256": "ff9e654082f8316c2d316ab43c3596f7f155716283141bfcfc364e1851e6f02f"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/protocol.js",
+      "sha256": "a72567783d267502fb2444a3cda5f5024bd18a2659ecc1db6136f97a97ac7cd1"
+    },
+    {
+      "path": "packages/providers/dist/call-policy.d.ts",
+      "sha256": "962a4250d4cd0d33e8be8c5f68b0b5f24a498a10c9c76fa7509f195e18dd44ab"
+    },
+    {
+      "path": "packages/providers/dist/call-policy.js",
+      "sha256": "9d27a5c6c9cd041b5bff6490f3cbfa99437df8f13f3686c2af873dcfbd5760e1"
+    },
+    {
+      "path": "packages/providers/dist/diagnostics.d.ts",
+      "sha256": "d5448cfc85b0fd12cc4544847a28b8c8bd61c101d68e9e9d08f6552bfab54e24"
+    },
+    {
+      "path": "packages/providers/dist/diagnostics.js",
+      "sha256": "5e4c5b04aed838105b538e1c618960869ecd5b0ae27e4ee7ea18cefaabfcfd96"
+    },
+    {
+      "path": "packages/providers/dist/gateway/index.d.ts",
+      "sha256": "49df0986f8c83810931dc0b982483edff0f0c51a4eb628a7181b653a46250dcf"
+    },
+    {
+      "path": "packages/providers/dist/gateway/index.js",
+      "sha256": "58f589c0711685e284b4dc7791934652df318cbe4bc90517ab5c3aa577b0ceaf"
+    },
+    {
+      "path": "packages/providers/dist/gateway/protocol.d.ts",
+      "sha256": "8808b7f63ba846666093cab7dea13fe16af03e624eda1105e2f972aa619eff20"
+    },
+    {
+      "path": "packages/providers/dist/gateway/protocol.js",
+      "sha256": "b44da2de9efdb8b636967f7f054609b9b2171e55eb96055ecbe377e67a800e7b"
+    },
+    {
+      "path": "packages/providers/dist/index.d.ts",
+      "sha256": "1a0463f31a33e6280c0e1ae64ec079522412aa9eebaef67754d25e197c4a8ed5"
+    },
+    {
+      "path": "packages/providers/dist/index.js",
+      "sha256": "b93540bfe3fea2abf7ecd1b1023ae1cf11fa9d8948fc62f8ee92c3b0b2775b98"
+    },
+    {
+      "path": "packages/providers/dist/openai/index.d.ts",
+      "sha256": "04d23a76cf6f2cd2cf88605b9442c5d52163887595e720b1d71c42ccdd4cef39"
+    },
+    {
+      "path": "packages/providers/dist/openai/index.js",
+      "sha256": "2d85b4880e73cc2ab6eb9d8474aaefb22b00c11d09c05c785cab0bd399a1d4e4"
+    },
+    {
+      "path": "packages/providers/dist/openai/parsers.d.ts",
+      "sha256": "620cfc52434a426dda9e57fce9f4f36495d6e3ffd5517abb6a0c0e24db45efd3"
+    },
+    {
+      "path": "packages/providers/dist/openai/parsers.js",
+      "sha256": "698dff888511aeb6fcaae996be27212f09b5b7be81e645a84e9286ed21a78f52"
+    },
+    {
+      "path": "packages/providers/dist/openai/protocol.d.ts",
+      "sha256": "ba4f79a602ccf4de896f5bf2f340e2a858be91b4119f73915a2ed5fb72f88c15"
+    },
+    {
+      "path": "packages/providers/dist/openai/protocol.js",
+      "sha256": "1cf0d9c9ea87d9d13adb886c9881631ab1da4104f13b204cf70bf8afd8d90746"
+    },
+    {
+      "path": "packages/providers/dist/openai/sse.d.ts",
+      "sha256": "9b074cc7325dcf5b8ccac3e3bbaa0c7c7dc1c808ff67a85bbc02d4172d4f0e3b"
+    },
+    {
+      "path": "packages/providers/dist/openai/sse.js",
+      "sha256": "f42a7d5dc03c2e34d14fa853d6bc234a929cee88ffc567d05e734e1263a6a18a"
+    },
+    {
+      "path": "packages/providers/dist/openai/stream-error.d.ts",
+      "sha256": "386d7fa2f5e841d596442081f1811df45914f1ab26c01fa97fd32031624133ef"
+    },
+    {
+      "path": "packages/providers/dist/openai/stream-error.js",
+      "sha256": "4561e38690edf2451c90711b74d8c486dc1851178d3bd0b450f0c4dab365438b"
+    },
+    {
+      "path": "packages/providers/dist/protocol.d.ts",
+      "sha256": "2a623605befcedeeaef287571d0638f17769c604c9921c0001ff3cc5698070a4"
+    },
+    {
+      "path": "packages/providers/dist/protocol.js",
+      "sha256": "fee628b1f659fd6fbb58228ce164f84ed05134cb9ea743298372f556a44ccf68"
+    },
+    {
+      "path": "packages/providers/dist/stream-events.d.ts",
+      "sha256": "398cfc2c8df082a3bea34902098cba872fdee9590adfc29c7f1b6f5a2aa0b10b"
+    },
+    {
+      "path": "packages/providers/dist/stream-events.js",
+      "sha256": "8e718d95ed7ed53890deb3ba1a015a97455578a95219ffbd980a7b1a9394a8d3"
+    },
+    {
+      "path": "packages/pricing/dist/index.d.ts",
+      "sha256": "e2167b625725cda1dcccbac6e2d9d6d04a899a9f27007f51c04566b54df33cd1"
+    },
+    {
+      "path": "packages/pricing/dist/index.js",
+      "sha256": "c7f7068119ee154ed36fad417c74832e4397aa1afabb51ac7f80fea22d69d732"
+    },
+    {
+      "path": "packages/pricing/dist/official.d.ts",
+      "sha256": "02f9fd15ecbb2a25f9ee9870748c6fb173a2dfd2bc22f342bb1785a4062b31e3"
+    },
+    {
+      "path": "packages/pricing/dist/official.js",
+      "sha256": "89a6a52b398b752b8c1ef4398f83f7db4ce06a3908120ab02ff7b13478aebdcd"
+    },
+    {
+      "path": "packages/pricing/dist/protocol.d.ts",
+      "sha256": "2f57c289d24aed83c99a8719db65b175d96589693a7e1845469f342a7f92d398"
+    },
+    {
+      "path": "packages/pricing/dist/protocol.js",
+      "sha256": "32193ff01b7d0323f544d13e46150af8d94589565b8f1838405ba3733a0eeaa9"
+    },
+    {
+      "path": "packages/pricing/dist/service.d.ts",
+      "sha256": "80def54b91be482ab7af216877a419bf6bb1c643c86bd7ba03dc5f61eca2ffde"
+    },
+    {
+      "path": "packages/pricing/dist/service.js",
+      "sha256": "12d98b81e9cbb46c876498ef26f1faeaf8d049dab2d6f59a0538bb9dbbc9b483"
+    },
+    {
+      "path": "packages/ui/dist/contract-inspector.d.ts",
+      "sha256": "7127238f0eaf846a78307d30efcc7605efd40020f98e3e49ed30980e2dbd9384"
+    },
+    {
+      "path": "packages/ui/dist/contract-inspector.js",
+      "sha256": "823d6f51f81e8f4f0ad29898ee367393ef28096aad3b5d8b752fff9117d91c2b"
+    },
+    {
+      "path": "packages/ui/dist/error-notice.d.ts",
+      "sha256": "f595ba3375bcdc82e609a72e77100f6678f3f4c4b516d98f8ede8abf130cc21f"
+    },
+    {
+      "path": "packages/ui/dist/error-notice.js",
+      "sha256": "8cf73e0fb91ed6f7c6c712fba61d1bf32984df30c4dfe5cd7eef34642e46a5de"
+    },
+    {
+      "path": "packages/ui/dist/gateway-panel.d.ts",
+      "sha256": "2ea2b7a789591a444121975dcd8e9a7ad98d8866344f1ddaa1c7b3869d5f1116"
+    },
+    {
+      "path": "packages/ui/dist/gateway-panel.js",
+      "sha256": "281e2c22086eafc68ce3c4e3fae1c8312d6810987378529fff83bf2ca2ae46df"
+    },
+    {
+      "path": "packages/ui/dist/index.d.ts",
+      "sha256": "e30dbb86da1ed4c27f012d6ea2c11c31979db5637f8619cce831ad9ea38370c2"
+    },
+    {
+      "path": "packages/ui/dist/index.js",
+      "sha256": "fec3a1ccf8fed0180d0f6fdf662c460906653346edf9b94d46fe11082cb4497b"
+    },
+    {
+      "path": "packages/ui/dist/runtime-panel.d.ts",
+      "sha256": "48e9b2ce2701285f4358d8444421cd60a03e6fbb739151b1ff3b4147fa5c78c3"
+    },
+    {
+      "path": "packages/ui/dist/runtime-panel.js",
+      "sha256": "95cf6e8d7f33c650a25b12852b0cce33ca9cdd257ec3e073e38853a57c44ca2c"
+    },
+    {
+      "path": "packages/ui/dist/statistics-panel.d.ts",
+      "sha256": "9dced978c7b5333a905725fba68a916eebf6e1b0a8793d036790c7900f558262"
+    },
+    {
+      "path": "packages/ui/dist/statistics-panel.js",
+      "sha256": "5173615dc25e8a59fb14686d623f71c257c78ac9de6de2a7ba0135cc00783620"
+    },
+    {
+      "path": "packages/ui/dist/storage-panel.d.ts",
+      "sha256": "f6f012c8eb7dac114c1f98dd88b92b7634fb425626a87e41c22a9aaa497b170a"
+    },
+    {
+      "path": "packages/ui/dist/storage-panel.js",
+      "sha256": "3af81425a0d00935c849001ecf7fe2e51dec05fb3b74a2e593f5612b32d5e943"
+    },
+    {
+      "path": "packages/ui/dist/workbench-protocol.d.ts",
+      "sha256": "cfaf004385146f96b1fcbee41caf95ff72f36350703787bc317f6d42bc3e335e"
+    },
+    {
+      "path": "packages/ui/dist/workbench-protocol.js",
+      "sha256": "61cebf85e78acad5b88fd7dd05f8d17b8b372c8be6997017f5a03fea59525c05"
+    },
+    {
+      "path": "packages/ui/dist/workbench.d.ts",
+      "sha256": "d0f21eed9ec1591a072c6e7e3de2ba0bc62f6ac40828eda3420336ffdd64f59a"
+    },
+    {
+      "path": "packages/ui/dist/workbench.js",
+      "sha256": "933c3857073ebd09a940d8929f52d894c729c4bb0a487fadba3299e10ce13000"
+    },
+    {
+      "path": "apps/desktop/dist/node/agent-host.js",
+      "sha256": "1fcc23e8c20ae7e79302d62e92848cbb45ce85313a3bd5bf590bddf7d00cce8d"
+    },
+    {
+      "path": "apps/desktop/dist/node/anthropic-host.js",
+      "sha256": "930e32583e18393e77a432b61a58847f71cb8dd06f6b58fafa6956b360a344ee"
+    },
+    {
+      "path": "apps/desktop/dist/node/auth/host.js",
+      "sha256": "2a5dc467cebb4daab0b81c3f68c9ebb401e297afe8e90e573cdefcc992547274"
+    },
+    {
+      "path": "apps/desktop/dist/node/builds-host.js",
+      "sha256": "6be26d10a8db90b5bc9bd9f2916b7b2413be519688ab6ad0d8b6606290b9bb0a"
+    },
+    {
+      "path": "apps/desktop/dist/node/health-worker.js",
+      "sha256": "9fe9ebabb7ba96b86907d14eab502d7d7cb967fde66b5b159d3cd7c6e80d24c7"
+    },
+    {
+      "path": "apps/desktop/dist/node/implementation-host.js",
+      "sha256": "bc2d07a0559ff444621759ba153433d93583860a6183d75accd8fd9f5cdd5d68"
+    },
+    {
+      "path": "apps/desktop/dist/node/main.js",
+      "sha256": "a86943fa7a3e1af9e1c812067602c2fd87452bc414ce060d2db1102193cf6ac1"
+    },
+    {
+      "path": "apps/desktop/dist/node/openai-host.js",
+      "sha256": "58fc59ea7301cf9bc88a246a9bc65256678ec2a2ee6b525ae7dc9de87eb92094"
+    },
+    {
+      "path": "apps/desktop/dist/node/preload.cjs",
+      "sha256": "715664acf0b9ed114378bed6f61233b7f36e70e8dfc1a2b9d9e874f4a12c784f"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview-control.js",
+      "sha256": "1af3d2350101b13b9ecda05ff8396eae6c9f5786aa8e0a65bd2b348a07177ec1"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview.js",
+      "sha256": "17d43731363d3072dcd60cbb3fc8ceb88b3a0e057ce4bc98bc86bb9f287e3f6e"
+    },
+    {
+      "path": "apps/desktop/dist/node/provider-host.js",
+      "sha256": "e7e87e730a872ef6583f97550a6dc3e6d4ba464cf95f395b848f107a6967204d"
+    },
+    {
+      "path": "apps/desktop/dist/node/runtime-worker.js",
+      "sha256": "1ac38021339ac30118b82e6fb93353bbbd8e4574515f42f73699ef8f615ada54"
+    },
+    {
+      "path": "apps/desktop/dist/node/storage-worker.js",
+      "sha256": "9b0180ac052331715c6caec9f56faa39944cfd9336e8004616a9066a13ac1941"
+    },
+    {
+      "path": "apps/desktop/dist/node/window-state.js",
+      "sha256": "f0b9c53198371f052883f19fb613f41373dd23c56c4be8b4f016cd8d2e3c15b6"
+    },
+    {
+      "path": "apps/desktop/dist/node/workflow-host.js",
+      "sha256": "66428b67e793f48152806f332b857fd6086c03d94077cef8487a61932d017d24"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-B_ObJjKX.css",
+      "sha256": "807fbf488956994a43cbaacfc6bab3b8ad28a0250bc0bb9c9aaab45592ce8b04"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-KKTZlujs.js",
+      "sha256": "0f20026a564ca7dc5be84f479d41dd74925ef132e696cf417ad5c82f810c52e6"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/index.html",
+      "sha256": "d9c9a99c8be8dcc7555e4da26451573813e1ba91582aad3123652b126d09f0f5"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/migrate.js",
+      "sha256": "6bafe9495df283f45b395b1adb6cc67c7cd3dd513b596bd60f284454cae008e9"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/migration-history.js",
+      "sha256": "a84f086e606d85eafc053b6020ec53df907bb6e7ca22aaa373eea644b0c89bf9"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/migration.js",
+      "sha256": "878c196c4759fa2a1ff534e50a2ebb7fdcd861af9b517ad13ebc209a442bf206"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/service.js",
+      "sha256": "255abdf5555c0b78c0eb1137a49d29f5a9b6f9ef234927faa74fe949798de74e"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/mail.js",
+      "sha256": "a32fdaa94ddae56a62020f954f83897c3f6676427c720a0a2235e34d6df97751"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/migration.js",
+      "sha256": "03e3a81e6f79afb860f632ee837ef5df67b015b8754080ea55b3c900203c5fa7"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/password.js",
+      "sha256": "54d050eae4962cf0ec3afe26bd96a45038827b92035c67be182d5a449ac1acc5"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/service.js",
+      "sha256": "56881f41fff54ade431c7decd2c87e9b1b34462f38a86d01bb4a9657fc32dea5"
+    },
+    {
+      "path": "apps/platform-api/dist/main.js",
+      "sha256": "2394883dfe5f8027ccce419bcbe518649652bbbcb5d4fdbb935431c5dda84329"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/admin/service.js",
+      "sha256": "b632f216cef5f4a2fc42fd9d3524714fd401f09c022954773a15a2f700b814d7"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/migration.js",
+      "sha256": "2ac34fcd2723f73e165db4c231808218a52f2fff0d24ec56329502ca90cc71f4"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/service.js",
+      "sha256": "351f7fb595bdb8b6419281d0525d1abdde4cd84e1265cda0acdae2c2ec0d4d3b"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/client.js",
+      "sha256": "c89b8f0cbc01d8f40eb69ea7e5b154d5702a0c93812b94cf7d56d1d6e8c4464b"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/migration.js",
+      "sha256": "eeb17177925c414f978712b41448b908090ff602edd4b2a49f5f398a9a6c817f"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/service.js",
+      "sha256": "038aa62a721d8d58db185b00ec2320fb0c002a455146491988cbf7473b2a8097"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/budget/migration.js",
+      "sha256": "c4483d707c7ee565c2d58715857eabdb205c20717fd312aaea8b327f7c3ae712"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/budget/service.js",
+      "sha256": "4e74ab79316c03a37f4c919a65b911a4f45f41f65dc14b0bf60bde071378a6d3"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/catalog/migration.js",
+      "sha256": "e4d8ae54e09cb229d7c04245c982a5f998fc98402b39b4dd3d6ac6041d91135d"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/catalog/service.js",
+      "sha256": "e468d9e390bd3e4c9523eaddfbe31e6f1d7133c22343f147aac03d870ef90bf1"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/heju-usage.js",
+      "sha256": "747addbb834861b75e75466696940afcce21bc6704031823c0d9782971f79d8d"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/invoke.js",
+      "sha256": "d659ba6123f679997993d2c75152b7ff14caca6b3f731a7886774d43624da71a"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/migration.js",
+      "sha256": "4889fcb89a227fc27f938cdc95eec3ff160855a892af933fc033a7763005d1bd"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/service.js",
+      "sha256": "dc8d370c63e7fc6ee84bbec2fceda7f3538d7e57631cc7f07a47d2468439592c"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/upstream.js",
+      "sha256": "c63dab93362f5c3e918c99c738481ce6aa752e57f803f7e5f0d3a433824795ab"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/ledger/migration.js",
+      "sha256": "a68891dc01792255b7330e48925dc9cd5f5305a86c8a2ef0bed21a1e17faa893"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/ledger/service.js",
+      "sha256": "ec029359dff143b23c3d3933ec8faec3282322c2ba7fadfa4d4cec0380b09def"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/pricing/service.js",
+      "sha256": "c2d37d94a5eddb9fa4591d689695549afa5229b77f511d3b08e05f660437f13f"
+    },
+    {
+      "path": "apps/platform-api/dist/server.js",
+      "sha256": "b29429be1cd6a66a57f161c8e79a21dc906cb34974bcd031c63345a8370d434a"
+    },
+    {
+      "path": "apps/portal/dist/assets/index-BMnYvPAy.css",
+      "sha256": "027b7b864c6ce7130e2c42481d29cbcc7dfcca9e92acf2f6249f4dac62978ea0"
+    },
+    {
+      "path": "apps/portal/dist/assets/index-bRqUq6gQ.js",
+      "sha256": "1386d81e2912875ec63707606b5622a6049f681c6ed9dad5160196b85e007e90"
+    },
+    {
+      "path": "apps/portal/dist/index.html",
+      "sha256": "7da33ac43d40720b76ea846c7e0ba8bf97ad089bb279f2f2d87a3c2d8a37f896"
+    }
+  ]
+}

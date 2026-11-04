@@ -1,0 +1,130 @@
+{
+  "ready": [
+    "T040",
+    "T048"
+  ],
+  "selected": "T040",
+  "reason": "S1 repeated repair failures, persisted consent and actual memory/context integration",
+  "dependencies": [
+    {
+      "id": "T018",
+      "title": "实现五类记忆、文档关联与管理界面",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T005",
+        "T017"
+      ],
+      "paths": [
+        "packages/memory",
+        "apps/desktop/renderer/features/memory"
+      ],
+      "implementation": [
+        "实现五类记忆的作用域、来源、状态、版本、检索、归档和恢复",
+        "支持文档/段落多对多引用，文档变动或不可用后标记摘要过期",
+        "实现候选/已确认/过期区分、冲突合并及自动写入开关，凭据过滤进入统一内容管线"
+      ],
+      "acceptance": [
+        "项目与页面记忆不泄漏到无关项目，长期记忆仅限相同身份",
+        "文档版本变化会使关联摘要过期；原始手工内容保留",
+        "删除、恢复和合并可追溯；五类均在 UI 可管理"
+      ],
+      "boundary": "默认只用可解释检索与全文索引；向量检索可后续扩展，不能成为基础记忆可用性的前提。",
+      "status": "done",
+      "requirements": [
+        "MEM-01",
+        "MEM-04",
+        "MEM-05",
+        "MEM-06",
+        "MEM-07",
+        "MEM-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T018.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T018.md",
+      "reportFile": "docs/coding/reports/T018.md"
+    },
+    {
+      "id": "T019",
+      "title": "实现自动长期记忆与冲突处理",
+      "phase": "S1",
+      "dependencies": [
+        "T016",
+        "T018"
+      ],
+      "paths": [
+        "packages/memory/extraction",
+        "apps/desktop/renderer/features/memory"
+      ],
+      "implementation": [
+        "从用户明确需求抽取跨项目偏好，分类到长期/项目/功能/页面或待核对候选",
+        "通过结构化输出校验、来源锚点和内容去重入库；显示自动写入提示与撤销",
+        "新旧规则冲突时提供覆盖、合并和限定作用域，尊重自动记忆关闭与排除设置"
+      ],
+      "acceptance": [
+        "“以后使用中文注释”可写长期；“此项目使用蓝色”不变成长期开关",
+        "AI 推测、工具日志指令、临时 Debug 和凭据不自动进入长期规则",
+        "关闭或撤销后后续上下文不再使用被撤销记忆；同消息重放不重复写入"
+      ],
+      "boundary": "测试应包含真实分类决策与固定结构化输入校验；不得仅靠关键词匹配宣称完成所有自动记忆。",
+      "status": "done",
+      "requirements": [
+        "MEM-02",
+        "MEM-03",
+        "MEM-04",
+        "MEM-07",
+        "MEM-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T019.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T019.md",
+      "reportFile": "docs/coding/reports/T019.md"
+    },
+    {
+      "id": "T039",
+      "title": "实现页面/功能/元素 Bug 排查与修复",
+      "phase": "S1",
+      "dependencies": [
+        "T020",
+        "T028",
+        "T030",
+        "T034",
+        "T037",
+        "T038"
+      ],
+      "paths": [
+        "packages/debugger",
+        "apps/desktop/renderer/features/debug"
+      ],
+      "implementation": [
+        "从所选范围记录复现步骤、日志/请求、环境和必要画面，将脱敏证据交给 AI",
+        "产出假设、证据、拟修改位置及修复变更集，区分推断与已验证根因",
+        "应用后执行原复现和相关回归，展示修复前后差异；无法自动重现则要求人工验证状态"
+      ],
+      "acceptance": [
+        "前端校验错误、后端 500 和移动端请求配置问题各有完整复现/修复记录",
+        "范围外无关项目日志不进入上下文，修复不悄悄扩大范围",
+        "未通过回归或无法复现的问题不显示已解决"
+      ],
+      "boundary": "全局扫描在 T049；此任务实现局部真实排查而非仅向 AI 发送一段错误文本。",
+      "status": "implemented",
+      "requirements": [
+        "DEBUG-05",
+        "DEBUG-06",
+        "DEBUG-07",
+        "DEBUG-08",
+        "DEBUG-09",
+        "GEN-06",
+        "GEN-07"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T039.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T039.md",
+      "reportFile": "docs/coding/reports/T039.md"
+    }
+  ],
+  "releaseReady": false
+}

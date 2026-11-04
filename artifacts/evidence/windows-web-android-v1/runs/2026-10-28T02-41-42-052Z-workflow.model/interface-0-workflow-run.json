@@ -1,0 +1,116 @@
+{
+  "id": "1bcaf5d1-c997-420b-b3b3-1de09f7dac7b",
+  "stage": "interface",
+  "model": {
+    "providerId": "68f9238e-94c6-47d5-b75e-432f3e40a08d",
+    "modelId": "gpt-6-luna",
+    "endpointType": "openai-chat",
+    "configVersion": 2
+  },
+  "contextId": "a5d5022f-d883-46aa-bac7-39165a1f718e",
+  "contextHash": "355469730a96c4ecd362a5a48897a18426841beefa8f39e91b58956f243c1018",
+  "instruction": "从空目录设计事项管理应用，交付React Web和Flutter Android，Apple暂停。用户查看事项列表、新建标题2～80字的事项、打开详情并切换完成状态；真实后端/API与账户权限在技术方案明确，失败保留输入并给恢复办法。严格返回expectedShape同一JSON结构与两个designs：每端恰好2页面（列表/创建页与详情页），每页2～4节点；保留种子ref、原页面id、原rootNodeId及原根node.id。新增id必须不同UUID，不能跨端重复。仅flow布局，axis vertical、gap12、align start。每端必须有text/input/button，可用navigate引用真实page.id；不要custom、instance、脚本或源码映射。所有node必须完整包含id/name/kind/children/layout/props/platformExtensions/events/bindings；props仅text/value/placeholder等普通JSON，platformExtensions={}，events/bindings可空。components/states空数组可保留，sources必须[]。页面的根与子节点要全在nodes且不重复归属；各端route唯一。正文只输出JSON。",
+  "createdAt": "2026-10-28T02:42:37.968Z",
+  "state": "invalid",
+  "reason": "UNKNOWN_FIELD at $.designs[0].nodes[3].events[0].type: Unknown field; extensions require explicit compatibility metadata",
+  "raw": "{\"schemaVersion\":1,\"stage\":\"interface\",\"designs\":[{\"schemaVersion\":2,\"ref\":{\"identityId\":\"cc5708e1-d7d2-4059-ab65-130f3b649532\",\"projectId\":\"239ce19e-6af1-4ad6-a85f-d7e435c60114\",\"stableId\":\"797590f7-51ce-419b-9c72-008a17dfa047\",\"version\":1,\"kind\":\"document\"},\"name\":\"从零事项管理真实模型流程 · web\",\"target\":\"web\",\"pages\":[{\"id\":\"4ccbd657-5f44-44a5-8f83-8623309e3641\",\"name\":\"事项列表与新建\",\"route\":\"/\",\"rootNodeId\":\"67dec3f2-9661-4074-bff5-58112635b9f6\"},{\"id\":\"efca012e-388c-4d1a-8db2-eec727594af5\",\"name\":\"事项详情\",\"route\":\"/items/:id\",\"rootNodeId\":\"8a64b1aa-e2b0-43f4-ab81-e1cf25e7312f\"}],\"nodes\":[{\"id\":\"67dec3f2-9661-4074-bff5-58112635b9f6\",\"name\":\"列表与新建页面\",\"kind\":\"container\",\"children\":[\"ad4d5700-3119-4c4a-9df6-3833134551ab\",\"5c0d46bf-c2d5-4c27-908f-4d10f74c88c5\",\"96a91d22-f176-49da-b742-cfbf7fb8c2f9\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"ad4d5700-3119-4c4a-9df6-3833134551ab\",\"name\":\"事项列表\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"我的事项 · 加载本人事项；显示加载中、空列表、网络失败或无权限提示。数据来自需配置的真实后端/API，服务端按登录身份校验所有权。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"5c0d46bf-c2d5-4c27-908f-4d10f74c88c5\",\"name\":\"新事项标题\",\"kind\":\"input\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"value\":\"\",\"placeholder\":\"输入事项标题（2～80字）\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"96a91d22-f176-49da-b742-cfbf7fb8c2f9\",\"name\":\"创建事项\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"创建事项：校验标题为2～80字后调用真实创建API；成功刷新列表，失败保留输入并显示重试或返回编辑办法。\"},\"platformExtensions\":{},\"events\":[{\"type\":\"navigate\",\"pageId\":\"efca012e-388c-4d1a-8db2-eec727594af5\",\"condition\":\"创建成功后打开所创建事项详情\"}],\"bindings\":[]},{\"id\":\"8a64b1aa-e2b0-43f4-ab81-e1cf25e7312f\",\"name\":\"详情页面\",\"kind\":\"container\",\"children\":[\"b3814336-199b-4113-abd0-04e24d89ec7b\",\"f8a09b45-8084-49c1-95ab-52c4dc43b1c3\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"b3814336-199b-4113-abd0-04e24d89ec7b\",\"name\":\"事项详情信息\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"事项标题、完成状态及加载/网络失败/无权限反馈。详情与状态从真实后端/API读取；服务端验证登录身份和事项所有权。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"f8a09b45-8084-49c1-95ab-52c4dc43b1c3\",\"name\":\"切换完成状态\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"切换完成状态：提交真实API，成功后更新详情；失败保留当前展示并提供重试，越权时说明无权限并返回列表。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]}],\"components\":[],\"states\":[],\"platformExtensions\":{},\"sources\":[]},{\"schemaVersion\":2,\"ref\":{\"identityId\":\"cc5708e1-d7d2-4059-ab65-130f3b649532\",\"projectId\":\"239ce19e-6af1-4ad6-a85f-d7e435c60114\",\"stableId\":\"5a3c6dac-df6e-4097-bb77-61274f3e7309\",\"version\":1,\"kind\":\"document\"},\"name\":\"从零事项管理真实模型流程 · android\",\"target\":\"android\",\"pages\":[{\"id\":\"699503fc-8403-4b53-92f2-29d4b77f8a96\",\"name\":\"事项列表与新建\",\"route\":\"/\",\"rootNodeId\":\"65a20f2c-44ff-42e5-9d04-59f484a801bd\"},{\"id\":\"19d4b2bf-04d4-41fb-b889-60107da146bc\",\"name\":\"事项详情\",\"route\":\"/items/:id\",\"rootNodeId\":\"d0824f38-805c-463c-8ed2-6e7c493d92ca\"}],\"nodes\":[{\"id\":\"65a20f2c-44ff-42e5-9d04-59f484a801bd\",\"name\":\"列表与新建页面\",\"kind\":\"container\",\"children\":[\"6157c3c5-fc4d-4e30-91e6-28702edcf40f\",\"79e018fc-ea67-474a-b350-fcb9962ad9bd\",\"e664720d-481d-416a-94a6-a339114bf6f5\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"6157c3c5-fc4d-4e30-91e6-28702edcf40f\",\"name\":\"事项列表\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"我的事项 · 加载本人事项；显示加载中、空列表、网络失败或无权限提示。数据来自需配置的真实后端/API，服务端按登录身份校验所有权。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"79e018fc-ea67-474a-b350-fcb9962ad9bd\",\"name\":\"新事项标题\",\"kind\":\"input\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"value\":\"\",\"placeholder\":\"输入事项标题（2～80字）\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"e664720d-481d-416a-94a6-a339114bf6f5\",\"name\":\"创建事项\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"创建事项：校验标题为2～80字后调用真实创建API；成功刷新列表，失败保留输入并显示重试或返回编辑办法。\"},\"platformExtensions\":{},\"events\":[{\"type\":\"navigate\",\"pageId\":\"19d4b2bf-04d4-41fb-b889-60107da146bc\",\"condition\":\"创建成功后打开所创建事项详情\"}],\"bindings\":[]},{\"id\":\"d0824f38-805c-463c-8ed2-6e7c493d92ca\",\"name\":\"详情页面\",\"kind\":\"container\",\"children\":[\"cbb4f942-cc11-4a43-952f-466bc8b57eeb\",\"13390c77-18e4-46ca-8d30-3eb23d9d5924\"],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"cbb4f942-cc11-4a43-952f-466bc8b57eeb\",\"name\":\"事项详情信息\",\"kind\":\"text\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"事项标题、完成状态及加载/网络失败/无权限反馈。详情与状态从真实后端/API读取；服务端验证登录身份和事项所有权。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]},{\"id\":\"13390c77-18e4-46ca-8d30-3eb23d9d5924\",\"name\":\"切换完成状态\",\"kind\":\"button\",\"children\":[],\"layout\":{\"mode\":\"flow\",\"axis\":\"vertical\",\"gap\":12,\"align\":\"start\"},\"props\":{\"text\":\"切换完成状态：提交真实API，成功后更新详情；失败保留当前展示并提供重试，越权时说明无权限并返回列表。\"},\"platformExtensions\":{},\"events\":[],\"bindings\":[]}],\"components\":[],\"states\":[],\"platformExtensions\":{},\"sources\":[]}]}",
+  "sources": [
+    {
+      "ref": {
+        "identityId": "cc5708e1-d7d2-4059-ab65-130f3b649532",
+        "projectId": "239ce19e-6af1-4ad6-a85f-d7e435c60114",
+        "stableId": "ce88aa9b-fc83-4d96-a812-d5e1c15efb15",
+        "version": 2,
+        "kind": "document"
+      },
+      "hash": "afaf7109699d163a4b395dce07987a5e4199205ef4ffa31bb8d4bad58a390a57"
+    }
+  ],
+  "seeds": [
+    {
+      "schemaVersion": 2,
+      "ref": {
+        "identityId": "cc5708e1-d7d2-4059-ab65-130f3b649532",
+        "projectId": "239ce19e-6af1-4ad6-a85f-d7e435c60114",
+        "stableId": "797590f7-51ce-419b-9c72-008a17dfa047",
+        "version": 1,
+        "kind": "document"
+      },
+      "name": "从零事项管理真实模型流程 · web",
+      "target": "web",
+      "pages": [
+        {
+          "id": "4ccbd657-5f44-44a5-8f83-8623309e3641",
+          "name": "首页",
+          "route": "/",
+          "rootNodeId": "67dec3f2-9661-4074-bff5-58112635b9f6"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "67dec3f2-9661-4074-bff5-58112635b9f6",
+          "name": "页面",
+          "kind": "container",
+          "children": [],
+          "layout": {
+            "mode": "flow",
+            "axis": "vertical",
+            "gap": 12,
+            "align": "start"
+          },
+          "props": {},
+          "platformExtensions": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "components": [],
+      "states": [],
+      "platformExtensions": {},
+      "sources": []
+    },
+    {
+      "schemaVersion": 2,
+      "ref": {
+        "identityId": "cc5708e1-d7d2-4059-ab65-130f3b649532",
+        "projectId": "239ce19e-6af1-4ad6-a85f-d7e435c60114",
+        "stableId": "5a3c6dac-df6e-4097-bb77-61274f3e7309",
+        "version": 1,
+        "kind": "document"
+      },
+      "name": "从零事项管理真实模型流程 · android",
+      "target": "android",
+      "pages": [
+        {
+          "id": "699503fc-8403-4b53-92f2-29d4b77f8a96",
+          "name": "首页",
+          "route": "/",
+          "rootNodeId": "65a20f2c-44ff-42e5-9d04-59f484a801bd"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "65a20f2c-44ff-42e5-9d04-59f484a801bd",
+          "name": "页面",
+          "kind": "container",
+          "children": [],
+          "layout": {
+            "mode": "flow",
+            "axis": "vertical",
+            "gap": 12,
+            "align": "start"
+          },
+          "props": {},
+          "platformExtensions": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "components": [],
+      "states": [],
+      "platformExtensions": {},
+      "sources": []
+    }
+  ],
+  "corrected": false
+}

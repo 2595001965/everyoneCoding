@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "ref": {
+    "identityId": "2ae15c58-689c-41a5-9adc-f4c9fe8d55f4",
+    "projectId": "00e20f9b-07fa-4d76-8bac-af7783101bc5",
+    "stableId": "8d4eeefc-c244-430b-8bf0-708ead819d48",
+    "version": 2,
+    "kind": "document"
+  },
+  "name": "从零事项管理真实模型流程 · android",
+  "target": "android",
+  "pages": [
+    {
+      "id": "d9bbce7b-2127-4771-9492-f6fc084e295f",
+      "name": "事项列表与新建",
+      "route": "/",
+      "rootNodeId": "1a834c55-95ad-4dff-9a2e-97e427a8305b"
+    },
+    {
+      "id": "b598f023-2b21-4925-94b4-6ab20def79b4",
+      "name": "事项详情",
+      "route": "/items/:itemId",
+      "rootNodeId": "b740d75a-4b84-4920-b7b0-c2048b4a57fc"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1a834c55-95ad-4dff-9a2e-97e427a8305b",
+      "name": "列表与新建页面",
+      "kind": "container",
+      "children": [
+        "3312a1c3-7d38-4d5d-8bb3-6bb723a79463",
+        "948bed1c-81ad-4624-a44c-c35ba20c7e75",
+        "2d3b4496-0e47-40c1-93cc-a624c3c201c4"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "3312a1c3-7d38-4d5d-8bb3-6bb723a79463",
+      "name": "事项列表与错误恢复说明",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "我的事项 · 使用已验证账户读取真实后端列表，展示标题和完成状态；选择事项查看详情。读取失败或无权限时说明原因，允许重试或返回登录。（当前设计编辑验收）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "948bed1c-81ad-4624-a44c-c35ba20c7e75",
+      "name": "新事项标题",
+      "kind": "input",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "value": "",
+        "placeholder": "输入事项标题（2～80字）"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "2d3b4496-0e47-40c1-93cc-a624c3c201c4",
+      "name": "创建事项",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "创建事项 · 校验2～80字后提交真实API；失败保留标题并提示重试、返回或取消。取消不创建事项。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "b740d75a-4b84-4920-b7b0-c2048b4a57fc",
+      "name": "事项详情页面",
+      "kind": "container",
+      "children": [
+        "cbda8391-6e94-4aa7-9c09-e5a77881eff0",
+        "aed95ef6-0c14-4558-9e03-1bbc053d727f"
+      ],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {},
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "cbda8391-6e94-4aa7-9c09-e5a77881eff0",
+      "name": "事项信息与权限提示",
+      "kind": "text",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "事项详情 · 展示从真实API读取的标题与完成状态。服务端仅允许当前已验证账户读取和修改其有权访问的事项；无权限时拒绝并提示返回列表或重新登录。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    },
+    {
+      "id": "aed95ef6-0c14-4558-9e03-1bbc053d727f",
+      "name": "切换完成状态",
+      "kind": "button",
+      "children": [],
+      "layout": {
+        "mode": "flow",
+        "axis": "vertical",
+        "gap": 12,
+        "align": "start"
+      },
+      "props": {
+        "text": "切换完成状态 · 调用真实API；失败恢复原状态，提示重试或返回。"
+      },
+      "platformExtensions": {},
+      "events": [],
+      "bindings": []
+    }
+  ],
+  "components": [],
+  "states": [],
+  "platformExtensions": {},
+  "sources": []
+}

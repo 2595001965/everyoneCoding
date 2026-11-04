@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "$ErrorActionPreference=\"Stop\";$p=Get-Process -Id ([int]$env:EC_NATIVE_PID);if($p.Path -ne $env:EC_NATIVE_IMAGE){throw \"Exact native image changed\"};if(-not $p.CloseMainWindow()){throw \"Native WM_CLOSE was not delivered\"};[pscustomobject]@{pid=$p.Id;image=$p.Path;method=\"Windows CloseMainWindow / WM_CLOSE\"}|ConvertTo-Json -Compress"
+  ],
+  "exitCode": 0,
+  "output": "{\"pid\":53892,\"image\":\"C:\\\\Users\\\\hdl\\\\EC44-Final-20261026\\\\installed\\\\EveryoneCode.exe\",\"method\":\"Windows CloseMainWindow / WM_CLOSE\"}\r\n",
+  "meaning": "Actual native WM_CLOSE for this exact owned image/PID; no Node evaluator, app.quit replacement or process kill"
+}

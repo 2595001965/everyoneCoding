@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: legacy SSH password URL is redacted before actual Git probe and process output enter SQLite
+ok 1 - legacy SSH password URL is redacted before actual Git probe and process output enter SQLite
+  ---
+  duration_ms: 14583.0829
+  type: 'test'
+  ...
+# tool discovery complete at 541ms
+# native repository and legacy remote configured at 923ms
+# controlled Git probe complete at 5649ms
+# split-secret output job complete at 14562ms
+# Subtest: two identities bound to the same real directory cannot trash/rebind while a real Git probe holds it
+ok 2 - two identities bound to the same real directory cannot trash/rebind while a real Git probe holds it
+  ---
+  duration_ms: 777.4509
+  type: 'test'
+  ...
+# Subtest: renamed-file review and unstage preserve both names, working bytes and unrelated staged changes
+not ok 3 - renamed-file review and unstage preserve both names, working bytes and unrelated staged changes
+  ---
+  duration_ms: 65854.6643
+  type: 'test'
+  location: 'F:\\code\\program\\everyonecode\\tests\\runtime\\git-renames.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'diff --git a/新 [b] 中文.txt b/新 [b] 中文.txt\n' +
+    +   'new file mode 100644\n' +
+    +   'index 0000000..05cbd16\n' +
+    +   '--- /dev/null\n' +
+    +   '+++ b/新 [b] 中文.txt\t\n' +
+    +   '@@ -0,0 +1 @@\n' +
+    +   '+再次编辑，旧计划必须拒绝\n'
+    - ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: |-
+    diff --git a/新 [b] 中文.txt b/新 [b] 中文.txt
+    new file mode 100644
+    index 0000000..05cbd16
+    --- /dev/null
+    +++ b/新 [b] 中文.txt	
+    @@ -0,0 +1 @@
+    +再次编辑，旧计划必须拒绝
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/git-renames.test.mjs:57:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: real init/stage/unstage/commit/branch/push/local clone/peer commit/pull and literal Unicode paths
+not ok 4 - real init/stage/unstage/commit/branch/push/local clone/peer commit/pull and literal Unicode paths
+  ---
+  duration_ms: 232703.3892
+  type: 'test'
+  location: 'F:\\code\\program\\everyonecode\\tests\\runtime\\git.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"commandId":"819bcc79-f066-4ea0-89cb-95b602104624","correlation":{"requestId":"4718930b-3a29-4c2d-a1c0-1c538c5f0a9f"},"ok":false,"error":{"code":"UNAVAILABLE","message":"Git F:\\code\\program\\everyonecode\\packages\\git\\dist\\probe.js 失败；Process supervisor stopped without a verified target result; inspect the original job before recovery。保留源码/索引/贮藏；读取状态与任务日志后处理，不自动重试","retryable":false}}
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    ok (file:///F:/code/program/everyonecode/tests/runtime/git.test.mjs:21:110)
+    async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/git.test.mjs:36:36)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...

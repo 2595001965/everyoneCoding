@@ -1,0 +1,312 @@
+{
+  "recordedAt": "2026-10-13T03:17:46.351Z",
+  "result": "passed",
+  "userData": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T014-desktop-FuznTv",
+  "checks": [
+    {
+      "name": "real-Electron-DPAPI-IPC-HTTP-and-disjoint-cache",
+      "result": "passed"
+    },
+    {
+      "name": "ordered-native-tool-roundtrip-deduplication-version-scope-and-draft-lock",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported-cache-preflight-preserves-draft-and-does-not-send",
+      "result": "passed"
+    },
+    {
+      "name": "authentication-missing-usage-disconnection-and-cancel",
+      "result": "passed"
+    },
+    {
+      "name": "actual-crash-reopen-unknown-no-replay-and-handler-loss-preserves-draft",
+      "result": "passed"
+    }
+  ],
+  "requests": [
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "仅回复中文"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "420da6a6-df48-4ae3-966a-0a30a53e6b3c"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "system": [
+          {
+            "type": "text",
+            "text": "保持中文和工具顺序",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "请返回中文并调用两个工具"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "lookup",
+            "description": "查询资料",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "auto"
+        }
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "13e425e2-ffd7-41c6-a523-a4bdd28ed5bb"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "system": [
+          {
+            "type": "text",
+            "text": "保持中文和工具顺序",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "请返回中文并调用两个工具"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "你好"
+              },
+              {
+                "type": "tool_use",
+                "id": "tool-one",
+                "name": "lookup",
+                "input": {
+                  "query": "北京"
+                }
+              },
+              {
+                "type": "text",
+                "text": "，世界🙂"
+              },
+              {
+                "type": "tool_use",
+                "id": "tool-two",
+                "name": "lookup",
+                "input": {
+                  "query": "上海"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "tool-one",
+                "content": "明确返回的资料：北京"
+              },
+              {
+                "type": "tool_result",
+                "tool_use_id": "tool-two",
+                "content": "明确返回的资料：上海"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "lookup",
+            "description": "查询资料",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "none"
+        }
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "a63d1028-cfaf-47b0-a80c-5678c1fd1a41"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "仅回复中文"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "501afcf1-f607-4335-9e30-ef62507fdef4"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "仅回复中文"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "0cf2bc11-db87-4825-8cc8-381116b36778"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "仅回复中文"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "03e6db94-be1b-4035-98b2-5b02cf054166"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "等待后取消"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "35965864-4eea-41c2-a0fe-73989a13b0df"
+    },
+    {
+      "address": "/v1/messages",
+      "body": {
+        "model": "anthropic-channel-alias",
+        "stream": true,
+        "max_tokens": 128,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "实际进程中断后核对"
+              }
+            ]
+          }
+        ]
+      },
+      "credentialMatches": true,
+      "version": "2023-06-01",
+      "attempt": "262cb317-fd97-4532-9a2d-8344aa592a85"
+    }
+  ],
+  "note": "Real Windows safeStorage/SQLite/Electron/IPC/file journal/HTTP. SSE response fixtures do not prove external model acceptance."
+}

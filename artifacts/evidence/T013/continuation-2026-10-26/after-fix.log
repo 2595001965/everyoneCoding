@@ -1,0 +1,23 @@
+✔ non-2xx JSON exposes closed error tags; oversized, non-JSON and slow bodies stay bounded without replay or private text (1216.7581ms)
+✔ connection failures expose only known cause codes and keep the result unknown without retry (133.545ms)
+✔ documented Codex sidebands before created do not poison Responses lifecycle, sequence, tool arguments or private metadata (189.4467ms)
+✔ Responses never releases tools whose item is unfinished, missing done, duplicated or changed after done (189.7661ms)
+✔ both endpoint modes: byte-split UTF-8, ordered parallel tools, raw usage and distinct upstream/client/response IDs (120.2199ms)
+✔ completed calls can be returned as explicit tool results; pairing errors rejected without sending (109.995ms)
+✔ early EOF, invalid final tool JSON, explicit incomplete and wrong final Responses arguments never release executable tools (181.983ms)
+✔ declared unavailable usage/tools are omitted, missing fields stay unknown; unknown streaming does not probe (119.2737ms)
+✔ retry explicit 429 before stream, not gateway timeout or partial response; every attempt distinct and tools returned once (156.0419ms)
+✔ cancel before/while streaming, timeout, 401 and redirect have truthful states and no secret/error body leakage (237.3981ms)
+✔ Responses conflict sequence, protocol error event, unsupported tool and corrupt UTF-8 fail without completed output (147.1356ms)
+✔ reasoning context remains opaque; invalid JSON schema/message contracts and persistence failure stop before network (96.026ms)
+✔ SSE accepts multiline data, comments and bare CR; oversized/truncated frames and split credential echo fail safely (113.7916ms)
+✔ HTTP 200 protocol failures expose bounded local codes without error bodies, credentials or blind replay (250.8788ms)
+✔ Chat role followed by supplier error stays unknown, retains response ID and never executes tools or replays (112.9032ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3529.7684

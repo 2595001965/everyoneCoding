@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-10-28T10:08:56.640Z",
+  "result": "in_progress",
+  "results": [
+    {
+      "name": "four-concurrent-agents",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/load-and-transport.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/agent-0.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/agent-1.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/agent-2.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/agent-3.json"
+      ],
+      "detail": {
+        "agents": 4,
+        "maxActualHTTPConcurrent": 4
+      }
+    },
+    {
+      "name": "workspace-isolation",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/isolation.json"
+      ],
+      "detail": {
+        "distinctRoots": 4,
+        "mainUntouched": true
+      }
+    },
+    {
+      "name": "same-file-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/conflict-review.json"
+      ],
+      "detail": {
+        "memoryCASConflict": true
+      }
+    },
+    {
+      "name": "semantic-api-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/conflict-review.json"
+      ],
+      "detail": {
+        "differentFiles": [
+          "page-0.mjs",
+          "page-1.mjs"
+        ],
+        "interface": "POST:/items"
+      }
+    },
+    {
+      "name": "merge-regression",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/joint-failed-rollback.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/merge-model-call.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/joint-verified.json"
+      ],
+      "detail": {
+        "independentPasses": 4,
+        "jointFailureRolledBack": true,
+        "realAIResolutionReviewed": true
+      }
+    },
+    {
+      "name": "cancel-resume",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/cancel-resume-restart.json"
+      ],
+      "detail": {
+        "unknownPreserved": true,
+        "noReplay": true
+      }
+    },
+    {
+      "name": "usage-no-double-charge",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T10-08-34-649Z/usage-dedup.json"
+      ],
+      "detail": {
+        "actualRequestsDeduplicated": 14,
+        "actualPrice": "unknown",
+        "fixturePriceLabelled": true
+      }
+    }
+  ]
+}

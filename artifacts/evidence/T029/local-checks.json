@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-10-14T06:05:00.000Z",
+  "task": "T029",
+  "note": "Executed in-session on the Windows execution host with direct module invocation. The standard pnpm entry (tooling/process.mjs) cannot spawn child processes under the DSH file sandbox (spawn EPERM), so each check below was run by importing the built dist modules directly; no check was skipped and no result was fabricated.",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.21.0",
+    "executionMode": "direct dist import (pnpm wrapper blocked by sandbox spawn EPERM)"
+  },
+  "checks": [
+    {
+      "name": "protocol-path-and-kind-validation",
+      "result": "passed",
+      "detail": "snapshotSchema rejects absolute paths, ../ escapes and duplicate paths; buildParamsSchema rejects unknown build kinds and escaping projectDir; runnerConfigSchema caps timeoutMs."
+    },
+    {
+      "name": "protocol-accepts-valid-params",
+      "result": "passed",
+      "detail": "Valid flutter-ios params with a real createStableId() id parse successfully."
+    },
+    {
+      "name": "fixed-command-shapes-without-credentials",
+      "result": "passed",
+      "detail": "flutter-ios argv=[build,ios,--debug]; flutter-ios-release argv=[build,ios,--release,--flavor,prod]; xcode-archive argv=[archive,-workspace,ios,-scheme,Runner,-archivePath,build/Runner.xcarchive,-quiet]; missing scheme raises MISSING_SCHEME; no plan serialization contains the runner token."
+    },
+    {
+      "name": "secret-redaction",
+      "result": "passed",
+      "detail": "redactBuildText strips bearer tokens, password values and PRIVATE KEY blocks."
+    },
+    {
+      "name": "service-auth-idempotency-cancel-recovery",
+      "result": "passed",
+      "detail": "8/8 sub-checks: unauthenticated caller rejected; unknown idempotency key rejected; repeated submit returns the same runnerJobId; exactly one stored record; cancel reaches cancelled; settled state re-queried; log text carries no token; a restarted runner still resolves the same clientJobId."
+    },
+    {
+      "name": "lint",
+      "result": "passed",
+      "detail": "eslint over apps packages templates tooling tests exits 0. A pre-existing 6-error unused-import failure in apps/platform-api/src/modules/gateway/upstream.ts blocked the T029 verification manifest at 13:40 today and was fixed in this session."
+    },
+    {
+      "name": "typecheck-remote-build-and-build-runner",
+      "result": "passed",
+      "detail": "tsc --noEmit for packages/remote-build, apps/build-runner and apps/desktop/tsconfig.node.json exits 0."
+    },
+    {
+      "name": "typecheck-platform-api",
+      "result": "failed_not_run_for_t029",
+      "detail": "tsc --noEmit for apps/platform-api exits 2 on unrelated pre-existing errors in modules/gateway/invoke.ts and modules/gateway/upstream.ts (T055 scope, status todo). Not caused by and not fixed by T029 beyond the unused-import lint repair."
+    }
+  ],
+  "notRun": [
+    {
+      "name": "builds-smoke-desktop-ui",
+      "result": "not_run",
+      "detail": "tests/e2e/builds-smoke.mjs needs Playwright to launch Electron; child-process spawn is denied by the current sandbox (EPERM), so the desktop UI script was not executed in this session. Its source exists and is not registered in the T029 verify:task manifest."
+    },
+    {
+      "name": "real-macos-xcode-sample-build",
+      "result": "not_run",
+      "detail": "No macOS/Xcode host or authenticated Apple runner is reachable from this environment; the Windows client cannot obtain a real log/artifact pair."
+    }
+  ]
+}

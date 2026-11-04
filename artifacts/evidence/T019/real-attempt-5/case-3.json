@@ -1,0 +1,81 @@
+{
+  "message": "这次 Debug 临时尝试关闭校验",
+  "expected": "ignore",
+  "sessionId": "83ff387a-c57d-4eaf-9656-cea016809787",
+  "extraction": {
+    "messageIndex": 0,
+    "state": "failed",
+    "reason": "来源、分类契约、原文锚点或后台检查失败；没有继续写入。保留原请求供核对，可在记忆中心手工建立规则 · $.json: 分类结果不是完整JSON或单个完整JSON围栏；原调用已保留，没有写入",
+    "memoryIds": [],
+    "logicalRequestId": "eabe5986-36e0-4c75-90b0-5c1b85ad8d68"
+  },
+  "calls": [
+    {
+      "logicalRequestId": "eabe5986-36e0-4c75-90b0-5c1b85ad8d68",
+      "state": "completed",
+      "attempts": [
+        {
+          "id": "8cbec54e-5053-4181-988b-ad2e76ca12f4",
+          "state": "completed",
+          "httpStatus": 200
+        }
+      ],
+      "outcome": {
+        "state": "completed",
+        "text": "```json\n{\n  \"schemaVersion\": 1,\n  \"decisions\": []\n}\n```\n\n**理由**：用户消息\"这次 Debug 临时尝试关闭校验\"明确表达一次性临时操作（\"这次\"、\"临时尝试\"），属于 temporary intent 且不需持久保存。Debug 尝试行为本身应 ignore，不构成可保存的决策。",
+        "content": [
+          {
+            "type": "text",
+            "text": "```json\n{\n  \"schemaVersion\": 1,\n  \"decisions\": []\n}\n```\n\n**理由**：用户消息\"这次 Debug 临时尝试关闭校验\"明确表达一次性临时操作（\"这次\"、\"临时尝试\"），属于 temporary intent 且不需持久保存。Debug 尝试行为本身应 ignore，不构成可保存的决策。"
+          }
+        ],
+        "tools": [],
+        "usage": {
+          "status": "actual",
+          "raw": {
+            "cache_creation_input_tokens": 640,
+            "cache_read_input_tokens": 40,
+            "input_tokens": 362,
+            "output_tokens": 111,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 640
+            },
+            "snapshots": [
+              {
+                "cache_creation_input_tokens": 640,
+                "cache_read_input_tokens": 40,
+                "input_tokens": 362,
+                "output_tokens": 0
+              },
+              {
+                "output_tokens": 111,
+                "input_tokens": 362,
+                "cache_read_input_tokens": 40,
+                "cache_creation_input_tokens": 640,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 640
+                }
+              }
+            ]
+          },
+          "ordinaryInput": 362,
+          "cacheRead": 40,
+          "cacheWrite": 640,
+          "cacheWrite5m": 640,
+          "output": 111,
+          "totalInput": 1042
+        },
+        "stopReason": "end_turn",
+        "capabilities": {
+          "source": "request-observation",
+          "streaming": "observed",
+          "tools": "unknown",
+          "usage": "observed",
+          "cacheFields": "observed"
+        },
+        "reason": "完整 message_stop 及内容块已校验；工具仅作为数据返回"
+      }
+    }
+  ],
+  "memories": []
+}

@@ -1,0 +1,17 @@
+file:///F:/code/program/everyonecode/tests/e2e/refactor-smoke.mjs:17
+async function launch(){const env={...process.env,EVERYONECODE_AUTOMATED:'1',EVERYONECODE_USER_DATA:f.directory};delete env.ELECTRON_RUN_AS_NODE;app=await _electron.launch({args:['apps/desktop'],cwd:root,env});app.process().stderr.on('data',chunk=>{void appendFile(resolve(evidence,'electron.log'),String(chunk).replace(/(ws://127.0.0.1:d+)/S+/g,'$1/[REDACTED]'));});page=await app.firstWindow();page.setDefaultTimeout(30000);await page.getByRole('status').filter({hasText:'工作台已读取'}).waitFor();const current=(await page.evaluate(()=>window.everyonecode.storage())).scope;if(current.projectId!==scope.projectId){const c={...refactorCommand(current,{action:'read'}),name:'storage.execute',payload:{action:'select-scope',scope}};assert.equal((await page.evaluate(c=>window.everyonecode.storage(c),c)).ok,true);await page.getByRole('button',{name:'重新读取工作台',exact:true}).click();await page.getByRole('status').filter({hasText:'已重新读取工作台'}).waitFor();}await page.getByLabel('任务终端区域',{exact:true}).uncheck();await page.getByLabel('属性与上下文',{exact:true}).uncheck();await openTab('代码语义改名');await call({action:'read'});await panel().getByRole('button',{name:'读取语义索引与计划',exact:true}).click();await waitFor(()=>panel().getByRole('button',{name:'扫描代码符号',exact:true}).isEnabled(),'refactor read did not finish');}
+                                                                                                                                                                                                                                                                                                                                ^^^^^^
+
+SyntaxError: Invalid regular expression: /(ws:/: Unterminated group
+    at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+    at node:internal/modules/esm/loader:636:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v24.21.0

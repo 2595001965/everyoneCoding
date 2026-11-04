@@ -1,0 +1,236 @@
+{
+  "recordedAt": "2026-10-28T04:52:20.375Z",
+  "result": "not_run",
+  "realModel": false,
+  "protocolFixture": true,
+  "config": {
+    "baseUrl": "http://127.0.0.1:55813/v1",
+    "modelId": "explicit-protocol-fixture",
+    "endpoint": "openai-chat"
+  },
+  "results": [
+    {
+      "name": "four-concurrent-agents",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/load-and-transport.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-0.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-1.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-2.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-3.json"
+      ],
+      "detail": {
+        "agents": 4,
+        "maxActualHTTPConcurrent": 4
+      }
+    },
+    {
+      "name": "workspace-isolation",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/isolation.json"
+      ],
+      "detail": {
+        "distinctRoots": 4,
+        "mainUntouched": true
+      }
+    },
+    {
+      "name": "same-file-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/conflict-review.json"
+      ],
+      "detail": {
+        "memoryCASConflict": true
+      }
+    },
+    {
+      "name": "semantic-api-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/conflict-review.json"
+      ],
+      "detail": {
+        "differentFiles": [
+          "page-0.mjs",
+          "page-1.mjs"
+        ],
+        "interface": "POST:/items"
+      }
+    },
+    {
+      "name": "merge-regression",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/joint-failed-rollback.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/merge-model-call.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/joint-verified.json"
+      ],
+      "detail": {
+        "independentPasses": 4,
+        "jointFailureRolledBack": true,
+        "realAIResolutionReviewed": true
+      }
+    },
+    {
+      "name": "cancel-resume",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/cancel-resume-restart.json"
+      ],
+      "detail": {
+        "unknownPreserved": true,
+        "noReplay": true
+      }
+    },
+    {
+      "name": "usage-no-double-charge",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/usage-dedup.json"
+      ],
+      "detail": {
+        "actualRequestsDeduplicated": 14,
+        "actualPrice": "unknown",
+        "fixturePriceLabelled": true
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "four-concurrent-agents",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/load-and-transport.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-0.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-1.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-2.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-3.json"
+      ]
+    },
+    {
+      "name": "workspace-isolation",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/isolation.json"
+      ]
+    },
+    {
+      "name": "same-file-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/conflict-review.json"
+      ]
+    },
+    {
+      "name": "semantic-api-conflict",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/conflict-review.json"
+      ]
+    },
+    {
+      "name": "merge-regression",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/joint-failed-rollback.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/merge-model-call.json",
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/joint-verified.json"
+      ]
+    },
+    {
+      "name": "cancel-resume",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/cancel-resume-restart.json"
+      ]
+    },
+    {
+      "name": "usage-no-double-charge",
+      "result": "passed",
+      "mock": true,
+      "evidence": [
+        "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/usage-dedup.json"
+      ]
+    }
+  ],
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC",
+  "source": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC\\source",
+  "agents": [
+    {
+      "assignmentId": "fc6ecc3e-4e1c-41fd-8683-57b03e95448a",
+      "agentId": "c0154627-c034-45ad-9340-6312cb11e457",
+      "scope": {
+        "identityId": "838f8d13-dc73-4b98-8b5b-c203ab433fde",
+        "projectId": "2d43ee0e-0bec-44ed-86e9-b378a83b8f26"
+      },
+      "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC\\storage\\git-conflicts\\isolations\\838f8d13-dc73-4b98-8b5b-c203ab433fde\\2d43ee0e-0bec-44ed-86e9-b378a83b8f26\\93d29f56-8a09-43b3-869c-48315e89009b",
+      "evidence": "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-0.json"
+    },
+    {
+      "assignmentId": "b40d913b-16ec-4a93-be87-0cb6880eaaba",
+      "agentId": "c23e2c5c-76e1-4281-bfaf-88739b1f7918",
+      "scope": {
+        "identityId": "838f8d13-dc73-4b98-8b5b-c203ab433fde",
+        "projectId": "2d43ee0e-0bec-44ed-86e9-b378a83b8f26"
+      },
+      "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC\\storage\\git-conflicts\\isolations\\838f8d13-dc73-4b98-8b5b-c203ab433fde\\2d43ee0e-0bec-44ed-86e9-b378a83b8f26\\d2f3051b-b1ba-4dd5-9379-c1094d96bc37",
+      "evidence": "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-1.json"
+    },
+    {
+      "assignmentId": "222b9e5e-ec26-4c8e-ab5e-7b854994b14c",
+      "agentId": "33b34764-b559-40fa-ae41-aba3ec1a99e1",
+      "scope": {
+        "identityId": "838f8d13-dc73-4b98-8b5b-c203ab433fde",
+        "projectId": "2d43ee0e-0bec-44ed-86e9-b378a83b8f26"
+      },
+      "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC\\storage\\git-conflicts\\isolations\\838f8d13-dc73-4b98-8b5b-c203ab433fde\\2d43ee0e-0bec-44ed-86e9-b378a83b8f26\\1521b9eb-c938-4cfd-bf51-4535b6ed0830",
+      "evidence": "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-2.json"
+    },
+    {
+      "assignmentId": "500665f7-2fed-4aa5-a768-31027ae64453",
+      "agentId": "f9cf630b-59e1-4f60-8644-6b5f6c4219d2",
+      "scope": {
+        "identityId": "838f8d13-dc73-4b98-8b5b-c203ab433fde",
+        "projectId": "2d43ee0e-0bec-44ed-86e9-b378a83b8f26"
+      },
+      "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T035-r6YGtC\\storage\\git-conflicts\\isolations\\838f8d13-dc73-4b98-8b5b-c203ab433fde\\2d43ee0e-0bec-44ed-86e9-b378a83b8f26\\21a0d422-95aa-4c0a-953f-a6cefe486add",
+      "evidence": "artifacts/evidence/current/agents-verifier-contract/2026-10-28T04-51-53-641Z/agent-3.json"
+    }
+  ],
+  "products": [
+    {
+      "assignmentId": "fc6ecc3e-4e1c-41fd-8683-57b03e95448a",
+      "changeSetId": "0392726b-a371-4946-b107-045544ecd7a8"
+    },
+    {
+      "assignmentId": "b40d913b-16ec-4a93-be87-0cb6880eaaba",
+      "changeSetId": "166a5af4-e676-46d1-88f7-e485658a7874"
+    },
+    {
+      "assignmentId": "222b9e5e-ec26-4c8e-ab5e-7b854994b14c",
+      "changeSetId": "8d829c7e-783b-44dc-8045-4d0d0f93227e"
+    },
+    {
+      "assignmentId": "500665f7-2fed-4aa5-a768-31027ae64453",
+      "changeSetId": "a3c3f2ff-ba2c-4da1-9fc0-f89dd2d599d4"
+    }
+  ],
+  "cashReconciliation": "not_run",
+  "publication": "not_run",
+  "boundary": "Real model service verification; baseline workflow materials are authored fixtures, no private Git push, no actual vendor cash invoice claim."
+}

@@ -1,0 +1,56 @@
+{
+  "recordedAt": "2026-10-20T05:06:44.048Z",
+  "result": "incomplete",
+  "results": [
+    {
+      "endpoint": "openai-chat",
+      "result": "failed",
+      "reason": "Real gateway stream/tool/usage/precise settlement failed; inspect sanitized channel evidence",
+      "calls": [
+        {
+          "attemptId": "f4cbb5f2-e7b8-410e-b530-88017a517ce4",
+          "settlement": {
+            "status": "reconciling"
+          },
+          "httpStatuses": [
+            null
+          ],
+          "errors": [
+            {
+              "category": "connection",
+              "failureCode": "UNKNOWN"
+            }
+          ],
+          "billingDiagnostics": {
+            "schemaVersion": 1,
+            "stage": "upstream",
+            "code": "UPSTREAM_NOT_COMPLETED",
+            "outcomeState": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "anthropic-messages",
+      "result": "not_run",
+      "reason": "Explicitly excluded by --endpoint; previous evidence is not imported or counted as this run"
+    }
+  ],
+  "preflight": {
+    "phase": "channel-verification",
+    "configurationSupplied": true,
+    "credentialPrompts": 0,
+    "databaseStarted": true,
+    "gatewayInvocations": 1
+  },
+  "selection": {
+    "endpoints": [
+      "openai-chat"
+    ],
+    "result": "incomplete",
+    "scope": "single-channel-probe"
+  },
+  "pricingBasis": "platform-published",
+  "acceptanceScope": "Real upstream streaming/tool roundtrip/live usage and settlement at the platform price published before admission; supplier invoice/cash-cost reconciliation is separate and not verified",
+  "releaseReady": false
+}

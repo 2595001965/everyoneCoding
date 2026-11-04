@@ -1,0 +1,227 @@
+{
+  "task": "T058",
+  "at": "2026-10-25T22:52:40.572Z",
+  "evidence": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T058\\runs\\2026-10-25T22-40-22.908Z-verify",
+  "localResult": "passed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "sourceFrozen": true,
+  "predecessorEvidencePreserved": true,
+  "sourceFiles": 834,
+  "predecessorEvidenceFiles": 26113,
+  "prerequisites": [
+    {
+      "id": "T003",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T003.md",
+      "reportSha256": "e1159c7d13ea5b6245c991f54358832a404961d59b8a4465773b6f4d70345ebd"
+    },
+    {
+      "id": "T016",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T016.md",
+      "reportSha256": "b5caabedcdd3325cec44630540b7530e3037471cc190798b502e7fb12258450c"
+    },
+    {
+      "id": "T018",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T018.md",
+      "reportSha256": "a95f4db76f55f00b9ada429c0e25e47d53cac61e74ae11b8a1b74e87ba529b90"
+    },
+    {
+      "id": "T043",
+      "status": "implemented",
+      "contractReady": true,
+      "report": "docs/coding/reports/T043.md",
+      "reportSha256": "2f9f37f8c70b5d65cc3e91f73e9b9e5116524e826bfa9eeeaf17495021b17ad5"
+    }
+  ],
+  "taskAcceptanceResult": "passed",
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "contracts-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/importers.test.mjs",
+        "tests/storage/persistence.test.mjs",
+        "tests/contracts/core.test.mjs",
+        "tests/contracts/documents.test.mjs",
+        "tests/contracts/memory.test.mjs",
+        "tests/contracts/context.test.mjs",
+        "tests/runtime/context-agent.test.mjs",
+        "tests/runtime/agent.test.mjs",
+        "tests/runtime/project-transfer.test.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "adapter-and-skill-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/opencode-importer.test.mjs",
+        "tests/integration/codex-importer.test.mjs",
+        "tests/integration/claude-code-importer.test.mjs",
+        "tests/integration/workbuddy-importer.test.mjs",
+        "tests/integration/deepseek-harness-importer.test.mjs",
+        "tests/integration/skills.test.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "importers-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/importers-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "context-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/context-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "transfer-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/transfer-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "projects-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/projects-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "documents-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/documents-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "contracts-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/contracts-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "engineering-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/engineering-smoke.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "external-tool-adapters",
+      "result": "incomplete",
+      "reason": "已注册五来源适配器与skill检查服务，本轮复验其契约；各来源真实版本/样本成功沿用T059～T064最新报告范围，未知写入器及真实模型受控skill调用待验，不因历史not_run否认已有成果",
+      "tasks": [
+        {
+          "id": "T059",
+          "status": "implemented",
+          "report": "docs/coding/reports/T059.md"
+        },
+        {
+          "id": "T060",
+          "status": "implemented",
+          "report": "docs/coding/reports/T060.md"
+        },
+        {
+          "id": "T061",
+          "status": "implemented",
+          "report": "docs/coding/reports/T061.md"
+        },
+        {
+          "id": "T062",
+          "status": "implemented",
+          "report": "docs/coding/reports/T062.md"
+        },
+        {
+          "id": "T063",
+          "status": "implemented",
+          "report": "docs/coding/reports/T063.md"
+        },
+        {
+          "id": "T064",
+          "status": "implemented",
+          "report": "docs/coding/reports/T064.md"
+        }
+      ]
+    },
+    {
+      "name": "providers-Agent",
+      "result": "incomplete",
+      "reason": "继承T013/T014/T016完整流、工具、缓存和用量外验及真实失败/未知费用；本次新任务参考用本地真实HTTP协议服务器验证，零外部模型请求"
+    },
+    {
+      "name": "Apple-native",
+      "result": "not_run",
+      "reason": "继承T043经T032/T031/T030/T029的认证macOS/Xcode/iOS运行、选择备注、修改重跑、构建签名及Apple故障；原报告已确认无环境，未用Windows/Android/浏览器替代"
+    },
+    {
+      "name": "remaining-inherited",
+      "result": "incomplete",
+      "reason": "继承T043/T018/T003/T016：邮件及Google/GitHub/微信真实回调、Git私库认证/AI建议/系统凭据、物理Android ARM64/USB/插件与生产签名、Windows干净机器/完整更新交接/物理断电/签名/云CI、生产/异机部署恢复/支付商业输入、T005/T006/T017旧证据缺口。T010契约、Flutter/本机Android/PostgreSQL/T055、T044本机原生安装修复和T065本地部署恢复已有成功保留其最新证据范围；不沿用旧报告的缺工具/安装失败结论"
+    }
+  ]
+}

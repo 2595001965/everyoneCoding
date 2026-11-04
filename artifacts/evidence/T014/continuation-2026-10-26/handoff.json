@@ -1,0 +1,177 @@
+{
+  "recordedAt": "2026-10-26T02:54:47.931Z",
+  "result": "passed",
+  "snapshotFiles": 1232,
+  "changed": [
+    {
+      "path": "apps/desktop/src/renderer/features/models/anthropic-panel.tsx",
+      "before": "539def5b764c0b498b4f9298814003e477c4b690514432223f918d50bf1d45ec",
+      "after": "9516b0071d7110ef92bb7b2d553125d883b2b2d2ae58e6c47344531981318a25"
+    },
+    {
+      "path": "packages/providers/src/anthropic/parser.ts",
+      "before": "bd7b3b6fb4858ef098c05267a2583d399d913821dc20b80e53668245388631c2",
+      "after": "94cc2cf5c35d0c1beacdb61e35fdee9041acff33b9509894a705d41f35170d0b"
+    },
+    {
+      "path": "tests/contracts/anthropic.test.mjs",
+      "before": "9f7204cc30d67b22a9aec45c6ca41d209f520aba7c8925fc39f9abb1b6f9296c",
+      "after": "db5f858bda7fb2edf0b0549c2ad8b937684e9ea7deebde47bdcb7058dee80dbe"
+    },
+    {
+      "path": "tests/e2e/anthropic-smoke.mjs",
+      "before": "846a3e6d9a85cd4ab2d803c75f68ace8ae07123acdfdd25e4a7cd2277c3d7bce",
+      "after": "92b93e38bec24a88033e58f8860cee1ad5d1f6cc57a283a0d3ff4c502e434069"
+    },
+    {
+      "path": "tooling/verify-anthropic-external.mjs",
+      "before": "69327731e3a8ce7f7822b1d3d094f88feddd750b1757aed07b64295bf4c0633b",
+      "after": "8ec797529fd229c3e4d6a1f07f385bd5972d6d2abd2d221433f5552b23150a7d"
+    },
+    {
+      "path": "tooling/verify-task.mjs",
+      "before": "c36bec5b0e061a5b3602b1f2e7ffd0ce667ef91242a4ec17b133db1329ad857c",
+      "after": "4b516916b36b19e89d3c03d5e92db261b39e2f79041b8ef83aba2e65e67ba9d3"
+    },
+    {
+      "path": "docs/architecture/anthropic-v1.md",
+      "before": "e7383cbf229ad03ccb669f8baadbc013b40190083e2987b0eb5b97004299e78f",
+      "after": "cc271e4327dd23c2ce9884ce95547e4230a4873d39869303fec69fb5571f60f5"
+    },
+    {
+      "path": "docs/coding/reports/T014.md",
+      "before": "04a3a50b7973aa08ba8951611cbc723a215083941619085da51032efed62d898",
+      "after": "6e0996ed1bb601a5e84a6a88606f96e1630e1c490f5786ba64f935a869d67aa6"
+    }
+  ],
+  "added": [
+    {
+      "path": "tests/contracts/anthropic-verification.test.mjs",
+      "sha256": "0c84c9921f5f2e4835ed18b7e06ddf1ec7ec4619d5d8be9b39c1a9037b6c1b54"
+    },
+    {
+      "path": "tooling/verify-anthropic-task.mjs",
+      "sha256": "0ae124eef37c4047b62daa99aa5b5973e8c7d6099b2041fb8cf97b4d4e33ac8b"
+    }
+  ],
+  "unexpected": [],
+  "originalReportPrefixPreserved": true,
+  "other64ReportsUnchanged": true,
+  "finalTaskCatalogIdenticalToOriginal": true,
+  "finalTask": {
+    "id": "T014",
+    "title": "实现 Anthropic 格式适配",
+    "phase": "S1",
+    "dependencies": [
+      "T004",
+      "T012"
+    ],
+    "paths": [
+      "packages/providers/anthropic",
+      "tests/contracts/providers"
+    ],
+    "implementation": [
+      "实现 Messages 请求与 SSE 事件解析，工具使用/工具结果往返和取消",
+      "保存普通输入、缓存创建/读取、输出等原始字段，并暴露归一化所需信息",
+      "接入能力探测与错误分类，保持渠道特定参数和模型名称"
+    ],
+    "acceptance": [
+      "文本和多个工具内容块顺序正确，工具调用 ID 可关联",
+      "中途断流、缺 usage 和错误事件不会产生虚构完整回复",
+      "真实 Anthropic 兼容端点完成工具往返；缓存字段按其语义单独记录"
+    ],
+    "boundary": "不复制 OpenAI 的消息及缓存计数规则；真实服务缺失时单独记录待外部验证。",
+    "status": "implemented",
+    "requirements": [
+      "MODEL-01",
+      "MODEL-03",
+      "MODEL-09",
+      "USAGE-02",
+      "USAGE-03",
+      "USAGE-04"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T014.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T014.md",
+    "reportFile": "docs/coding/reports/T014.md"
+  },
+  "unchangedArtifactHashes": 90,
+  "artifactMismatches": [],
+  "brokenReportLinks": [],
+  "gates": [
+    {
+      "id": "T045",
+      "status": "todo",
+      "dependencyPolicy": "all_done",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ]
+    },
+    {
+      "id": "T066",
+      "status": "todo",
+      "dependencyPolicy": "all_done",
+      "unmet": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T038",
+        "T039",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T057",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ]
+    }
+  ],
+  "verification": "artifacts/evidence/T014/runs/2026-10-26T02-32-59.931Z-eea6a27a/verification.json",
+  "taskExternalResult": "incomplete",
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

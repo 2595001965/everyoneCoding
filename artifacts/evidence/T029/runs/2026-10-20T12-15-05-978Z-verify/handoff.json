@@ -1,0 +1,238 @@
+{
+  "recordedAt": "2026-10-20T12:23:55.528Z",
+  "result": "passed",
+  "task": {
+    "id": "T029",
+    "title": "实现远程 macOS 构建执行器",
+    "phase": "S1",
+    "dependencies": [
+      "T002",
+      "T004",
+      "T006"
+    ],
+    "paths": [
+      "apps/build-runner",
+      "packages/remote-build",
+      "apps/desktop/renderer/features/builds"
+    ],
+    "implementation": [
+      "实现受认证的 macOS Runner 与客户端连接、能力探测、源码快照上传、固定工作目录执行与取消",
+      "任务参数按结构化协议传递，输出构建日志、状态、制品校验值及下载信息；签名凭据留在 Runner",
+      "实现任务 ID 去重、断线重连查询及结果未知恢复，避免断线后重复提交构建"
+    ],
+    "acceptance": [
+      "Windows 客户端能向真实 macOS/Xcode 环境发起样本构建并取得日志与制品",
+      "重复提交相同幂等任务不会创建两次执行，断线后可恢复状态",
+      "失败、取消、非法路径与超时均返回可定位错误；凭据不出现在制品/日志"
+    ],
+    "boundary": "部署目标必须是用户配置的开发构建环境；不能用仅返回 success 的本地 mock 宣称远程构建完成。",
+    "status": "implemented",
+    "requirements": [
+      "DEBUG-11",
+      "WIN-04",
+      "GEN-08"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T029.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T029.md",
+    "reportFile": "docs/coding/reports/T029.md"
+  },
+  "otherTasksUnchanged": true,
+  "otherTasksCount": 66,
+  "verifiedSourcesUnchanged": true,
+  "changedOriginalFiles": [
+    "apps/build-runner/src/execute.ts",
+    "apps/build-runner/src/server.ts",
+    "apps/build-runner/src/service.ts",
+    "apps/build-runner/src/store.ts",
+    "apps/desktop/src/node/builds-host.ts",
+    "apps/desktop/src/node/main.ts",
+    "apps/desktop/src/node/runtime-worker.ts",
+    "apps/desktop/src/renderer/features/builds/builds-panel.tsx",
+    "packages/remote-build/src/client.ts",
+    "packages/remote-build/src/desktop.ts",
+    "packages/remote-build/src/protocol.ts",
+    "packages/remote-build/src/redact.ts",
+    "tests/e2e/builds-smoke.mjs",
+    "tests/runtime/remote-build.test.mjs",
+    "tooling/verify-task.mjs",
+    "tooling/workspace.mjs"
+  ],
+  "unchangedOriginalFiles": 633,
+  "backup": "C:\\Users\\hdl\\EveryoneCode-T029\\source-backups\\2026-10-20T08-31-57-969Z",
+  "verification": "artifacts/evidence/T029/runs/2026-10-20T12-15-05-978Z-verify/verification.json",
+  "artifacts": [
+    {
+      "path": "apps/build-runner/dist/execute.d.ts",
+      "bytes": 975,
+      "sha256": "ea1b0932abbe0587fc794e2d194620479951b2ba3cc2bd225a381bb3e265b0a1"
+    },
+    {
+      "path": "apps/build-runner/dist/execute.js",
+      "bytes": 8045,
+      "sha256": "25ffbfae705b77cc8c91aed47c0542473d3e2fced944bcbdd8408bee082b300c"
+    },
+    {
+      "path": "apps/build-runner/dist/server.d.ts",
+      "bytes": 623,
+      "sha256": "663d2811084a79e2cb1f9c5036645565dff7f7c63bdcc8bce4fa987d37525362"
+    },
+    {
+      "path": "apps/build-runner/dist/server.js",
+      "bytes": 6195,
+      "sha256": "94238595247643a682a5498edeaa2d020f96b6728f07b0ef350659ebe011ab65"
+    },
+    {
+      "path": "apps/build-runner/dist/service.d.ts",
+      "bytes": 1969,
+      "sha256": "c250494e9787f88c40f09bb88f39a0bb3b3b4a6253e2fd780557078fc9bf48fc"
+    },
+    {
+      "path": "apps/build-runner/dist/service.js",
+      "bytes": 12422,
+      "sha256": "0fd651ba54ddb26e86419faafda2f5648a3c0adf22fb284cbf087f823ca5fd92"
+    },
+    {
+      "path": "apps/build-runner/dist/store.d.ts",
+      "bytes": 1131,
+      "sha256": "364cad76f90de894883bfa4529ea001067fba573f42de3c8d291d0d36435c7d8"
+    },
+    {
+      "path": "apps/build-runner/dist/store.js",
+      "bytes": 6935,
+      "sha256": "8b23b0b4d9db979a437298185e1d4c370f03378cf0acc5e1373a4f78e84d99dc"
+    },
+    {
+      "path": "packages/remote-build/dist/client.d.ts",
+      "bytes": 1250,
+      "sha256": "345660f6a762838ff9ef811e16bc83285e9a546c6f4a0a1f958865c79a4f898d"
+    },
+    {
+      "path": "packages/remote-build/dist/client.js",
+      "bytes": 6541,
+      "sha256": "a7ecd060998cef143964c1f3880ebb9c0e1d1b4141b65a34655d6d2f9cab88fc"
+    },
+    {
+      "path": "packages/remote-build/dist/desktop.d.ts",
+      "bytes": 1873,
+      "sha256": "f1d188777ebff44aad6855336baad678879d0b760ab4b7f8ccf7a81219f77ca4"
+    },
+    {
+      "path": "packages/remote-build/dist/desktop.js",
+      "bytes": 15855,
+      "sha256": "9d84ca8024509bbfd25eefe493635215db67a0cd949970b8677daeeea034524e"
+    },
+    {
+      "path": "packages/remote-build/dist/index.d.ts",
+      "bytes": 137,
+      "sha256": "ca51b6bfc08eb412120fe795331794d1067309fe93d6a74146543a2a7e3cf1d5"
+    },
+    {
+      "path": "packages/remote-build/dist/index.js",
+      "bytes": 137,
+      "sha256": "ca51b6bfc08eb412120fe795331794d1067309fe93d6a74146543a2a7e3cf1d5"
+    },
+    {
+      "path": "packages/remote-build/dist/protocol.d.ts",
+      "bytes": 7992,
+      "sha256": "c99e277289d48c62d35e545cd77b154fd0d12f793a4d6d2cdecdfdf622d134fa"
+    },
+    {
+      "path": "packages/remote-build/dist/protocol.js",
+      "bytes": 5390,
+      "sha256": "1ccbc1fa58fe69a5a753f20e1677a4ecd0fac89f519d199e6ee83506ed6347e3"
+    },
+    {
+      "path": "packages/remote-build/dist/redact.d.ts",
+      "bytes": 63,
+      "sha256": "668a3b07613a212d635e00197e172ba3d92e887f732ec5c7bbb2ec331837c894"
+    },
+    {
+      "path": "packages/remote-build/dist/redact.js",
+      "bytes": 623,
+      "sha256": "78da92651efa91aeacb2de5a6fb8686b590c141686fc7c52ec1dd17b92accb6b"
+    },
+    {
+      "path": "apps/desktop/dist/node/agent-host.js",
+      "bytes": 5761,
+      "sha256": "0969a1e71dd6fc636c8c35c9e594a76902e3f8dee68cb8fe1729bcfbfa3f1b3f"
+    },
+    {
+      "path": "apps/desktop/dist/node/anthropic-host.js",
+      "bytes": 15455,
+      "sha256": "8030beac6115c5681fec9c7bddee423e920e3dea3c1f05980074b82bbcb4ba01"
+    },
+    {
+      "path": "apps/desktop/dist/node/builds-host.js",
+      "bytes": 1617,
+      "sha256": "5a8f39e5c9989fe0ab28fd3df62d7322b088ffd728aaf802dbeb6b74f9b93ab5"
+    },
+    {
+      "path": "apps/desktop/dist/node/health-worker.js",
+      "bytes": 451,
+      "sha256": "9fe9ebabb7ba96b86907d14eab502d7d7cb967fde66b5b159d3cd7c6e80d24c7"
+    },
+    {
+      "path": "apps/desktop/dist/node/main.js",
+      "bytes": 58769,
+      "sha256": "bcc16d9cba51c86f241cac077044a575cee667d7cd786e457f6ab98ca9a8701c"
+    },
+    {
+      "path": "apps/desktop/dist/node/openai-host.js",
+      "bytes": 15318,
+      "sha256": "d47bdabed017c1a0a20ea720a09b32949148e69264e979bb31379ea0fe8715dc"
+    },
+    {
+      "path": "apps/desktop/dist/node/preload.cjs",
+      "bytes": 3097,
+      "sha256": "c40b097c96e848b20d2f3649bb64a8f07ec7f8464fad24db58e2bd98f02bdd0c"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview-control.js",
+      "bytes": 8530,
+      "sha256": "1f0df537cf4a1d607787105ec072c9cdbfb889d4175e94d6c5ed1c364192130b"
+    },
+    {
+      "path": "apps/desktop/dist/node/preview.js",
+      "bytes": 4831,
+      "sha256": "17d43731363d3072dcd60cbb3fc8ceb88b3a0e057ce4bc98bc86bb9f287e3f6e"
+    },
+    {
+      "path": "apps/desktop/dist/node/provider-host.js",
+      "bytes": 6057,
+      "sha256": "e7e87e730a872ef6583f97550a6dc3e6d4ba464cf95f395b848f107a6967204d"
+    },
+    {
+      "path": "apps/desktop/dist/node/runtime-worker.js",
+      "bytes": 9321,
+      "sha256": "0006d0eba0dd6362814ded239a38995594538f7ca2f5b6c400753d225c8d8c6a"
+    },
+    {
+      "path": "apps/desktop/dist/node/storage-worker.js",
+      "bytes": 4176,
+      "sha256": "4a563335e5f3894b68d6227735c613bae9af2f2722c684c68ce2c4f5bd8bcc00"
+    },
+    {
+      "path": "apps/desktop/dist/node/window-state.js",
+      "bytes": 2915,
+      "sha256": "f0b9c53198371f052883f19fb613f41373dd23c56c4be8b4f016cd8d2e3c15b6"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-60_wW0U1.js",
+      "bytes": 613301,
+      "sha256": "7fdf0579f8410ee6242d71511a0b70c2c9ab551b60256937d5b39855e128da9d"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/assets/index-C-c2sJHU.css",
+      "bytes": 21213,
+      "sha256": "2dd9fac01fcd9f643662153b84ac720ba61e2d763cbf7aa11aca49eef7208e23"
+    },
+    {
+      "path": "apps/desktop/dist/renderer/index.html",
+      "bytes": 565,
+      "sha256": "f0ec5b02f0b0dd8ce3f3355a000a2ca61d48451bb18a94392e1948705e2e7c0a"
+    }
+  ],
+  "releaseReady": false
+}

@@ -1,0 +1,182 @@
+{
+  "recordedAt": "2026-10-19T23:46:23.193Z",
+  "scope": "Real loopback HTTP/PostgreSQL/isolated CLI with synthetic credentials and model frames; NOT supplier/model acceptance",
+  "result": "passed",
+  "checks": [
+    {
+      "args": [
+        "--endpoint",
+        "unsupported",
+        "--stdin-key",
+        "--strict"
+      ],
+      "code": 1,
+      "summary": {
+        "result": "incomplete",
+        "results": [
+          {
+            "endpoint": "configuration",
+            "result": "failed",
+            "reason": "Explicit streaming/tool capability and verified USD price configuration missing or invalid; refused before credential input and network calls"
+          }
+        ],
+        "preflight": {
+          "phase": "configuration",
+          "configurationSupplied": false,
+          "credentialPrompts": 0,
+          "databaseStarted": false,
+          "gatewayInvocations": 0
+        },
+        "selection": {
+          "endpoints": [],
+          "result": "incomplete",
+          "scope": "two-channel-acceptance"
+        },
+        "pricingBasis": "platform-published",
+        "directory": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T055\\responses-overload\\2026-10-19T23-42-23Z\\local-cli-probes\\2026-10-19T23-46-11.963Z"
+      }
+    },
+    {
+      "args": [
+        "--endpoint",
+        "openai-chat",
+        "--stdin-key",
+        "--strict"
+      ],
+      "code": 1,
+      "summary": {
+        "result": "incomplete",
+        "results": [
+          {
+            "endpoint": "configuration",
+            "result": "failed",
+            "reason": "Explicit streaming/tool capability and verified USD price configuration missing or invalid; refused before credential input and network calls"
+          }
+        ],
+        "preflight": {
+          "phase": "configuration",
+          "configurationSupplied": true,
+          "credentialPrompts": 0,
+          "databaseStarted": false,
+          "gatewayInvocations": 0
+        },
+        "selection": {
+          "endpoints": [],
+          "result": "incomplete",
+          "scope": "single-channel-probe"
+        },
+        "pricingBasis": "platform-published",
+        "directory": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T055\\responses-overload\\2026-10-19T23-42-23Z\\local-cli-probes\\2026-10-19T23-46-12.253Z"
+      }
+    },
+    {
+      "args": [
+        "--endpoint",
+        "--stdin-key",
+        "--strict"
+      ],
+      "code": 1,
+      "summary": {
+        "result": "incomplete",
+        "results": [
+          {
+            "endpoint": "configuration",
+            "result": "failed",
+            "reason": "Explicit streaming/tool capability and verified USD price configuration missing or invalid; refused before credential input and network calls"
+          }
+        ],
+        "preflight": {
+          "phase": "configuration",
+          "configurationSupplied": false,
+          "credentialPrompts": 0,
+          "databaseStarted": false,
+          "gatewayInvocations": 0
+        },
+        "selection": {
+          "endpoints": [],
+          "result": "incomplete",
+          "scope": "two-channel-acceptance"
+        },
+        "pricingBasis": "platform-published",
+        "directory": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T055\\responses-overload\\2026-10-19T23-42-23Z\\local-cli-probes\\2026-10-19T23-46-12.517Z"
+      }
+    },
+    {
+      "args": [
+        "--endpoint",
+        "openai-responses",
+        "--stdin-key",
+        "--strict"
+      ],
+      "code": 2,
+      "summary": {
+        "result": "incomplete",
+        "results": [
+          {
+            "endpoint": "openai-responses",
+            "result": "passed",
+            "calls": [
+              {
+                "logicalRequestId": "68ac00c1-ffba-40f3-b5cc-3d6bac3dfe46",
+                "attemptId": "ae31e145-7618-46fb-9c3c-656072dcdf49",
+                "settlement": {
+                  "status": "settled",
+                  "charged": "0.00003",
+                  "replayed": false
+                }
+              },
+              {
+                "logicalRequestId": "7f04863b-94a8-4fa6-8ff3-7525b67e47f3",
+                "attemptId": "2ad61cbc-61e3-44b3-9667-d1eed6e5b896",
+                "settlement": {
+                  "status": "settled",
+                  "charged": "0.00003",
+                  "replayed": false
+                }
+              }
+            ]
+          },
+          {
+            "endpoint": "anthropic-messages",
+            "result": "not_run",
+            "reason": "Explicitly excluded by --endpoint; previous evidence is not imported or counted as this run"
+          }
+        ],
+        "preflight": {
+          "phase": "channel-verification",
+          "configurationSupplied": true,
+          "credentialPrompts": 0,
+          "databaseStarted": true,
+          "gatewayInvocations": 2
+        },
+        "selection": {
+          "endpoints": [
+            "openai-responses"
+          ],
+          "result": "passed",
+          "scope": "single-channel-probe"
+        },
+        "pricingBasis": "platform-published",
+        "directory": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T055\\responses-overload\\2026-10-19T23-42-23Z\\local-cli-probes\\2026-10-19T23-46-12.817Z"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/v1/responses",
+      "model": "declared-synthetic-model",
+      "toolChoice": "required",
+      "authorized": true
+    },
+    {
+      "path": "/v1/responses",
+      "model": "declared-synthetic-model",
+      "toolChoice": "none",
+      "authorized": true
+    }
+  ],
+  "invalidSelectionRequests": 0,
+  "selectedProviderRequests": 2,
+  "excludedProviderRequests": 0,
+  "wholeAcceptanceRemainsIncomplete": true
+}

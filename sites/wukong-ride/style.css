@@ -1,0 +1,227 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f6ef;
+  --ink: #354a3b;
+  --muted: #8b8e7e;
+  --line: #e3e3d6;
+  --green: #3c5742;
+  --ochre: #b88b42;
+  --ride-duration: 2.6s;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 25px; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(#74745c0c .6px, transparent .6px);
+  background-size: 6px 6px;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #b88b4290; outline-offset: 5px; }
+button:disabled { cursor: wait; opacity: .65; }
+svg { display: block; }
+[hidden] { display: none !important; }
+.page-shell { max-width: 1360px; padding: 0 60px; margin: auto; }
+.site-header { height: 98px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark { width: 43px; height: 43px; }
+.brand-name { font-size: 20px; font-weight: 700; letter-spacing: 3px; }
+.brand-name > span { display: block; font-size: 8px; font-weight: 500; letter-spacing: 2.2px; margin-top: 5px; color: #929280; }
+.main-nav { display: flex; align-items: center; gap: 38px; margin-left: 35px; font-size: 13px; }
+.main-nav a { position: relative; padding: 16px 0; color: #8b8d7d; transition: color .2s; }
+.main-nav a:hover, .main-nav a.active { color: var(--green); }
+.main-nav a.active::after { content: ""; position: absolute; width: 15px; height: 3px; border-radius: 3px; background: var(--green); bottom: 3px; left: calc(50% - 7.5px); }
+.download-button { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 17px; border: 1px solid #d6d9c9; border-radius: 7px; background: transparent; font-size: 12px; transition: background .2s, border-color .2s; }
+.download-button svg { width: 17px; height: 17px; }
+.download-button:hover { background: #edeedf; border-color: #a6b099; }
+.hero-copy { text-align: center; padding: 35px 0 30px; }
+.eyebrow { font-size: 11px; letter-spacing: 3px; color: #8c977b; display: flex; justify-content: center; align-items: center; gap: 9px; }
+.eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #99a17e; box-shadow: 0 0 0 4px #e9ebdd; }
+h1 { font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; font-size: clamp(35px, 4.1vw, 53px); font-weight: 600; letter-spacing: 4px; margin: 17px 0 15px; line-height: 1.3; }
+.title-accent { color: var(--ochre); position: relative; display: inline-block; }
+.title-accent svg { width: 102%; height: 12px; position: absolute; bottom: -6px; left: -1%; opacity: .45; }
+.hero-copy > p { color: #868a7a; font-size: 13px; letter-spacing: 1px; margin: 0; line-height: 1.8; }
+.art-stage { height: 435px; position: relative; overflow: hidden; border: 1px solid #e3e5d6; border-radius: 15px 15px 0 0; background: linear-gradient(180deg, #f1f2e8, #f6f4e9); transition: background .8s, border-color .8s; }
+.ride-art { position: absolute; width: 100%; height: 100%; inset: 0; }
+.scene-note { position: absolute; left: 32px; top: 30px; display: flex; gap: 11px; align-items: center; z-index: 1; color: #8c957c; font-size: 10px; letter-spacing: 2px; }
+.scene-note .note-spark { font-size: 35px; line-height: 1; font-weight: 300; color: #9aa487; }
+.scene-note div > span { display: block; color: #5d6e51; font-size: 14px; letter-spacing: 2px; margin-top: 6px; }
+.scene-mode { position: absolute; right: 24px; top: 25px; display: flex; z-index: 2; background: #e5e8da8a; border: 1px solid #e0e4d5; border-radius: 7px; padding: 3px; }
+.scene-mode button { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; min-height: 32px; padding: 6px 9px; border: 0; border-radius: 4px; background: transparent; color: #8a947d; transition: background .25s, color .25s; }
+.scene-mode button.selected { background: #fcfbf4; color: #5a6f4d; box-shadow: 0 1px 5px #3948310c; }
+.scene-mode svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scene-poem { position: absolute; right: 47px; top: 142px; writing-mode: vertical-rl; font-family: "STKaiti", "KaiTi", "SimSun", serif; font-size: 19px; color: #7c886f; letter-spacing: 5px; line-height: 2.2; z-index: 1; }
+.scene-poem > span { font-size: 15px; margin-top: 29px; color: #98a18c; }
+.scene-poem i { display: inline-block; align-self: flex-end; font-style: normal; font-size: 10px; color: #b8644d; border: 1px solid #b8644d; padding: 4px 1px; line-height: 1.3; letter-spacing: 2px; margin-top: 15px; border-radius: 2px; }
+.night-stars { opacity: 0; transition: opacity .8s; }
+.sun-disc, .sun-halo { transition: opacity .8s; }
+.clouds { animation: clouds-drift 12s ease-in-out infinite alternate; }
+.wind-lines { animation: wind-pass 3s ease-in-out infinite; }
+#cape { transform-origin: 575px 193px; animation: cape-flutter var(--ride-duration) ease-in-out infinite; }
+#tail { transform-origin: 549px 256px; animation: tail-sway 3.5s ease-in-out infinite; }
+.paused .clouds, .paused .wind-lines, .paused #cape, .paused #tail { animation-play-state: paused; }
+@keyframes clouds-drift { from { transform: translateX(-8px); } to { transform: translateX(9px); } }
+@keyframes wind-pass { 0%, 100% { opacity: .3; transform: translateX(0); } 50% { opacity: .8; transform: translateX(-10px); } }
+@keyframes cape-flutter { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(2deg); } }
+@keyframes tail-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+.art-stage.night { background: linear-gradient(180deg, #222f30, #30403a); border-color: #344b40; }
+.night .scene-note { color: #98ac92; }
+.night .scene-note div > span, .night .scene-poem { color: #bfcaad; }
+.night .scene-poem > span { color: #8a9f89; }
+.night .scene-poem i { color: #d28a6c; border-color: #d28a6c; }
+.night .scene-mode { background: #182c27a0; border-color: #4b5f50; }
+.night .scene-mode button { color: #8aa68b; }
+.night .scene-mode button.selected { background: #4b6051; color: #eedc9c; }
+.night .sun-disc { opacity: .85; fill: #e3c477; mask: url(#moon-mask); }
+.night .night-stars { opacity: 1; }
+.night .sun-halo { opacity: .15; }
+.night .far-hills { fill: #3b5147; }
+.night .middle-hills { fill: #47634f; }
+.night .mountain-lines { stroke: #678364; opacity: .4; }
+.night .ground-fill { fill: #5a7353; opacity: .5; }
+.night .ground-line { stroke: #77926a; }
+.night .ground-dashes { stroke: #758565; }
+.night .wind-lines { stroke: #7d9275; }
+.night .clouds { opacity: .45; }
+.ride-controls { display: flex; align-items: center; gap: 28px; height: 82px; padding: 0 28px; border: 1px solid #e0e3d3; border-top: 1px solid #e1e4d5; background: #f0f2e6; border-radius: 0 0 12px 12px; }
+.play-button { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; color: #fffdf1; background: var(--green); border: 1px solid var(--green); border-radius: 6px; font-size: 12px; white-space: nowrap; transition: background .2s, transform .2s; }
+.play-button:hover { background: #49674e; transform: translateY(-1px); }
+.play-button svg { width: 17px; height: 17px; }
+.speed-control { display: flex; align-items: center; gap: 18px; }
+.speed-control label { font-size: 11px; white-space: nowrap; color: #69745e; }
+.slider-wrap { display: flex; align-items: center; gap: 11px; font-size: 9px; color: #91977f; }
+input[type="range"] { appearance: none; -webkit-appearance: none; width: 162px; height: 4px; border-radius: 5px; background: linear-gradient(to right, #768966 0%, #768966 31.25%, #d6dcc8 31.25%, #d6dcc8 100%); cursor: pointer; touch-action: pan-y; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; border: 3px solid #f5f6ec; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 1px #819477; }
+input[type="range"]::-moz-range-thumb { width: 8px; height: 8px; border: 3px solid #f5f6ec; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 1px #819477; }
+.ride-speed { display: flex; align-items: baseline; gap: 7px; min-width: 76px; }
+.ride-speed strong { font-size: 25px; font-family: Georgia, serif; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ride-speed > span { color: #8d9580; font-size: 10px; }
+.control-divider { width: 1px; height: 27px; background: #d6ddc9; margin-left: auto; }
+.wind-button { display: flex; align-items: center; gap: 8px; border: 0; background: none; font-size: 11px; padding: 10px 0; white-space: nowrap; color: #727e65; }
+.wind-button:hover, .wind-button[aria-pressed="true"] { color: #3d5d42; }
+.wind-button svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.sound-indicator { width: 5px; height: 5px; background: #bec6ad; border-radius: 50%; }
+.wind-button[aria-pressed="true"] .sound-indicator { background: #668854; box-shadow: 0 0 0 3px #71905e20; }
+.keyboard-hint { color: #9da28e; font-size: 10px; white-space: nowrap; margin-left: 3px; }
+kbd { display: inline-block; background: #f8f9f0; font: inherit; font-size: 9px; padding: 3px 5px; border: 1px solid #dce0d1; border-radius: 3px; margin-right: 3px; }
+.stage-caption { display: flex; justify-content: space-between; align-items: center; padding: 19px 3px 23px; font-size: 10px; color: #919883; gap: 12px; }
+.stage-caption > span:first-child { display: flex; align-items: center; gap: 6px; }
+.stage-caption i { width: 5px; height: 5px; border-radius: 50%; background: #92a578; }
+.stage-caption p { margin: 0; font-family: "STSong", "SimSun", serif; font-size: 12px; color: #91927e; letter-spacing: 1.5px; }
+.art-tag { font-size: 9px; letter-spacing: .8px; }
+.art-tag > span { margin: 0 5px; color: #bac0aa; }
+.details-section { padding: 19px 0 31px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; }
+.section-heading h2 { font-size: 15px; letter-spacing: 1.5px; font-weight: 600; margin: 0; }
+.section-heading > span { display: flex; align-items: center; gap: 8px; color: #999d89; font-size: 10px; letter-spacing: .5px; }
+.section-heading svg { width: 17px; height: 17px; }
+.equipment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.equipment-item { position: relative; display: flex; gap: 18px; border-right: 1px solid var(--line); padding-right: 23px; }
+.equipment-item:last-child { border-right: 0; padding-right: 0; }
+.equipment-icon { width: 70px; height: 70px; border-radius: 50%; background: #eeeddf; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; }
+.equipment-icon svg { width: 52px; height: 52px; }
+.bike-icon { background: #e9eddf; }
+.cloud-icon { background: #eeeede; }
+.equipment-item h3 { font-size: 13px; font-weight: 600; margin: 5px 0 9px; letter-spacing: .6px; }
+.equipment-item p { font-size: 11px; line-height: 1.9; color: #929481; margin: 0 0 13px; }
+.equipment-tag { font-size: 9px; color: #929a7e; letter-spacing: .4px; }
+.equipment-number { position: absolute; top: 4px; right: 23px; color: #d5d8c6; font: italic 13px Georgia, serif; }
+.equipment-item:last-child .equipment-number { right: 0; }
+footer { border-top: 1px solid var(--line); min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: #989b88; font-size: 9px; }
+.footer-brand { font-size: 11px; color: #79866d; letter-spacing: .4px; }
+.footer-brand > span { margin: 0 6px; color: #b4b7a0; }
+footer p { margin: 0; letter-spacing: 1px; }
+footer p > span { color: #b2a679; margin: 0 9px; }
+.footer-year { font-size: 8px; letter-spacing: 1px; }
+.toast { position: fixed; bottom: 28px; left: 50%; z-index: 10; transform: translate(-50%, 15px); padding: 12px 21px; color: #fff9e7; background: #354a3bf0; box-shadow: 0 4px 24px #24392a20; font-size: 12px; border-radius: 7px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 30px); text-align: center; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 1500px) { .page-shell { max-width: 1450px; padding: 0 70px; } .art-stage { height: 460px; } .hero-copy { padding: 42px 0 35px; } }
+@media (max-width: 1100px) {
+  .page-shell { padding: 0 35px; }
+  .main-nav { margin-left: 0; gap: 27px; }
+  .art-stage { height: 390px; }
+  .ride-controls { gap: 20px; padding: 0 22px; }
+  .keyboard-hint { display: none; }
+  .speed-control { gap: 13px; }
+  input[type="range"] { width: 140px; }
+  .equipment-grid { gap: 22px; }
+  .equipment-item { gap: 13px; padding-right: 18px; }
+  .equipment-icon { width: 56px; height: 56px; }
+  .equipment-icon svg { width: 44px; height: 44px; }
+  .equipment-number { display: none; }
+}
+@media (max-width: 760px) {
+  .page-shell { padding: 0 22px; }
+  .site-header { height: 82px; gap: 15px; }
+  .brand-name { font-size: 18px; letter-spacing: 2px; }
+  .brand-name > span { font-size: 7px; letter-spacing: 1.5px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .main-nav { display: none; }
+  .download-button { min-height: 44px; padding: 9px 11px; font-size: 10px; gap: 7px; }
+  .download-button svg { width: 15px; height: 15px; }
+  .hero-copy { padding: 32px 0 29px; }
+  h1 { font-size: clamp(28px, 8.9vw, 39px); letter-spacing: .5px; margin: 20px 0 19px; white-space: nowrap; }
+  .eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .hero-copy > p { font-size: 11px; letter-spacing: .4px; max-width: 310px; margin: auto; line-height: 1.9; }
+  .art-stage { height: 335px; border-radius: 12px 12px 0 0; }
+  .ride-art { width: 800px; height: 313px; left: calc(50% - 400px); top: 24px; }
+  .scene-note { left: 18px; top: 19px; gap: 7px; font-size: 8px; }
+  .scene-note .note-spark { font-size: 25px; }
+  .scene-note div > span { font-size: 11px; margin-top: 4px; letter-spacing: 1px; }
+  .scene-mode { top: 17px; right: 14px; }
+  .scene-mode button { min-width: 44px; min-height: 40px; padding: 5px 7px; font-size: 9px; }
+  .scene-mode svg { width: 12px; height: 12px; }
+  .scene-poem { display: none; }
+  .ride-controls { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 12px; height: auto; padding: 18px 16px; }
+  .play-button { padding: 11px 12px; font-size: 11px; gap: 6px; }
+  .speed-control { display: block; }
+  .speed-control label { display: block; font-size: 9px; margin-bottom: 8px; }
+  .slider-wrap { gap: 7px; }
+  input[type="range"] { min-width: 40px; width: 100%; margin: 0; height: 24px; border-top: 10px solid transparent; border-bottom: 10px solid transparent; background-clip: padding-box; }
+  .ride-speed { min-width: 44px; display: block; text-align: center; }
+  .ride-speed strong { font-size: 24px; }
+  .ride-speed > span { display: block; font-size: 8px; margin-top: 3px; }
+  .control-divider { display: none; }
+  .wind-button { grid-column: 1 / 2; min-height: 36px; font-size: 9px; padding: 0 0 0 3px; }
+  .wind-button svg { width: 14px; height: 14px; }
+  .keyboard-hint { display: block; grid-column: 2 / 4; text-align: right; font-size: 9px; }
+  .stage-caption { padding: 15px 1px 20px; font-size: 8px; flex-wrap: wrap; gap: 12px; }
+  .stage-caption p { order: 3; width: 100%; text-align: center; font-size: 11px; margin-top: 3px; }
+  .art-tag { font-size: 8px; }
+  .details-section { padding: 14px 0 26px; }
+  .section-heading { margin-bottom: 20px; }
+  .section-heading h2 { font-size: 13px; }
+  .section-heading > span { font-size: 9px; gap: 4px; }
+  .equipment-grid { grid-template-columns: 1fr; gap: 20px; }
+  .equipment-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 20px; gap: 18px; }
+  .equipment-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .equipment-icon { width: 60px; height: 60px; }
+  .equipment-item h3 { font-size: 12px; margin: 4px 0 7px; }
+  .equipment-item p { margin-bottom: 9px; font-size: 10px; }
+  .desktop-break { display: none; }
+  .equipment-number { display: block; right: 2px; }
+  footer { min-height: 111px; padding: 21px 0; flex-wrap: wrap; gap: 13px; }
+  .footer-brand { font-size: 10px; width: 100%; }
+  footer p { font-size: 8px; letter-spacing: .3px; }
+  footer p > span { margin: 0 3px; }
+  .footer-year { font-size: 6px; letter-spacing: .5px; }
+}
+@media (max-width: 370px) {
+  .page-shell { padding: 0 14px; }
+  .brand { gap: 6px; }
+  .brand-name { font-size: 16px; }
+  .ride-controls { padding: 16px 12px; gap: 15px 9px; }
+  .play-button { padding: 10px 9px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

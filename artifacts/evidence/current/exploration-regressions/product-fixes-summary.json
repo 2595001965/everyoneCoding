@@ -1,0 +1,117 @@
+{
+  "scopeId": "windows-web-android-v1",
+  "recordedAt": "2026-10-26T07:01:06.895Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "sourceFiles": [
+    {
+      "path": "packages/runtime/src/process.ts",
+      "sha256": "7d0612e61019fdd1fd78dde5bfe07ff389178ffb0dfa0fac3cb9af4a1720bb49"
+    },
+    {
+      "path": "packages/runtime/native/windows-job.ps1",
+      "sha256": "bc2e3bd15444270a0b0a39ab4e985f553c0f4686c8741886b29a7b546d81847a"
+    },
+    {
+      "path": "apps/platform-api/src/modules/ledger/service.ts",
+      "sha256": "e59f5dd1c5cbefc99c33f648b0b852b4ef1081389a13521be1e9b9a9ae58773f"
+    },
+    {
+      "path": "packages/ui/src/workbench.tsx",
+      "sha256": "a460c84b7d9038cab9dfb5daa7505b24c27481200586c1d16654a19a47a2b659"
+    },
+    {
+      "path": "tests/fixtures/debug.mjs",
+      "sha256": "09c41911eddc6c92b48b14bc1404b73c431f8f845054b2cf882b0ca3c1d13a61"
+    },
+    {
+      "path": "tests/fixtures/global-debug.mjs",
+      "sha256": "5b6cbc649c8c549ab74b6dbe1774b60f23c8451899f9eb20924b749a69955e20"
+    }
+  ],
+  "results": [
+    {
+      "file": "artifacts/evidence/current/exploration-regressions/git-openai-fixed.tap.log",
+      "sha256": "3a14f6b77b6b6911cbd7c063753e00942757fb0ef14dc53dbf62efeca973ec48",
+      "result": "passed",
+      "expectedTests": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts/evidence/current/exploration-regressions/ledger-final.tap.log",
+      "sha256": "8cacc61fd361e7549ab2632185a029e08ed9662c18593945fd2ea9cc42e4b7a4",
+      "result": "passed",
+      "expectedTests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts/evidence/current/exploration-regressions/runtime-pipe-exit-final.tap.log",
+      "sha256": "0c03363ae9e2de3ebf043ab434fe6f7d66b8a97bc91db9421a9824b72108b49a",
+      "result": "passed",
+      "expectedTests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts/evidence/current/exploration-regressions/debug-web-pipe-exit-fixed.tap.log",
+      "sha256": "a28630b50f13432864f2995dbf96e8180ac91fd98659871cbd9b4bdf52767f7d",
+      "result": "passed",
+      "expectedTests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts/evidence/current/exploration-regressions/global-debug-final.tap.log",
+      "sha256": "559085758a2afe87df6350d9df98253107a2226e17f3fc3af6979a3edb75c1fa",
+      "result": "passed",
+      "expectedTests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "globalDebug": "9/9 actual contract cases passed; exit0",
+  "historicalFailures": [
+    "git-openai.tap.log",
+    "debug-planner-memory.tap.log",
+    "ledger.tap.log",
+    "ledger-fixed.tap.log",
+    "debug-global-fixed.tap.log",
+    "runtime-final.tap.log",
+    "debug-global-runtime-fixed.tap.log"
+  ],
+  "fixes": [
+    {
+      "area": "Windows controlled process",
+      "cause": "OS helper exit is verified before ChildProcess.close; inherited pipes can keep close pending indefinitely",
+      "change": "exit event starts bounded pipe drainage then closes local streams; target X and OS exit code still must match; no-result stays unknown"
+    },
+    {
+      "area": "Ledger repeated adjustment",
+      "cause": "duplicate commands previously waited on wallet update/reconciliation, amplifying serialized lock load",
+      "change": "per-user/key transaction advisory lock and immutable command replay lookup before wallet reconciliation, preserving one actual ledger/audit write"
+    },
+    {
+      "area": "Protocol cancellation tests",
+      "cause": "100ms supplier timeout raced cancellation on loaded Windows host",
+      "change": "separate cancellation/auth deadline from retained100ms timeout assertions; must actually reach streaming server before cancel"
+    },
+    {
+      "area": "Web verification fixture",
+      "change": "wait for actual application terminal output; bound only isolated browser cleanup, preserve assertion exit code"
+    },
+    {
+      "area": "Global verification fixture",
+      "change": "await actual sequential Job completion within declared summed command budgets, without lowering product timeouts"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+[
+  {
+    "directory": "T048-qREcYP",
+    "files": [
+      {
+        "path": "server.mjs",
+        "matchesBefore": false,
+        "matchesAfter": true
+      }
+    ],
+    "change": {
+      "schemaVersion": 1,
+      "ref": {
+        "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+        "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+        "stableId": "bf20354a-088c-4626-af88-55d18a5be0bb",
+        "version": 2,
+        "kind": "changeset"
+      },
+      "name": "指定路由组接口变更",
+      "baseRevision": "5",
+      "filePatches": [
+        {
+          "path": "server.mjs",
+          "operation": "update",
+          "baseHash": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+          "content": "import Fastify from 'fastify';\nimport {DatabaseSync} from 'node:sqlite';\nexport function build(filename=':memory:'){\n const app=Fastify(); const db=new DatabaseSync(filename);\n db.exec('CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY,title TEXT NOT NULL)');\n app.get('/api/health',async()=>({ok:true}));\n app.get('/api/items/:id',async request=>db.prepare('SELECT * FROM items WHERE id=?').get(request.params.id)??{missing:true});\n app.get('/api/items/summary',async()=>({count:db.prepare('SELECT count(*) AS n FROM items').get().n}));\n app.post('/api/items',{schema:{body:{type:'object',required:['title'],additionalProperties:false,properties:{title:{type:'string',minLength:2,maxLength:80}}}},preHandler:async(request,reply)=>{if(request.headers['x-test-user']!=='acceptance')return reply.code(403).send({error:'denied'});}},async(request,reply)=>{const title=request.body.title.trim();if(title.length<2)return reply.code(422).send({error:'title too short'});const row=db.prepare('INSERT INTO items(title) VALUES(?)').run(title);return reply.code(201).send({id:Number(row.lastInsertRowid),title,status:'open'});});\n return {app,db};\n}\n"
+        }
+      ],
+      "entityUpdates": [
+        {
+          "before": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+            "version": 2,
+            "kind": "interface"
+          },
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+            "version": 3,
+            "kind": "interface"
+          },
+          "operation": "update"
+        },
+        {
+          "before": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+            "version": 2,
+            "kind": "interface"
+          },
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+            "version": 3,
+            "kind": "interface"
+          },
+          "operation": "update"
+        },
+        {
+          "before": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+            "version": 2,
+            "kind": "interface"
+          },
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+            "version": 3,
+            "kind": "interface"
+          },
+          "operation": "update"
+        },
+        {
+          "before": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+            "version": 1,
+            "kind": "interface"
+          },
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+            "version": 2,
+            "kind": "interface"
+          },
+          "operation": "update"
+        },
+        {
+          "before": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+            "version": 3,
+            "kind": "document"
+          },
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+            "version": 4,
+            "kind": "document"
+          },
+          "operation": "update"
+        },
+        {
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+            "version": 1,
+            "kind": "document"
+          },
+          "operation": "create"
+        },
+        {
+          "after": {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "fd6a3190-0495-4592-8580-e1146e34e911",
+            "version": 1,
+            "kind": "document"
+          },
+          "operation": "create"
+        }
+      ],
+      "impacts": [
+        {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+          "version": 2,
+          "kind": "interface"
+        },
+        {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+          "version": 2,
+          "kind": "interface"
+        },
+        {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+          "version": 2,
+          "kind": "interface"
+        },
+        {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+          "version": 1,
+          "kind": "interface"
+        },
+        {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+          "version": 3,
+          "kind": "document"
+        }
+      ],
+      "validations": [
+        {
+          "name": "project-runtime-validation",
+          "result": "not_run",
+          "reason": "代码修改后需通过项目控制台运行相应测试/构建；差异审核不代表业务验收"
+        },
+        {
+          "name": "schema-and-baseline",
+          "result": "passed",
+          "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+        }
+      ],
+      "externalEffects": [],
+      "recoveryLog": [
+        {
+          "sequence": 1,
+          "timestamp": "2026-10-25T05:51:44.002Z",
+          "action": "snapshot:0582105836e3c0116185fce00972460c6d392e5ce8e4266aa10a536062baa595",
+          "result": "completed"
+        },
+        {
+          "sequence": 2,
+          "timestamp": "2026-10-25T05:51:44.111Z",
+          "action": "apply:intent:5aa87cfed504ade9f9c82f5a0866ed6e0c6554e70f868fd685ce36d10291d219",
+          "result": "unknown"
+        }
+      ],
+      "status": "applying"
+    }
+  }
+]

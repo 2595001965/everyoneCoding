@@ -1,0 +1,138 @@
+{
+  "recordedAt": "2026-10-26T07:27:32.915Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32"
+  },
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-6RU7wQ",
+  "results": [
+    {
+      "name": "root-exit-with-live-descendant-inherited-pipes-0",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "42cf33f4-e936-44d1-a2e8-140d5808ec8c",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "a3772e4c-e636-4a90-907b-1e3ebe15cf55",
+            "projectId": "13aee647-9715-4f9c-8644-9c0dc42f4230"
+          },
+          "correlation": {
+            "requestId": "5a745b11-6fa2-4ba6-978a-53fcf410490e",
+            "jobId": "42cf33f4-e936-44d1-a2e8-140d5808ec8c"
+          },
+          "steps": [
+            {
+              "id": "3086735a-9342-4893-8c17-94f525208207",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require('node:fs');const{spawn}=require('node:child_process');const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:['ignore',process.stdout,process.stderr],windowsHide:true});fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-6RU7wQ\\\\inherited-pipes-0.pid\",String(child.pid));process.stdout.write('最后一片中文🙂无换行',()=>process.exit(0));"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-6RU7wQ",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 7,
+        "createdAt": "2026-10-26T07:27:11.791Z",
+        "updatedAt": "2026-10-26T07:27:17.955Z",
+        "steps": [
+          {
+            "id": "3086735a-9342-4893-8c17-94f525208207",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-26T07:27:11.821Z",
+            "finishedAt": "2026-10-26T07:27:17.944Z",
+            "elapsedMs": 6110,
+            "exitCode": 0
+          }
+        ],
+        "logsTruncated": false
+      },
+      "childPid": 28668,
+      "descendantExited": true
+    },
+    {
+      "name": "root-exit-with-live-descendant-inherited-pipes-7",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "75868e8e-3055-4765-aa86-ae0ed5f0c935",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "15970f5e-5f94-4db9-9a78-37d7838c1aa3",
+            "projectId": "d38913dd-1370-406e-8aad-3019e862e330"
+          },
+          "correlation": {
+            "requestId": "c837fd30-35f7-43a9-8a22-c9908c842d99",
+            "jobId": "75868e8e-3055-4765-aa86-ae0ed5f0c935"
+          },
+          "steps": [
+            {
+              "id": "cb2a7440-cee8-4afa-8378-181c530049ec",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require('node:fs');const{spawn}=require('node:child_process');const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:['ignore',process.stdout,process.stderr],windowsHide:true});fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-6RU7wQ\\\\inherited-pipes-7.pid\",String(child.pid));process.stdout.write('最后一片中文🙂无换行',()=>process.exit(7));"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-6RU7wQ",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "failed",
+        "recovery": "retryable",
+        "attempt": 1,
+        "sequence": 6,
+        "createdAt": "2026-10-26T07:27:18.103Z",
+        "updatedAt": "2026-10-26T07:27:23.935Z",
+        "steps": [
+          {
+            "id": "cb2a7440-cee8-4afa-8378-181c530049ec",
+            "state": "failed",
+            "attempt": 1,
+            "startedAt": "2026-10-26T07:27:18.128Z",
+            "finishedAt": "2026-10-26T07:27:23.935Z",
+            "elapsedMs": 5797,
+            "exitCode": 7,
+            "reason": "Process exited with a nonzero exit code"
+          }
+        ],
+        "error": {
+          "code": "UNAVAILABLE",
+          "message": "Process exited with a nonzero exit code",
+          "retryable": true
+        },
+        "logsTruncated": false
+      },
+      "childPid": 31356,
+      "descendantExited": true
+    },
+    {
+      "name": "heartbeat-guardian-125-not-target-exit",
+      "result": "passed",
+      "diagnostic": {
+        "helperPid": 50440,
+        "helperExitCode": 125,
+        "helperSignal": null,
+        "targetResultObserved": false,
+        "targetExitCode": null,
+        "heartbeatMaxGapMs": 4189,
+        "heartbeatLastWriteAgeMs": 163,
+        "callbackMaxMs": 0,
+        "elapsedMs": 8933
+      },
+      "targetExited": true
+    }
+  ]
+}

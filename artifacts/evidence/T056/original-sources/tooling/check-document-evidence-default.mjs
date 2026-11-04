@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { root, run } from './process.mjs';
+const evidence = resolve(root, 'artifacts/evidence/T017');
+const preserved = ['artifacts/evidence/T017/documents-tests.json', 'artifacts/evidence/T021/design-tests.json', 'artifacts/evidence/T004/runtime-tests.json', 'artifacts/evidence/T006/projects-tests.json'];
+const digest = async path => createHash('sha256').update(await readFile(resolve(root, path))).digest('hex');
+const before = await Promise.all(preserved.map(async path => ({ path, sha256: await digest(path) })));
+const env = { ...process.env }; delete env.EVERYONECODE_TEST_EVIDENCE_DIR;
+const result = await run(process.execPath, ['--test', 'tests/contracts/documents.test.mjs'], { env, echo: false });
+await writeFile(resolve(evidence, 'final-default-evidence.log'), result.output);
+assert.equal(result.exitCode, 0); assert.match(result.output, /tests 9/);
+for (const item of before) assert.equal(await digest(item.path), item.sha256);
+const defaults = JSON.parse(await readFile(resolve(root, 'artifacts/evidence/current/documents/documents-tests.json'), 'utf8'));
+assert.equal(defaults.results.length, 9); assert.ok(defaults.results.every(r => r.result === 'passed'));
+await writeFile(resolve(evidence, 'default-evidence-check.json'), JSON.stringify({ recordedAt: new Date().toISOString(), result: 'passed', command: result.command, nativeExitCode: result.exitCode, defaultDirectory: 'artifacts/evidence/current/documents', documentChecks: defaults.results.length, preservedHashes: before }, null, 2) + '\n');
+console.log('Default document evidence path passed 9 checks and preserved historical/aggregate JSON.');

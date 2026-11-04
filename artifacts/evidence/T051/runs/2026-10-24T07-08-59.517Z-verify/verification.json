@@ -1,0 +1,147 @@
+{
+  "task": "T051",
+  "recordedAt": "2026-10-24T07:23:07.588Z",
+  "evidence": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T051\\runs\\2026-10-24T07-08-59.517Z-verify",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "localResult": "passed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "sourceFrozen": true,
+  "predecessorEvidencePreserved": true,
+  "sourceFiles": 699,
+  "predecessorEvidenceFiles": 19270,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "contracts-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=600000",
+        "tests/runtime/agent-merge.test.mjs",
+        "tests/runtime/orchestrator.test.mjs",
+        "tests/runtime/changesets.test.mjs",
+        "tests/contracts/consistency.test.mjs",
+        "tests/contracts/api-index.test.mjs",
+        "tests/contracts/usage.test.mjs",
+        "tests/contracts/pricing.test.mjs",
+        "tests/contracts/planner.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "git-conflict-consumer",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-name-pattern=real three-way text conflict",
+        "tests/runtime/git-conflicts.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "agent-merge-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/agent-merge-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "orchestrator-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/orchestrator-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "changesets-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/changesets-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "consistency-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/consistency-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "contracts-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/contracts-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "engineering-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/engineering-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "T050-real-provider-concurrency-and-T042-real-AI-merge",
+      "result": "not_run",
+      "reason": "本任务使用明确协议样本生产Agent产物；真实文件/SQLite/Git/Runtime/桌面验证不冒称真实外部模型并发、AI冲突建议或原生三端业务验收。本轮0新外部模型请求"
+    },
+    {
+      "name": "Apple-native-and-complete-model-workflow",
+      "result": "not_run",
+      "reason": "T029/T030/T031/T032/T033/T036/T047/T050：认证macOS/Xcode/iOS运行、选择/备注/改名后重跑/构建签名及故障；T035真实模型完整三端流程、T013/T014完整流/工具/缓存/用量和旧未知费用、T019 Responses不完整流问题仍保持，不用Dart analyzer或Windows代替"
+    },
+    {
+      "name": "other-inherited",
+      "result": "incomplete",
+      "reason": "T041系统Git凭据/外部私库/真实AI建议；真实邮件/Google/GitHub/微信回调（T010契约false）、Android物理ARM64/USB/插件生产签名、Windows安装更新签名/新机器/云CI、五来源真实skill调用、部署运维恢复/支付商业输入、T005/T006/T017旧证据缺口保持。已通过Flutter/Dart、本机x86_64 Android/PostgreSQL/T055渠道事实不改写为缺工具"
+    }
+  ]
+}

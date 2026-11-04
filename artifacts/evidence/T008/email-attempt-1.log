@@ -1,0 +1,20 @@
+▶ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP
+  ✔ strict shared email/password contract preserves tags and rejects injection/roles (2.5007ms)
+  ✔ additive v2 migration preserves v1 account, is concurrent/idempotent and rejects tampering/future (818.6413ms)
+  ✔ registration issues observable local mail without unverified user or password (369.4693ms)
+  ✔ verified registration activates immediately, hashes password, replays fail and login reuses account (513.4259ms)
+  ✔ expiry, wrong purpose, resend and durable per-email rate limits reject stale proofs (290.6462ms)
+  ✔ recovery response cannot enumerate accounts and successful reset revokes every old session (1340.7408ms)
+  ✔ concurrent verification consumes once and creates only one identity (371.2889ms)
+  ✔ credential write failure rolls back account/session/proof and permits explicit retry (497.2815ms)
+  ✔ failed or interrupted delivery remains unknown and is never blindly replayed (47.6442ms)
+  ✔ safe HTTP failures, disabled account, no credential leakage and SMTP requires TLS (361.5995ms)
+✔ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP (13795.7507ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14246.5208

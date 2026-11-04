@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { root } from './process.mjs';
+const dir = resolve(root, 'artifacts/evidence/T020');
+const digest = async path => createHash('sha256').update(await readFile(resolve(root, path))).digest('hex');
+const before = JSON.parse(await readFile(resolve(dir, 'original-tasks.json'), 'utf8')), after = JSON.parse(await readFile(resolve(root, 'docs/coding/tasks.json'), 'utf8'));
+for (const task of before.tasks.filter(t => t.id !== 'T020')) assert.deepEqual(after.tasks.find(t => t.id === task.id), task, task.id);
+assert.deepEqual({ ...before, tasks: [] }, { ...after, tasks: [] });
+const strip = task => { const value = { ...task }; delete value.status; delete value.contractReady; delete value.report; return value; };
+const selected = after.tasks.find(t => t.id === 'T020'); assert.deepEqual(strip(selected), strip(before.tasks.find(t => t.id === 'T020'))); assert.equal(selected.status, 'done'); assert.equal(selected.contractReady, true); assert.equal(selected.report, 'docs/coding/reports/T020.md');
+const sources = JSON.parse(await readFile(resolve(dir, 'original-files.json'), 'utf8')), changed = [];
+for (const source of sources) { assert.equal(await digest('artifacts/evidence/T020/original-sources/' + source.path), source.sha256, 'original backup ' + source.path); if (await digest(source.path) !== source.sha256) changed.push(source.path); }
+const predecessor = JSON.parse(await readFile(resolve(dir, 'predecessor-evidence.json'), 'utf8')); for (const item of predecessor) assert.equal(await digest(item.path), item.sha256, 'predecessor evidence ' + item.path);
+const verification = JSON.parse(await readFile(resolve(dir, 'verification.json'), 'utf8')); assert.equal(verification.localResult, 'passed');
+const final = JSON.parse(await readFile(resolve(dir, 'final-legacy/checks.json'), 'utf8')); assert.equal(final.result, 'passed');
+const artifacts = JSON.parse(await readFile(resolve(dir, 'final-legacy/artifacts.json'), 'utf8')).artifacts;
+for (const item of artifacts) assert.equal(await digest(item.path), item.sha256, 'compiled artifact ' + item.path);
+const core = JSON.parse(await readFile(resolve(dir, 'core-final/checks.json'), 'utf8')); assert.ok(core.checks.every(c => c.exitCode === 0));
+const gates = ['T045', 'T066'].map(id => { const gate = after.tasks.find(t => t.id === id); assert.equal(gate.dependencyPolicy, 'all_done'); const blockedBy = gate.dependencies.map(id => after.tasks.find(t => t.id === id)).filter(t => t.status !== 'done').map(t => ({ id: t.id, status: t.status })); assert.ok(blockedBy.length); return { id, dependencyPolicy: gate.dependencyPolicy, blockedBy, result: 'not_passed' }; });
+const report = await readFile(resolve(root, selected.report), 'utf8'); const links = [...report.matchAll(/\]\((\.\.\/[^)#]+)(?:#[^)]*)?\)/g)].map(m => resolve(root, 'docs/coding/reports', m[1]));
+for (const path of links) await readFile(path);
+const files = (await readdir(resolve(root, 'packages/context/src'))).length;
+await writeFile(resolve(dir, 'handoff.json'), JSON.stringify({ recordedAt: new Date().toISOString(), selected: selected.id, status: selected.status, contractReady: selected.contractReady, unchangedOtherTasks: 66, originalSources: sources.length, unchangedSources: sources.length - changed.length, changedSources: changed, predecessorEvidenceUnchanged: predecessor.length, compiledArtifactsVerified: artifacts.length, coreChecks: core.checks, finalChecks: final.checks, sourceFiles: files, gates, reportLinksVerified: links.length, externalResult: 'incomplete', releaseReady: false }, null, 2));
+console.log(JSON.stringify({ selected: selected.id, changedSources: changed.length, preservedEvidence: predecessor.length, verifiedArtifacts: artifacts.length, releaseReady: false }));

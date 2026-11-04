@@ -1,0 +1,35 @@
+▶ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP
+  ✔ strict shared email/password contract preserves tags and rejects injection/roles (3.1019ms)
+  ✔ additive v2 migration preserves v1 account, is concurrent/idempotent and rejects tampering/future (1066.8396ms)
+  ✔ registration issues observable local mail without unverified user or password (702.4768ms)
+  ✔ verified registration activates immediately, hashes password, replays fail and login reuses account (725.6696ms)
+  ✔ expiry, wrong purpose, resend and durable per-email rate limits reject stale proofs (885.9559ms)
+  ✔ recovery response cannot enumerate accounts and successful reset revokes every old session (1885.2878ms)
+  ✔ concurrent verification consumes once and creates only one identity (624.4541ms)
+  ✔ credential write failure rolls back account/session/proof and permits explicit retry (808.9515ms)
+  ✔ failed or interrupted delivery remains unknown and is never blindly replayed (831.5741ms)
+  ✔ safe HTTP failures, disabled account, no credential leakage and SMTP requires TLS (368.0837ms)
+✔ T008 native PostgreSQL email registration, proofs, recovery, outbox and real HTTP (17538.2343ms)
+✖ T010-B wechat: start/status/cancel/callback/bind/unbind, AppSecret never in client (11477.574ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29633.5868
+
+✖ failing tests:
+
+test at tests\integration\wechat.test.mjs:28:1
+✖ T010-B wechat: start/status/cancel/callback/bind/unbind, AppSecret never in client (11477.574ms)
+  Error: UNAVAILABLE
+      at AccountService.authenticate (file:///F:/code/program/everyonecode/apps/platform-api/dist/accounts/service.js:115:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async WechatAuthService.bindings (file:///F:/code/program/everyonecode/apps/platform-api/dist/modules/auth/providers/wechat/service.js:205:27)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/wechat.test.mjs:69:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'UNAVAILABLE'
+  }

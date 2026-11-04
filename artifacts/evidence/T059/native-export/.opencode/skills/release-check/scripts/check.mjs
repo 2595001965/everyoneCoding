@@ -1,0 +1,1 @@
+throw new Error('T059-SCRIPT-MUST-NOT-EXECUTE');

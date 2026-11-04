@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: source-only copy excludes native caches/local configuration while retaining actual secrets package and example data unchanged
+ok 1 - source-only copy excludes native caches/local configuration while retaining actual secrets package and example data unchanged
+  ---
+  duration_ms: 473.7778
+  type: 'test'
+  ...
+# Subtest: included source junctions, ancestor junctions, destination redirection and overlaps fail before following external content
+ok 2 - included source junctions, ancestor junctions, destination redirection and overlaps fail before following external content
+  ---
+  duration_ms: 30.0628
+  type: 'test'
+  ...
+# Subtest: private key files and credential-bearing npm configuration cannot enter a clean source copy
+ok 3 - private key files and credential-bearing npm configuration cannot enter a clean source copy
+  ---
+  duration_ms: 46.4813
+  type: 'test'
+  ...
+# Subtest: environment is an explicit OS/network/SDK/runtime allowlist and cannot inherit arbitrary credentials or Node injection
+not ok 4 - environment is an explicit OS/network/SDK/runtime allowlist and cannot inherit arbitrary credentials or Node injection
+  ---
+  duration_ms: 35.5194
+  type: 'test'
+  location: 'F:\\code\\program\\everyonecode\\tests\\integration\\clean-source.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(env.PATH.includes('C:\\Node'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/clean-source.test.mjs:45:296)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: clean directories are unique short C-user directories and no existing source file is overwritten
+ok 5 - clean directories are unique short C-user directories and no existing source file is overwritten
+  ---
+  duration_ms: 22.733
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1069.1677

@@ -1,0 +1,220 @@
+{
+  "task": "T028",
+  "recordedAt": "2026-10-20T08:23:38.095Z",
+  "evidence": "artifacts/evidence/T028/runs/2026-10-20T08-17-09.164Z",
+  "localResult": "passed",
+  "nativeResult": "passed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "lint.log"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "typecheck.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "build.log"
+    },
+    {
+      "name": "dart-bridge-compile",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/prepare-dart-bridge.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "dart-bridge-compile.log"
+    },
+    {
+      "name": "contracts-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/runtime/mobile-runtime.test.mjs",
+        "tests/runtime/codegen-flutter.test.mjs",
+        "tests/runtime/source-import.test.mjs",
+        "tests/runtime/jobs.test.mjs",
+        "tests/contracts/core.test.mjs",
+        "tests/contracts/workbench.test.mjs",
+        "tests/contracts/git-redaction.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "contracts-and-consumers.log"
+    },
+    {
+      "name": "real-flutter-bridge",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/verify-android-bridge.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "real-flutter-bridge.log"
+    },
+    {
+      "name": "native-desktop-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/android-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "native-desktop-ui.log"
+    },
+    {
+      "name": "native-android-external",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/verify-android-external.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "native-android-external.log"
+    },
+    {
+      "name": "frozen-source-fingerprint",
+      "result": "passed",
+      "count": 623
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "generated-sample-native-run",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-native-vm.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-debug-apk.json"
+      ]
+    },
+    {
+      "name": "imported-sample-native-run",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-native-vm.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-debug-apk.json"
+      ]
+    },
+    {
+      "name": "desktop-device-selection-to-Dart",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\native-desktop-security.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-selected-source.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-selected-source.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\selection-intercepts-real-submit.json"
+      ]
+    },
+    {
+      "name": "real-form-request-and-backend-result",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-real-request.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-real-request.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\business-durable-ledger.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-transport-failure-completed.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\backend-and-transport-recovery.json"
+      ]
+    },
+    {
+      "name": "device-disconnect-and-reconnect",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\disconnected-environment.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\disconnected-run.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\reconnected-environment.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\emulator-relaunch-plan.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\emulator-relaunch-running.json"
+      ]
+    },
+    {
+      "name": "native-build-failure-and-permission-recovery",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\compile-failure-result.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\compile-recovery-result.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\permission-ui.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\permission-policy-restored.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\permission-recovered-plan.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\android-debug-permission-recovery.json"
+      ]
+    },
+    {
+      "name": "debug-APK-hash-and-install-target",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-debug-apk.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-debug-apk.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-native-vm.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-native-vm.json"
+      ]
+    },
+    {
+      "name": "release-APK-without-debug-bridge",
+      "result": "passed",
+      "evidence": [
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-release-apk.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-release-apk.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\generated-release-device.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\imported-release-device.json",
+        "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T028\\native\\2026-10-20T07-40-44.559Z\\release-inspection-refusal.json"
+      ]
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "T026 final shared consumers (its report remains contractReady=false)"
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "Authenticated macOS/Xcode Runner, iOS simulator/device/build/signing"
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "External email/OAuth/WeChat identities and callbacks"
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "Real OpenAI Chat/Responses and Anthropic endpoints and unfinished external Agent verification"
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "Windows installer/update/signing, new-machine/CI verification"
+    },
+    {
+      "name": "inherited",
+      "result": "not_run",
+      "reason": "Authorized tool import samples, deployment/operations/recovery and commercial payment inputs"
+    }
+  ]
+}

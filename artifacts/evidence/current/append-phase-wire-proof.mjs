@@ -1,0 +1,4 @@
+import{appendFile}from'node:fs/promises';
+const text='\n\n真实相位原流补证：主安全捕获的11:52:50 Responses原SSE已由当前parser离线回放，[回放收据](../../../artifacts/evidence/current/responses-phase-real-wire/2026-10-26T13-22-02-589Z/replay.json)passed。原字节／SHA未改，两个原message的added／done／terminal相位一致；完整raw保留commentary而不是JSON，按原final_answer选出的完整原文可精确解析ok／requestId，实际usage保留。新网络／收费请求为0；这是已发生真实流的解析回放，未冒充新的T038生成／应用／运行闭环，原失败和相位守卫均保持。\n';
+for(const task of ['T013','T016','T020','T035','T038','T039','T040','T048','T064']){if(task==='T013')continue;await appendFile('docs/coding/reports/'+task+'.md',text);}
+await appendFile('docs/architecture/responses-message-phase-v1.md','\n\n2026-10-26真实原流补证：[离线回放](../../artifacts/evidence/current/responses-phase-real-wire/2026-10-26T13-22-02-589Z/replay.json)对原SSE字节与SHA复核不变，正确保留commentary及完整raw、选择原final_answer JSON和实际usage，网络调用0。这不代替新的真实T038完整闭环。\n');

@@ -1,0 +1,156 @@
+{
+  "recordedAt": "2026-10-26T16:14:30.221Z",
+  "reason": "Explicit static fixture import chains and controlled source data; unrelated relocated Windows QA fixture is not consumed by real model checks. All production packages remain fingerprinted. Current scope/required scenarios are still validated on every read.",
+  "checks": [
+    {
+      "check": "agent.tools",
+      "producerCommand": [
+        "tooling/verify-agent-external.mjs"
+      ],
+      "fixtureInputs": [],
+      "removedUnconsumedAppRoot": true,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "memory.extraction",
+      "producerCommand": [
+        "tooling/verify-memory-extraction-external.mjs"
+      ],
+      "fixtureInputs": [],
+      "removedUnconsumedAppRoot": true,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "implementation.model",
+      "producerCommand": [
+        "tooling/verify-implementation-external.mjs",
+        "--strict-external"
+      ],
+      "fixtureInputs": [
+        "implementation.mjs",
+        "planner.mjs",
+        "workflow.mjs"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "debug.model",
+      "producerCommand": [
+        "tooling/verify-debug-external.mjs"
+      ],
+      "fixtureInputs": [
+        "global-debug.mjs",
+        "debug.mjs",
+        "context.mjs",
+        "debug-native.dart"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "api.model",
+      "producerCommand": [
+        "tooling/verify-api-authoring-external.mjs",
+        "--strict-external"
+      ],
+      "fixtureInputs": [
+        "api-authoring.mjs"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "agents.real",
+      "producerCommand": [
+        "tooling/verify-agents-external.mjs"
+      ],
+      "fixtureInputs": [
+        "orchestrator.mjs",
+        "pricing.mjs",
+        "planner.mjs",
+        "workflow.mjs"
+      ],
+      "removedUnconsumedAppRoot": true,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "imports.opencode",
+      "producerCommand": [
+        "tooling/verify-import-source-external.mjs",
+        "--source=opencode"
+      ],
+      "fixtureInputs": [
+        "importers.mjs",
+        "importers"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "imports.codex",
+      "producerCommand": [
+        "tooling/verify-import-source-external.mjs",
+        "--source=codex"
+      ],
+      "fixtureInputs": [
+        "importers.mjs",
+        "importers"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "imports.claude-code",
+      "producerCommand": [
+        "tooling/verify-import-source-external.mjs",
+        "--source=claude-code"
+      ],
+      "fixtureInputs": [
+        "importers.mjs",
+        "importers"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "imports.workbuddy",
+      "producerCommand": [
+        "tooling/verify-import-source-external.mjs",
+        "--source=workbuddy"
+      ],
+      "fixtureInputs": [
+        "importers.mjs",
+        "importers"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "imports.deepseek-harness",
+      "producerCommand": [
+        "tooling/verify-import-source-external.mjs",
+        "--source=deepseek-harness"
+      ],
+      "fixtureInputs": [
+        "importers.mjs",
+        "importers"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    },
+    {
+      "check": "skills.real",
+      "producerCommand": [
+        "tooling/verify-skills-external.mjs",
+        "--strict-external"
+      ],
+      "fixtureInputs": [
+        "agent.mjs",
+        "skills.mjs"
+      ],
+      "removedUnconsumedAppRoot": false,
+      "productionPackagesRetained": true
+    }
+  ]
+}

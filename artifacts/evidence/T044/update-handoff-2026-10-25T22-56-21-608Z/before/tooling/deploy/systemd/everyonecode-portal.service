@@ -1,0 +1,20 @@
+[Unit]
+Description=EveryoneCode built portal and local API proxy
+After=network-online.target everyonecode-api.service
+
+[Service]
+Type=simple
+User=everyonecode
+WorkingDirectory=/opt/everyonecode/current
+ExecStart=/opt/node-v24.21.0/bin/node tooling/deploy/portal-server.mjs --profile /etc/everyonecode/deployment.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

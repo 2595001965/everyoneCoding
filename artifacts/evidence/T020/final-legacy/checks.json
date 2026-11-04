@@ -1,0 +1,73 @@
+{
+  "recordedAt": "2026-10-13T09:21:36.109Z",
+  "checks": [
+    {
+      "name": "lint",
+      "args": [
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "typecheck",
+      "args": [
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "build",
+      "args": [
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "context-and-prerequisite-tests",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/context.test.mjs",
+        "tests/runtime/context-agent.test.mjs",
+        "tests/runtime/agent.test.mjs",
+        "tests/contracts/documents.test.mjs",
+        "tests/contracts/memory.test.mjs",
+        "tests/contracts/memory-extraction.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "context-ui",
+      "args": [
+        "tests/e2e/context-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "agent-ui",
+      "args": [
+        "tests/e2e/agent-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "memory-extraction-ui",
+      "args": [
+        "tests/e2e/memory-extraction-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "releaseReady": false
+}

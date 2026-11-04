@@ -1,0 +1,66 @@
+# Include in nginx http {}. Replace domains/certificates and run nginx -t.
+# No URL, query, authorization, cookies, response body or forwarded headers in access logs.
+log_format everyonecode_safe '$time_iso8601 $request_method $status $request_time';
+server {
+  listen 443 ssl;
+  server_name portal.example.invalid;
+  ssl_certificate /etc/everyonecode/tls/portal-fullchain.pem;
+  ssl_certificate_key /etc/everyonecode/tls/portal-key.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  access_log /var/log/nginx/everyonecode-portal.log everyonecode_safe;
+  error_log /var/log/nginx/everyonecode-errors.log crit;
+  client_max_body_size 2m;
+  location = /operations { allow 127.0.0.1; allow ::1; deny all; proxy_pass http://127.0.0.1:5174; }
+  location / {
+    proxy_pass http://127.0.0.1:5174;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For "";
+    proxy_buffering off;
+    proxy_request_buffering off;
+    proxy_read_timeout 310s;
+    proxy_next_upstream off;
+  }
+}
+server {
+  listen 443 ssl;
+  server_name api.example.invalid;
+  ssl_certificate /etc/everyonecode/tls/api-fullchain.pem;
+  ssl_certificate_key /etc/everyonecode/tls/api-key.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  access_log /var/log/nginx/everyonecode-api.log everyonecode_safe;
+  error_log /var/log/nginx/everyonecode-errors.log crit;
+  client_max_body_size 2m;
+  location / {
+    proxy_pass http://127.0.0.1:4310;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For "";
+    proxy_buffering off;
+    proxy_request_buffering off;
+    proxy_read_timeout 310s;
+    proxy_next_upstream off;
+  }
+}
+# Install this server block on the Apple host (or a private authenticated tunnel).
+server {
+  listen 443 ssl;
+  server_name runner.example.invalid;
+  ssl_certificate /etc/everyonecode/tls/runner-fullchain.pem;
+  ssl_certificate_key /etc/everyonecode/tls/runner-key.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  access_log /var/log/nginx/everyonecode-runner.log everyonecode_safe;
+  error_log /var/log/nginx/everyonecode-errors.log crit;
+  client_max_body_size 48m;
+  location / {
+    proxy_pass http://127.0.0.1:4321;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_request_buffering off;
+    proxy_read_timeout 310s;
+    proxy_next_upstream off;
+  }
+}

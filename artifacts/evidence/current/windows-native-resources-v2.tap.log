@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: relocated production dependencies execute native jobs and Dart generation without development SDK or node_modules
+not ok 1 - relocated production dependencies execute native jobs and Dart generation without development SDK or node_modules
+  ---
+  duration_ms: 46414.3476
+  type: 'test'
+  location: 'F:\\code\\program\\everyonecode\\tests\\integration\\windows-native-resources.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/fs/promises:1345
+      return new FileHandle(await PromisePrototypeThen(
+                            ^
+    
+    Error: ENOENT: no such file or directory, open 'C:\Users\hdl\EveryoneCode-resource-acceptance\relocated-kPRbJk\resources\app\node_modules\templates\flutter-app\ios\Flutter\ephemeral\.swift_pm.lock'
+        at async open (node:internal/fs/promises:1345:25)
+        at async readFile (node:internal/fs/promises:1996:14)
+        at async generateFlutter (file:///C:/Users/hdl/EveryoneCode-resource-acceptance/relocated-kPRbJk/resources/app/node_modules/@everyonecode/codegen-flutter/dist/index.js:119:24)
+        at async file:///C:/Users/hdl/EveryoneCode-resource-acceptance/relocated-kPRbJk/resources/app/resource-acceptance.mjs:33:19 {
+      errno: -4058,
+      code: 'ENOENT',
+      syscall: 'open',
+      path: 'C:\\Users\\hdl\\EveryoneCode-resource-acceptance\\relocated-kPRbJk\\resources\\app\\node_modules\\templates\\flutter-app\\ios\\Flutter\\ephemeral\\.swift_pm.lock'
+    }
+    
+    Node.js v24.21.0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    async open (node:internal/fs/promises:1345:25)
+    async readFile (node:internal/fs/promises:1996:14)
+    async generateFlutter (file:///C:/Users/hdl/EveryoneCode-resource-acceptance/relocated-kPRbJk/resources/app/node_modules/@everyonecode/codegen-flutter/dist/index.js:119:24)
+    async file:///C:/Users/hdl/EveryoneCode-resource-acceptance/relocated-kPRbJk/resources/app/resource-acceptance.mjs:33:19 {
+    TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/windows-native-resources.test.mjs:21:86)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46729.4562

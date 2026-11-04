@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F1EADD'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23B3623A'/%3E%3C/svg%3E" />
+<title>Pelican · 鹈鹕 — Field Notes No.07</title>
+<style>
+  :root {
+    --paper: #F1EADD;
+    --ink: #22343B;
+    --ink-soft: #4E5A5B;
+    --muted: #8A8B7E;
+    --accent: #B3623A;
+    --line: rgba(36, 52, 58, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(18px, 4vw, 54px) clamp(18px, 4vw, 48px);
+    font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(900px 640px at 82% 4%, rgba(255, 251, 240, 0.92), transparent 68%),
+      radial-gradient(760px 560px at 4% 98%, rgba(213, 203, 184, 0.5), transparent 70%);
+  }
+
+  .page { width: min(1180px, 100%); }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 14px;
+    margin-bottom: clamp(28px, 4.5vw, 56px);
+    border-bottom: 1px solid var(--line);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #6A726F;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(179, 98, 58, 0.14);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: center;
+  }
+
+  .kicker {
+    margin: 0 0 16px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(64px, 8.4vw, 112px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .dot { color: var(--accent); }
+
+  .cn {
+    margin: 16px 0 0;
+    font-family: "Songti SC", SimSun, "Noto Serif SC", Georgia, serif;
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 500;
+    letter-spacing: 0.38em;
+    color: var(--ink);
+  }
+
+  .latin {
+    margin: 10px 0 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    color: #83837A;
+  }
+
+  .lede {
+    max-width: 33ch;
+    margin: 26px 0 30px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .facts { max-width: 430px; margin: 0; padding: 0; }
+
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts div:first-child { border-top: 1px solid var(--line); }
+
+  .facts dt {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: #33464B;
+    white-space: nowrap;
+  }
+
+  .note {
+    margin: 24px 0 0;
+    max-width: 38ch;
+    font-size: 11px;
+    line-height: 1.75;
+    letter-spacing: 0.04em;
+    color: #97957F;
+  }
+
+  .art { margin: 0; min-width: 0; }
+
+  .frame {
+    padding: 12px;
+    border: 1px solid rgba(90, 78, 58, 0.14);
+    border-radius: 24px;
+    background: linear-gradient(150deg, #FFFDF7, #F5EEE0);
+    box-shadow:
+      0 2px 0 rgba(255, 255, 255, 0.9) inset,
+      0 30px 60px -34px rgba(36, 44, 38, 0.55),
+      0 4px 14px rgba(36, 44, 38, 0.08);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.6s ease;
+  }
+
+  .art:hover .frame {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 0 rgba(255, 255, 255, 0.9) inset,
+      0 38px 70px -34px rgba(36, 44, 38, 0.6),
+      0 6px 18px rgba(36, 44, 38, 0.09);
+  }
+
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    background: #A9CFCB;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 14px 6px 0;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #6C736D;
+  }
+
+  figcaption .dim { color: #A09C8B; }
+
+  /* ---------- scene animation ---------- */
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes blink {
+    0%, 90%, 100% { transform: scaleY(0); }
+    93%, 96% { transform: scaleY(1); }
+  }
+
+  @keyframes pouch-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.018) translateY(1px); }
+  }
+
+  @keyframes swell {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-9px, 1px); }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.22; }
+    50% { opacity: 0.68; }
+  }
+
+  @keyframes drift-a {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(16px); }
+  }
+
+  @keyframes drift-b {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-13px); }
+  }
+
+  @keyframes sun-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+
+  @keyframes fish-fade {
+    0%, 6% { opacity: 0; }
+    14%, 66% { opacity: 1; }
+    78%, 100% { opacity: 0; }
+  }
+
+  @keyframes flock-move {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-18px, -6px); }
+  }
+
+  .pelican-body { animation: bob 5.6s ease-in-out infinite; }
+
+  .eyelid {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 6.2s infinite;
+  }
+
+  .pouch {
+    transform-box: view-box;
+    transform-origin: 322px 198px;
+    animation: pouch-breathe 6.8s ease-in-out infinite;
+  }
+
+  .swell { animation: swell 13s ease-in-out infinite; }
+
+  .glint { animation: shimmer 4.5s ease-in-out infinite; }
+  .glint:nth-child(2n) { animation-delay: -1.2s; }
+  .glint:nth-child(3n) { animation-delay: -2.4s; }
+
+  .cloud-a { animation: drift-a 26s ease-in-out infinite; }
+  .cloud-b { animation: drift-b 34s ease-in-out infinite; }
+  .cloud-c { animation: drift-a 44s ease-in-out infinite reverse; }
+
+  .sun-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sun-pulse 9s ease-in-out infinite;
+  }
+
+  .fish-jump {
+    opacity: 0;
+    animation: fish-fade 7s 1.5s infinite both;
+  }
+
+  .flock { animation: flock-move 18s ease-in-out infinite alternate; }
+
+  @media (max-width: 880px) {
+    body { align-items: flex-start; }
+    .layout { grid-template-columns: 1fr; gap: 38px; }
+    .lede { max-width: 46ch; }
+    h1 { font-size: clamp(64px, 15vw, 100px); }
+    .art { order: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pelican-body, .eyelid, .pouch, .swell, .glint,
+    .cloud-a, .cloud-b, .cloud-c, .sun-glow, .fish-jump, .flock {
+      animation: none !important;
+    }
+    .fish-jump { opacity: 0; }
+    .eyelid { transform: scaleY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Field Notes</div>
+    <div>Aves · No. 07</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="kicker">Pelecaniformes / 鹈形目</p>
+      <h1>Pelican<span class="dot">.</span></h1>
+      <p class="cn">鹈鹕</p>
+      <p class="latin">Pelecanus onocrotalus</p>
+      <p class="lede">一张比头还长的嘴，一只盛得下整片湖水的喉囊。鹈鹕把所有夸张，都长在了脸上。</p>
+
+      <dl class="facts">
+        <div><dt>Family</dt><dd>鹈鹕科 Pelecanidae</dd></div>
+        <div><dt>Wingspan</dt><dd>2.3 – 3.6 m</dd></div>
+        <div><dt>Pouch</dt><dd>约 13 升</dd></div>
+        <div><dt>Range</dt><dd>东南欧 · 非洲 · 南亚</dd></div>
+      </dl>
+
+      <p class="note">手写 SVG 插画 · 呼吸、眨眼、潮汐与一条跃出水面的鱼，全部由 CSS / SMIL 驱动。</p>
+    </section>
+
+    <figure class="art">
+      <div class="frame">
+        <svg class="scene" viewBox="0 0 900 620" role="img" aria-labelledby="sceneTitle sceneDesc">
+          <title id="sceneTitle">落日海面上，一只站在木桩上的鹈鹕</title>
+          <desc id="sceneDesc">米白色羽毛的鹈鹕侧身站立，橙黄色的长嘴下挂着饱满的喉囊，喉囊里有一条小鱼的剪影。背景是渐变的晚霞、落日、远山和波光粼粼的海面。</desc>
+
+          <defs>
+            <clipPath id="sceneClip">
+              <rect x="0" y="0" width="900" height="620" rx="15" />
+            </clipPath>
+
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9FC7C6" />
+              <stop offset="38%" stop-color="#C9DCD0" />
+              <stop offset="66%" stop-color="#EBDCBE" />
+              <stop offset="88%" stop-color="#F3C9A2" />
+              <stop offset="100%" stop-color="#EFB68C" />
+            </linearGradient>
+
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5B989A" />
+              <stop offset="34%" stop-color="#3E7F88" />
+              <stop offset="100%" stop-color="#1B4D5B" />
+            </linearGradient>
+
+            <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#FFE3A9" stop-opacity="0.9" />
+              <stop offset="45%" stop-color="#FFD193" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#FFC98F" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="sunCore" cx="0.42" cy="0.38" r="0.66">
+              <stop offset="0%" stop-color="#FFF7DA" />
+              <stop offset="58%" stop-color="#FFE3A4" />
+              <stop offset="100%" stop-color="#FFC982" />
+            </radialGradient>
+
+            <radialGradient id="waterGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#FFD9A5" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#FFD9A5" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="plumage" x1="0" y1="0" x2="0.25" y2="1">
+              <stop offset="0%" stop-color="#FFFBF2" />
+              <stop offset="58%" stop-color="#FAF0DE" />
+              <stop offset="100%" stop-color="#EEDCC2" />
+            </linearGradient>
+
+            <linearGradient id="wingGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#F8EBD8" />
+              <stop offset="100%" stop-color="#E2CCAE" />
+            </linearGradient>
+
+            <linearGradient id="pouchGrad" x1="0.2" y1="0" x2="0.55" y2="1">
+              <stop offset="0%" stop-color="#FFCE8B" />
+              <stop offset="55%" stop-color="#F5A469" />
+              <stop offset="100%" stop-color="#DE7A4D" />
+            </linearGradient>
+
+            <linearGradient id="beakGrad" x1="0" y1="0" x2="0.15" y2="1">
+              <stop offset="0%" stop-color="#F9B773" />
+              <stop offset="100%" stop-color="#E8874B" />
+            </linearGradient>
+
+            <linearGradient id="postGrad" x1="0" y1="0" x2="1" y2="0.15">
+              <stop offset="0%" stop-color="#6A4331" />
+              <stop offset="55%" stop-color="#89583F" />
+              <stop offset="100%" stop-color="#A87352" />
+            </linearGradient>
+
+            <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.72">
+              <stop offset="55%" stop-color="#233B36" stop-opacity="0" />
+              <stop offset="100%" stop-color="#233B36" stop-opacity="0.22" />
+            </radialGradient>
+
+            <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+              <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#5A3722" flood-opacity="0.16" />
+            </filter>
+          </defs>
+
+          <g clip-path="url(#sceneClip)">
+            <!-- sky -->
+            <rect x="0" y="0" width="900" height="400" fill="url(#sky)" />
+
+            <!-- sun -->
+            <circle class="sun-glow" cx="700" cy="330" r="178" fill="url(#sunGlow)" />
+            <circle cx="700" cy="330" r="58" fill="url(#sunCore)" />
+
+            <!-- clouds -->
+            <g class="cloud-a" fill="#FFF9EC" opacity="0.5">
+              <ellipse cx="165" cy="120" rx="74" ry="17" />
+              <ellipse cx="205" cy="106" rx="46" ry="14" />
+              <ellipse cx="120" cy="132" rx="58" ry="11" />
+            </g>
+            <g class="cloud-b" fill="#FFF2DE" opacity="0.4">
+              <ellipse cx="560" cy="70" rx="90" ry="15" />
+              <ellipse cx="612" cy="58" rx="50" ry="11" />
+              <ellipse cx="500" cy="80" rx="44" ry="9" />
+            </g>
+            <g class="cloud-c" fill="#F3C3A2" opacity="0.35">
+              <ellipse cx="690" cy="288" rx="122" ry="9" />
+              <ellipse cx="762" cy="302" rx="68" ry="7" />
+            </g>
+
+            <!-- distant birds -->
+            <g class="flock" stroke="#4F6E68" stroke-width="2.2" fill="none" opacity="0.5" stroke-linecap="round">
+              <path d="M 760 180 q 7 -6 14 0 q 7 -6 14 0" />
+              <path d="M 800 205 q 5 -5 10 0 q 5 -5 10 0" />
+              <path d="M 730 210 q 4 -4 8 0 q 4 -4 8 0" />
+            </g>
+
+            <!-- distant land -->
+            <path d="M -20 402 C 40 386, 74 372, 116 376 C 150 379, 172 392, 210 394 C 240 396, 262 400, 290 402 Z" fill="#6E9A8F" opacity="0.55" />
+            <path d="M -20 404 C 28 396, 60 390, 96 394 C 132 398, 150 403, 180 404 Z" fill="#4E7F78" opacity="0.45" />
+            <path d="M 800 404 C 828 396, 852 394, 880 400 C 890 401, 898 402, 910 404 Z" fill="#6E9A8F" opacity="0.4" />
+
+            <!-- sea -->
+            <rect x="0" y="400" width="900" height="220" fill="url(#sea)" />
+            <rect x="0" y="399" width="900" height="2" fill="#2F6B72" opacity="0.35" />
+            <ellipse cx="700" cy="438" rx="158" ry="28" fill="url(#waterGlow)" />
+
+            <!-- sun glints -->
+            <g fill="#FFDCA8">
+              <ellipse class="glint" cx="702" cy="412" rx="24" ry="2.2" />
+              <ellipse class="glint" cx="694" cy="424" rx="32" ry="2.4" />
+              <ellipse class="glint" cx="706" cy="438" rx="44" ry="2.6" />
+              <ellipse class="glint" cx="692" cy="454" rx="54" ry="2.8" />
+              <ellipse class="glint" cx="710" cy="472" rx="38" ry="2.3" />
+              <ellipse class="glint" cx="700" cy="490" rx="62" ry="2.6" />
+              <ellipse class="glint" cx="686" cy="510" rx="30" ry="2" />
+              <ellipse class="glint" cx="712" cy="528" rx="46" ry="2.4" />
+            </g>
+
+            <!-- swells -->
+            <g class="swell" stroke="#CFE7DC" fill="none" stroke-linecap="round">
+              <path d="M -40 438 C 60 430, 140 446, 240 438 S 440 430, 540 440 S 740 448, 840 438 S 940 432, 960 436" stroke-width="2" opacity="0.32" />
+              <path d="M -60 462 C 40 456, 120 470, 220 462 S 420 452, 520 464 S 720 472, 820 462 S 920 456, 960 460" stroke-width="2.4" opacity="0.26" />
+              <path d="M -40 492 C 60 484, 150 500, 250 492 S 450 482, 550 494 S 750 502, 850 492 S 950 486, 980 490" stroke-width="2.6" opacity="0.2" />
+              <path d="M -60 528 C 50 520, 140 538, 240 528 S 440 518, 540 530 S 740 540, 840 528 S 950 522, 980 526" stroke-width="3" opacity="0.16" />
+              <path d="M -40 566 C 60 558, 160 576, 260 566 S 460 556, 560 568 S 760 578, 860 566 S 960 560, 1000 564" stroke-width="3.4" opacity="0.13" />
+              <path d="M -40 602 C 60 594, 160 612, 260 602 S 460 592, 560 604 S 760 614, 860 602 S 960 596, 1000 600" stroke-width="3.8" opacity="0.1" />
+            </g>
+
+            <!-- post -->
+            <path d="M 406 412 L 472 412 L 480 566 C 452 575, 414 575, 388 566 Z" fill="url(#postGrad)" stroke="#52321F" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round" />
+            <g stroke="#4E2F1F" stroke-opacity="0.26" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M 417 426 C 421 472, 419 522, 413 558" />
+              <path d="M 439 422 C 445 470, 447 520, 451 562" />
+              <path d="M 459 426 C 463 472, 467 522, 471 554" />
+            </g>
+            <g stroke="#C8946B" stroke-opacity="0.3" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <path d="M 429 426 C 431 474, 429 524, 425 560" />
+              <path d="M 449 424 C 453 470, 455 518, 459 558" />
+            </g>
+            <ellipse cx="438" cy="412" rx="33" ry="9" fill="#B27F5D" stroke="#52321F" stroke-opacity="0.28" stroke-width="1.6" />
+            <ellipse cx="438" cy="414" rx="46" ry="6.5" fill="#2F1D12" opacity="0.28" />
+
+            <!-- post base foam -->
+            <ellipse cx="435" cy="566" rx="68" ry="12" fill="#CFE9DE" opacity="0.35" />
+            <path d="M 372 562 C 400 570, 468 572, 502 559" stroke="#E8F6EE" stroke-width="3" opacity="0.45" fill="none" stroke-linecap="round" />
+            <ellipse cx="435" cy="573" rx="44" ry="6" fill="#173F4A" opacity="0.22" />
+
+            <!-- pelican -->
+            <g class="pelican" filter="url(#softDrop)">
+              <!-- legs & feet -->
+              <g>
+                <path d="M 424 382 L 421 411" stroke="#D98D54" stroke-width="9" stroke-linecap="round" />
+                <path d="M 456 382 L 453 411" stroke="#D98D54" stroke-width="9" stroke-linecap="round" />
+                <path d="M 421 411 C 412 410, 403 413, 398 417 C 407 419, 416 418, 424 415 Z" fill="#CE7F49" />
+                <path d="M 453 411 C 444 410, 435 413, 430 417 C 439 419, 448 418, 456 415 Z" fill="#CE7F49" />
+                <g stroke="#A9613A" stroke-width="1.4" opacity="0.45" fill="none" stroke-linecap="round">
+                  <path d="M 421 412 L 406 418" />
+                  <path d="M 421 412 L 413 419" />
+                  <path d="M 453 412 L 438 418" />
+                  <path d="M 453 412 L 445 419" />
+                </g>
+              </g>
+
+              <g class="pelican-body">
+                <!-- tail -->
+                <path d="M 500 296 C 528 282, 562 280, 590 292 C 580 302, 570 314, 564 330 C 544 338, 518 332, 504 320 Z" fill="#EFDFC6" stroke="#8C5F44" stroke-opacity="0.42" stroke-width="2.4" stroke-linejoin="round" />
+                <g stroke="#D3B994" stroke-width="2" fill="none" opacity="0.85" stroke-linecap="round">
+                  <path d="M 540 290 C 546 302, 544 316, 538 328" />
+                  <path d="M 558 290 C 562 302, 560 314, 556 324" />
+                  <path d="M 574 292 C 576 302, 574 310, 572 318" />
+                </g>
+
+                <!-- neck (base hidden by body) -->
+                <path d="M 366 284 C 342 256, 330 228, 328 202 C 327 184, 340 172, 356 172 C 374 172, 386 185, 386 202 C 387 228, 406 252, 432 278 Z" fill="url(#plumage)" stroke="#8C5F44" stroke-opacity="0.44" stroke-width="2.4" stroke-linejoin="round" />
+
+                <!-- body -->
+                <path d="M 398 262 C 356 252, 320 274, 314 312 C 308 352, 336 386, 386 392 C 442 399, 496 378, 518 344 C 540 308, 520 272, 478 262 C 452 255, 420 256, 398 262 Z" fill="url(#plumage)" stroke="#8C5F44" stroke-opacity="0.44" stroke-width="2.4" stroke-linejoin="round" />
+
+                <!-- belly shading + breast feathers -->
+                <path d="M 330 330 C 336 362, 360 382, 394 388 C 368 380, 348 356, 342 326 Z" fill="#EBD6B9" opacity="0.55" />
+                <g stroke="#DCC4A4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8">
+                  <path d="M 344 310 C 356 316, 364 326, 366 338" />
+                  <path d="M 336 330 C 348 336, 356 346, 358 358" />
+                  <path d="M 352 352 C 362 356, 370 364, 372 374" />
+                </g>
+
+                <!-- wing -->
+                <path d="M 404 280 C 438 268, 486 276, 514 296 C 532 310, 532 332, 514 344 C 494 358, 452 360, 422 348 C 400 338, 388 314, 392 296 Z" fill="url(#wingGrad)" stroke="#8C5F44" stroke-opacity="0.44" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M 408 290 C 436 292, 468 302, 488 318" stroke="#D6B995" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round" />
+                <g stroke="#C9AA85" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9">
+                  <path d="M 502 302 C 510 316, 510 332, 500 344" />
+                  <path d="M 484 303 C 494 318, 494 336, 484 348" />
+                  <path d="M 468 303 C 478 318, 478 338, 468 353" />
+                  <path d="M 446 306 C 454 320, 454 338, 446 352" />
+                </g>
+
+                <!-- head -->
+                <ellipse cx="354" cy="190" rx="42" ry="37" transform="rotate(-6 354 190)" fill="url(#plumage)" stroke="#8C5F44" stroke-opacity="0.44" stroke-width="2.4" />
+
+                <!-- eye -->
+                <circle cx="336" cy="176" r="8.5" fill="#FFFDF7" opacity="0.75" />
+                <circle cx="336" cy="176" r="5.3" fill="#2D2A24" />
+                <circle cx="334.4" cy="174.2" r="1.6" fill="#FFFDF7" />
+                <ellipse class="eyelid" cx="336" cy="176" rx="8.8" ry="8.8" fill="#FBF1DF" />
+
+                <!-- pouch -->
+                <g class="pouch">
+                  <path d="M 326 198 C 300 240, 262 280, 226 284 C 198 287, 176 256, 158 216 C 196 210, 244 204, 288 200 C 302 199, 314 198, 326 198 Z" fill="url(#pouchGrad)" />
+                  <path d="M 326 198 C 300 240, 262 280, 226 284 C 198 287, 176 256, 158 216" fill="none" stroke="#9C5A38" stroke-opacity="0.42" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M 316 206 C 288 240, 252 264, 214 266" stroke="#B96A45" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <path d="M 320 204 C 300 230, 276 250, 246 260" stroke="#FFE0B4" stroke-opacity="0.45" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <g opacity="0.3" transform="translate(252 250) rotate(-10)">
+                    <path d="M -20 0 C -10 -11, 9 -12, 20 0 C 9 11, -10 10, -20 0 Z" fill="#8F4327" />
+                    <path d="M 18 0 L 30 -8 L 28 0 L 30 8 Z" fill="#8F4327" />
+                  </g>
+                </g>
+
+                <!-- upper beak -->
+                <path d="M 326 177 C 272 180, 214 189, 168 199 C 152 202, 143 208, 149 215 C 152 219, 159 219, 166 216 C 214 207, 274 200, 326 198 Z" fill="url(#beakGrad)" />
+                <path d="M 326 177 C 272 180, 214 189, 168 199 C 152 202, 143 208, 149 215 C 152 219, 159 219, 166 216 C 214 207, 274 200, 326 198" fill="none" stroke="#A9613A" stroke-opacity="0.48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 316 184 C 262 187, 210 196, 168 205" stroke="#B96A45" stroke-opacity="0.38" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <path d="M 318 181 C 266 184, 214 193, 174 202" stroke="#FFDDAE" stroke-opacity="0.55" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <path d="M 166 199 C 152 202, 143 208, 149 215 C 152 219, 159 219, 166 216 C 161 212, 161 204, 166 199 Z" fill="#D27B44" opacity="0.85" />
+              </g>
+            </g>
+
+            <!-- jumping fish -->
+            <g class="fish-jump">
+              <animateMotion dur="7s" begin="1.5s" repeatCount="indefinite" rotate="auto"
+                path="M 600 548 Q 644 480 690 548" />
+              <g>
+                <path d="M 0 0 C 6 -7, 18 -8, 26 0 C 18 8, 6 7, 0 0 Z" fill="#F2B36B" stroke="#C97A45" stroke-width="1.4" />
+                <path d="M 0 0 L -10 -7 L -8 0 L -10 7 Z" fill="#F2B36B" stroke="#C97A45" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="20" cy="-2" r="1.4" fill="#2D2A24" />
+              </g>
+            </g>
+            <ellipse cx="600" cy="548" rx="10" ry="2.4" fill="none" stroke="#DDF0E6" stroke-width="1.6" opacity="0.35" />
+            <ellipse cx="690" cy="548" rx="10" ry="2.4" fill="none" stroke="#DDF0E6" stroke-width="1.6" opacity="0.35" />
+
+            <!-- foreground reeds -->
+            <g fill="#19464B" stroke="#19464B" stroke-linecap="round">
+              <path d="M 34 620 C 42 566, 46 522, 40 488" stroke-width="3" fill="none" />
+              <ellipse cx="40" cy="481" rx="5.5" ry="18" transform="rotate(-7 40 481)" stroke="none" />
+              <path d="M 60 620 C 66 576, 72 540, 74 512" stroke-width="2.6" fill="none" />
+              <ellipse cx="75" cy="505" rx="4.5" ry="15" transform="rotate(4 75 505)" stroke="none" />
+              <path d="M 18 620 C 22 580, 24 548, 22 522" stroke-width="2.4" fill="none" />
+              <ellipse cx="22" cy="516" rx="4" ry="13" transform="rotate(-4 22 516)" stroke="none" />
+              <path d="M 92 620 C 82 584, 70 560, 54 542" stroke-width="2.4" fill="none" />
+              <path d="M 104 620 C 100 592, 92 570, 80 552" stroke-width="2" fill="none" />
+            </g>
+
+            <!-- foreground rock -->
+            <g opacity="0.9">
+              <path d="M 806 620 C 814 596, 834 582, 856 586 C 878 590, 894 606, 900 620 Z" fill="#123B42" />
+              <path d="M 858 588 C 866 578, 876 572, 884 574" stroke="#123B42" stroke-width="2.4" fill="none" stroke-linecap="round" />
+              <path d="M 846 592 C 850 580, 856 572, 864 568" stroke="#123B42" stroke-width="2" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- vignette -->
+            <rect x="0" y="0" width="900" height="620" fill="url(#vignette)" />
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        <span>《鹈鹕与落日》</span>
+        <span class="dim">900 × 620 · 100% SVG</span>
+      </figcaption>
+    </figure>
+  </main>
+</div>
+</body>
+</html>

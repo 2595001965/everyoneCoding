@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-10-27T06:38:24.446Z",
+  "task": "T041",
+  "status": "implemented",
+  "contractReady": true,
+  "productVersion": "0.1.0",
+  "results": [
+    {
+      "command": "node tooling/workspace.mjs lint",
+      "exitCode": 0,
+      "log": "final-lint.log"
+    },
+    {
+      "command": "node tooling/workspace.mjs typecheck",
+      "exitCode": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "command": "node tooling/workspace.mjs build",
+      "exitCode": 0,
+      "log": "final-build.log"
+    },
+    {
+      "command": "node --test --test-reporter=tap --test-concurrency=1 tests/runtime/git-renames.test.mjs tests/runtime/git.test.mjs tests/contracts/git-source-lease.test.mjs tests/contracts/git-redaction.test.mjs",
+      "exitCode": 0,
+      "tests": 11,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "final-git-tests.log"
+    },
+    {
+      "command": "node --test --test-reporter=tap --test-name-pattern='credentials/caches excluded|real Git bundle is inert' tests/runtime/project-transfer.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "export-credentials-test.log"
+    },
+    {
+      "command": "pnpm exec eslint tests/e2e/git-smoke.mjs",
+      "exitCode": 0,
+      "log": "ui-final-lint.log"
+    },
+    {
+      "command": "node tooling/verify-task.mjs T041 --check=T041.ui --strict-external",
+      "exitCode": 2,
+      "uiExitCode": 0,
+      "uiChecks": 7,
+      "uiReceipt": "artifacts/evidence/windows-web-android-v1/runs/2026-10-27T06-20-15-856Z-T041.ui/receipt.json",
+      "log": "task-ui-final.log"
+    }
+  ],
+  "currentScope": {
+    "result": "not_run",
+    "openChecks": [
+      "engineering.lint",
+      "engineering.typecheck",
+      "engineering.build",
+      "engineering.test",
+      "git.remote"
+    ]
+  },
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "fullEngineeringTest": "not_run",
+  "allDoneAggregateTasks": "not_selected_or_run",
+  "initialExploratoryFailuresRetained": true
+}

@@ -1,0 +1,3005 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "1.0",
+  "createdAt": "2026-10-11",
+  "repositoryRoot": "F:/code/program/everyonecode",
+  "source": {
+    "path": "docs/软件需求文档.md",
+    "version": "V1.1",
+    "sha256": "672AA39151FDD34789FEC44A430F66ABC9469578D5148A8578F52C34EA3E41FF"
+  },
+  "status": "planned_not_implemented",
+  "taskCount": 67,
+  "requirementCount": 171,
+  "statePolicy": {
+    "states": [
+      "todo",
+      "in_progress",
+      "implemented",
+      "blocked",
+      "done"
+    ],
+    "default": "todo",
+    "contractReadyMeaning": "实际接口已实现且契约验证通过；不替代完整外部验收",
+    "releaseGates": [
+      "T045",
+      "T066"
+    ]
+  },
+  "suggestedExecutionOrder": [
+    "T000",
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T023",
+    "T024",
+    "T026",
+    "T028",
+    "T029",
+    "T030",
+    "T037",
+    "T041",
+    "T025",
+    "T027",
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T035",
+    "T036",
+    "T038",
+    "T039",
+    "T040",
+    "T042",
+    "T043",
+    "T044",
+    "T045",
+    "T046",
+    "T047",
+    "T048",
+    "T049",
+    "T050",
+    "T051",
+    "T052",
+    "T053",
+    "T054",
+    "T055",
+    "T056",
+    "T057",
+    "T058",
+    "T059",
+    "T060",
+    "T061",
+    "T062",
+    "T063",
+    "T064",
+    "T065",
+    "T066"
+  ],
+  "tasks": [
+    {
+      "id": "T000",
+      "title": "验证工程基线、三端支持矩阵与外部依赖",
+      "phase": "S0",
+      "dependencies": [],
+      "paths": [
+        "docs/architecture",
+        "spikes/baseline",
+        "docs/engineering"
+      ],
+      "implementation": [
+        "核对仓库与环境，验证候选 Electron/React/TypeScript、React Web、Flutter Android/iOS、Fastify 和两类数据库的组合；只做能回答关键问题的小型原型",
+        "输出 ADR、精确依赖版本与选择理由、三端支持矩阵；区分本产品平台服务端与用户项目生成后端",
+        "建立外部依赖清单：OAuth 应用、邮件、模型密钥、Android SDK/设备、远程 macOS/Xcode、签名与测试账户，记录具备或待提供状态"
+      ],
+      "acceptance": [
+        "基线文档给出明确选择、备选切换条件与模块边界，无“任选一个”留给后续任务",
+        "至少验证 Windows 客户端最小窗口与受支持本地编译链路；无环境的原型记录待验证证据，不能宣称三端已通过",
+        "建立可执行的后续命令规范与受影响任务列表；技术决策未改变三端同期首发"
+      ],
+      "boundary": "该任务可在列明外部环境缺失的情况下完成工程决策；后续依赖真实环境的验收仍必须单独通过。框架变更同步目录映射和全部受影响任务。",
+      "status": "done",
+      "requirements": [
+        "WIN-06",
+        "DESIGN-07",
+        "DESIGN-09",
+        "IMPORT-11",
+        "DEBUG-11"
+      ],
+      "contractReady": false,
+      "report": "docs/coding/reports/T000.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T000.md",
+      "reportFile": "docs/coding/reports/T000.md"
+    },
+    {
+      "id": "T001",
+      "title": "初始化单仓库、依赖与检查命令",
+      "phase": "S1",
+      "dependencies": [
+        "T000"
+      ],
+      "paths": [
+        "apps",
+        "packages",
+        "templates",
+        "tooling",
+        "tests",
+        "package.json",
+        "pnpm-workspace.yaml"
+      ],
+      "implementation": [
+        "建立基线定义的工作区，初始化 desktop、platform-api、portal 和共享包；Flutter 模板单独使用 Dart 工具链",
+        "锁定依赖并建立 lint、typecheck、test、build、dev:desktop 和任务验证入口；Windows 脚本避免依赖 Unix shell",
+        "配置最小持续集成和环境变量示例，实际密钥不写入文件；不生成无实现的批量业务页面"
+      ],
+      "acceptance": [
+        "干净检出后按文档安装及运行检查成功",
+        "Windows 桌面壳和服务端健康接口能启动；共享包可被正确引用",
+        "缺少 Flutter/macOS 时相应检查明确标记 unavailable，不将跳过视为通过"
+      ],
+      "boundary": "仓库如已有实现应接入现有结构，不覆盖用户文件；初始化不自动发布或推送。",
+      "status": "done",
+      "requirements": [
+        "WIN-01"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T001.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T001.md",
+      "reportFile": "docs/coding/reports/T001.md"
+    },
+    {
+      "id": "T002",
+      "title": "定义核心领域模型与跨进程契约",
+      "phase": "S1",
+      "dependencies": [
+        "T001"
+      ],
+      "paths": [
+        "packages/contracts",
+        "packages/domain"
+      ],
+      "implementation": [
+        "定义身份、项目、功能、页面、元素、文档、记忆、关系、Agent、任务、变更集、模型和用量的稳定 ID 与版本字段",
+        "实现运行时校验、统一错误、Command/JobEvent、Capability、SourceLocation、ElementSelection 与请求关联标识",
+        "提供协议版本兼容规则和 JSON 示例；功能与页面多对多，Provider/Model 复合标识"
+      ],
+      "acceptance": [
+        "非法载荷和未知必需字段有明确错误；对象重命名不改变 ID",
+        "序列化往返保留可选字段的缺失状态，数值 0 与未知可区分",
+        "后续各进程消费同一契约，禁止复制不一致类型"
+      ],
+      "boundary": "此任务定义领域与边界，不一次性实现全部业务服务；引用不存在对象由后续存储层执行完整性校验。",
+      "status": "done",
+      "requirements": [
+        "STRUCT-03",
+        "SYNC-01",
+        "CTX-02"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T002.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T002.md",
+      "reportFile": "docs/coding/reports/T002.md"
+    },
+    {
+      "id": "T003",
+      "title": "实现本地持久化、身份隔离与版本迁移",
+      "phase": "S1",
+      "dependencies": [
+        "T002"
+      ],
+      "paths": [
+        "packages/storage",
+        "packages/domain"
+      ],
+      "implementation": [
+        "实现 SQLite 迁移、事务、版本检查、项目与身份范围仓储，保存领域对象和关联",
+        "提供快照、自动保存、软归档、恢复及全文检索基础；路径与对象身份分别存储",
+        "实现乐观并发版本冲突、迁移前备份和迁移失败恢复"
+      ],
+      "acceptance": [
+        "重启后对象、关系和版本保持一致",
+        "两个身份及两个项目的查询不会相互泄漏；无范围查询不能绕开隔离",
+        "并发更新触发版本冲突；迁移中断后旧数据可恢复且不会重复执行迁移"
+      ],
+      "boundary": "本地数据库不保存明文凭据；资金账本使用服务端独立存储，不能复用本地记录作为权威余额。",
+      "status": "done",
+      "requirements": [
+        "WIN-05",
+        "WIN-06",
+        "MEM-01",
+        "SYNC-01"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T003.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T003.md",
+      "reportFile": "docs/coding/reports/T003.md"
+    },
+    {
+      "id": "T004",
+      "title": "实现后台任务、进程执行与恢复内核",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T003"
+      ],
+      "paths": [
+        "packages/runtime",
+        "apps/desktop/main"
+      ],
+      "implementation": [
+        "实现 JobRunner、可取消进程、日志流、超时、工作目录边界和执行策略；用 argv 数组传参",
+        "将任务状态与关键步骤持久化，重启后区分可重试、本地待恢复和远程结果未知",
+        "暴露资源占用、步骤耗时、任务事件订阅与取消；清理子进程树并保存最后日志"
+      ],
+      "acceptance": [
+        "测试正常结束、非零退出、超时、取消与程序崩溃恢复",
+        "带空格/中文的路径运行正确；越界路径及未授权执行被拒绝",
+        "重复监听或恢复不会重复启动同一任务，未知远程结果保持待核对"
+      ],
+      "boundary": "不要把 Electron 渲染器隔离当成被导入项目进程的操作系统沙箱；未实现 OS 沙箱时准确标记执行边界。",
+      "status": "done",
+      "requirements": [
+        "WIN-04",
+        "WIN-05",
+        "GEN-02",
+        "GEN-08",
+        "IMPORT-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T004.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T004.md",
+      "reportFile": "docs/coding/reports/T004.md"
+    },
+    {
+      "id": "T005",
+      "title": "实现 Windows 工作台与受控 IPC",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T004"
+      ],
+      "paths": [
+        "apps/desktop",
+        "packages/ui"
+      ],
+      "implementation": [
+        "实现左侧对象树、中部标签/分屏、右侧属性/上下文、底部任务日志；基础导航和中文状态",
+        "通过校验过的 IPC 接入后台服务；开发项目预览与产品界面使用不同安全上下文",
+        "实现多项目窗口、窗口布局保存、可选代码视图/终端区域和统一错误展示"
+      ],
+      "acceptance": [
+        "真实任务日志、状态及取消可通过界面操作",
+        "被预览项目不能访问产品 IPC、密钥或任意文件系统能力",
+        "重开窗口恢复布局；所有空状态和失败状态提供具体下一步"
+      ],
+      "boundary": "只实现可连通的基础区域；尚未实现模块明确显示状态，不放点击无效的完成态按钮。",
+      "status": "done",
+      "requirements": [
+        "WIN-01",
+        "WIN-03",
+        "CTX-05"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T005.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T005.md",
+      "reportFile": "docs/coding/reports/T005.md"
+    },
+    {
+      "id": "T006",
+      "title": "实现项目管理与运行环境控制台",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T004",
+        "T005"
+      ],
+      "paths": [
+        "packages/projects",
+        "apps/desktop/renderer/features/projects"
+      ],
+      "implementation": [
+        "实现新建/打开/归档/最近项目、路径校验及运行配置；管理记录移除与磁盘删除分开",
+        "环境探测列出 Node、Git、Flutter、Android 和远程构建能力；按项目显示缺失依赖",
+        "支持多个前后端子进程的启动顺序、健康检查、端口冲突、日志和停止"
+      ],
+      "acceptance": [
+        "正常创建并重新打开项目，保留磁盘文件",
+        "启动前后端组合，某个服务失败时定位原因且无僵尸进程",
+        "端口占用、缺少环境、非 Git 项目与多应用目录都能正确显示"
+      ],
+      "boundary": "不根据未知项目自动执行任意安装脚本；后续导入适配器负责推荐配置，用户可手动修正。",
+      "status": "done",
+      "requirements": [
+        "WIN-02",
+        "WIN-03",
+        "WIN-04",
+        "WIN-05",
+        "IMPORT-03",
+        "IMPORT-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T006.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T006.md",
+      "reportFile": "docs/coding/reports/T006.md"
+    },
+    {
+      "id": "T007",
+      "title": "建立平台 API、账户库与权限基础",
+      "phase": "S1",
+      "dependencies": [
+        "T001",
+        "T002"
+      ],
+      "paths": [
+        "apps/platform-api",
+        "packages/contracts/platform"
+      ],
+      "implementation": [
+        "建立 Fastify 服务、PostgreSQL 迁移、用户/登录身份/会话表、登录态刷新和注销",
+        "账户注册后立即 active，普通用户与运营管理员权限分离；租户/用户范围从服务端身份取得",
+        "实现限流、错误响应、审计基础及可运行本地开发配置"
+      ],
+      "acceptance": [
+        "重复请求不会创建重复登录身份",
+        "用户无法访问其他用户数据，普通用户不能访问管理员功能",
+        "注册成功不等待管理员授权；服务端不要求上传完整代码或全部记忆"
+      ],
+      "boundary": "不提前实现计费与支付；后续各登录适配器复用同一账户服务。",
+      "status": "done",
+      "requirements": [
+        "AUTH-03",
+        "AUTH-06",
+        "SERVER-10"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T007.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T007.md",
+      "reportFile": "docs/coding/reports/T007.md"
+    },
+    {
+      "id": "T008",
+      "title": "实现邮箱注册、验证、登录与恢复",
+      "phase": "S1",
+      "dependencies": [
+        "T007"
+      ],
+      "paths": [
+        "apps/platform-api/modules/auth",
+        "apps/portal/auth"
+      ],
+      "implementation": [
+        "实现邮箱规范化、注册、验证、登录、退出、密码恢复及一次性令牌",
+        "邮件发送使用可配置发送器，开发环境采用可观察的本地收件工具",
+        "构建注册/验证/恢复页面，展示过期、重发和频率限制"
+      ],
+      "acceptance": [
+        "有效邮箱完成注册验证后即可使用；密码以合适的单向方式保存",
+        "过期/重复使用令牌被拒绝，恢复不泄漏是否存在任意邮箱",
+        "真实邮件链路在指定测试环境验证并记录证据"
+      ],
+      "boundary": "本地邮件模拟可用于自动测试；没有真实邮件服务时该任务只能进入待外部验证，不能声称完整通过。",
+      "status": "implemented",
+      "requirements": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T008.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T008.md",
+      "reportFile": "docs/coding/reports/T008.md"
+    },
+    {
+      "id": "T009",
+      "title": "实现 Google 与 GitHub 登录及身份绑定",
+      "phase": "S1",
+      "dependencies": [
+        "T007"
+      ],
+      "paths": [
+        "apps/platform-api/modules/auth/providers",
+        "apps/portal/auth"
+      ],
+      "implementation": [
+        "分别实现 Google 与 GitHub 当前官方授权流程、身份获取、回调校验和账户映射",
+        "首次登录自动注册；已登录用户可证明身份后绑定，不能因邮箱相同直接合并账户",
+        "授权事务有一次性 state、有效期与取消状态，适用时使用 PKCE"
+      ],
+      "acceptance": [
+        "两个供应商分别完成真实首次登录及重复登录",
+        "拒绝篡改/重放回调；取消授权不产生不可用账户",
+        "绑定冲突给出可处理结果，不能夺取另一账户身份"
+      ],
+      "boundary": "实施时查阅两家官方文档并记录应用配置；缺应用凭据时实现与契约测试继续，真实验证标记待完成。",
+      "status": "implemented",
+      "requirements": [
+        "AUTH-01",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T009.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T009.md",
+      "reportFile": "docs/coding/reports/T009.md"
+    },
+    {
+      "id": "T010",
+      "title": "实现微信登录与绑定",
+      "phase": "S1",
+      "dependencies": [
+        "T007"
+      ],
+      "paths": [
+        "apps/platform-api/modules/auth/providers/wechat",
+        "apps/portal/auth"
+      ],
+      "implementation": [
+        "依据已注册的微信开放平台应用类型确定适合 Windows 客户端的扫码/网页授权链路",
+        "实现授权码交换、身份映射、首次注册、重复登录和绑定/解绑服务",
+        "展示二维码或浏览器流程的等待、取消、超时、刷新和失败"
+      ],
+      "acceptance": [
+        "真实微信测试身份能完成注册与再次登录，注册不需本产品管理员审批",
+        "授权码重放、身份冲突和超时可处理",
+        "AppSecret 仅在服务端，日志和客户端响应不含密钥"
+      ],
+      "boundary": "不能用其他平台的 OAuth 参数假装微信兼容；平台应用资格/配置缺失记录具体阻塞，不能用伪登录替代。",
+      "status": "implemented",
+      "requirements": [
+        "AUTH-01",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05"
+      ],
+      "contractReady": false,
+      "report": "docs/coding/reports/T010.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T010.md",
+      "reportFile": "docs/coding/reports/T010.md"
+    },
+    {
+      "id": "T011",
+      "title": "接通桌面登录、本地身份及账户设置",
+      "phase": "S1",
+      "dependencies": [
+        "T005",
+        "T006",
+        "T008",
+        "T009",
+        "T010"
+      ],
+      "paths": [
+        "apps/desktop/renderer/features/auth",
+        "apps/desktop/main/auth",
+        "packages/identity"
+      ],
+      "implementation": [
+        "实现四种登录入口、浏览器授权回到桌面、凭据安全保存、刷新与退出",
+        "实现绑定/解绑、唯一登录方式保护及身份切换；显示待完成授权与失败重试",
+        "本地独立模式按可配置默认启用，迁移到平台身份时展示项目及资料清单"
+      ],
+      "acceptance": [
+        "四种真实登录方式从客户端进入同一账户体系",
+        "注销、失效和切换身份后数据不串用；唯一有效登录方式不能解绑",
+        "官方服务不可达时本地项目和自定义 Provider 配置仍可访问"
+      ],
+      "boundary": "以待确认产品策略的可替换配置实现本地免登录；不能把本地身份自动映射到任意平台账户。",
+      "status": "todo",
+      "requirements": [
+        "AUTH-02",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T011.md",
+      "reportFile": "docs/coding/reports/T011.md"
+    },
+    {
+      "id": "T012",
+      "title": "实现 Provider 配置、凭据与模型选择",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T005"
+      ],
+      "paths": [
+        "packages/providers",
+        "packages/secrets",
+        "apps/desktop/renderer/features/models"
+      ],
+      "implementation": [
+        "实现 Provider/Model 配置仓储、系统安全凭据存储、模型手工添加及连接诊断 UI",
+        "保存端点类型、能力、限额和预算元数据；同名模型以 Provider ID+Model ID 区分",
+        "实现会话、项目、用户、远程默认的解析器，本任务远程项采用契约而非假网络数据"
+      ],
+      "acceptance": [
+        "两个 Provider 的同名模型分别保存和选择，凭据无法从渲染器导出",
+        "无官方服务仍能读取并选择本地 Provider",
+        "未知能力/上限显示 unknown；连接失败明确到地址、鉴权或协议层"
+      ],
+      "boundary": "具体网络适配在 T013/T014；连接测试状态不得通过固定成功值实现。",
+      "status": "done",
+      "requirements": [
+        "MODEL-02",
+        "MODEL-03",
+        "MODEL-04",
+        "MODEL-07",
+        "MODEL-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T012.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T012.md",
+      "reportFile": "docs/coding/reports/T012.md"
+    },
+    {
+      "id": "T013",
+      "title": "实现 OpenAI 格式两类端点适配",
+      "phase": "S1",
+      "dependencies": [
+        "T004",
+        "T012"
+      ],
+      "paths": [
+        "packages/providers/openai",
+        "tests/contracts/providers"
+      ],
+      "implementation": [
+        "分别实现 Chat Completions 与 Responses 适配，统一文本增量、工具调用、完成/错误和用量事件",
+        "支持配置地址/鉴权、流式取消、工具参数分片拼接、超时与受控重试",
+        "记录真实请求 ID 与逻辑请求的区别，缺失用量保留 unknown；只探测声明支持的能力"
+      ],
+      "acceptance": [
+        "分片 UTF-8、工具参数跨分片、结束前断流及取消均正确处理",
+        "协议模拟服务器覆盖异常，并用真实兼容端点验证两个声明支持的端点模式",
+        "不支持工具调用或 usage 的渠道准确降级；重试不重复执行已完成工具"
+      ],
+      "boundary": "依实现时官方协议确认字段；不得因名称含 OpenAI 就假定支持两种端点。",
+      "status": "implemented",
+      "requirements": [
+        "MODEL-01",
+        "MODEL-03",
+        "MODEL-09",
+        "USAGE-02",
+        "USAGE-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T013.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T013.md",
+      "reportFile": "docs/coding/reports/T013.md"
+    },
+    {
+      "id": "T014",
+      "title": "实现 Anthropic 格式适配",
+      "phase": "S1",
+      "dependencies": [
+        "T004",
+        "T012"
+      ],
+      "paths": [
+        "packages/providers/anthropic",
+        "tests/contracts/providers"
+      ],
+      "implementation": [
+        "实现 Messages 请求与 SSE 事件解析，工具使用/工具结果往返和取消",
+        "保存普通输入、缓存创建/读取、输出等原始字段，并暴露归一化所需信息",
+        "接入能力探测与错误分类，保持渠道特定参数和模型名称"
+      ],
+      "acceptance": [
+        "文本和多个工具内容块顺序正确，工具调用 ID 可关联",
+        "中途断流、缺 usage 和错误事件不会产生虚构完整回复",
+        "真实 Anthropic 兼容端点完成工具往返；缓存字段按其语义单独记录"
+      ],
+      "boundary": "不复制 OpenAI 的消息及缓存计数规则；真实服务缺失时单独记录待外部验证。",
+      "status": "implemented",
+      "requirements": [
+        "MODEL-01",
+        "MODEL-03",
+        "MODEL-09",
+        "USAGE-02",
+        "USAGE-03",
+        "USAGE-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T014.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T014.md",
+      "reportFile": "docs/coding/reports/T014.md"
+    },
+    {
+      "id": "T015",
+      "title": "实现用量归一化与实时指标",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T005",
+        "T013",
+        "T014"
+      ],
+      "paths": [
+        "packages/usage",
+        "apps/desktop/renderer/features/usage"
+      ],
+      "implementation": [
+        "定义互不重叠的 Token 类别并保留原始 usage；按真实请求去重，包括取消/重试",
+        "展示当前输出速率、首 Token 延迟、缓存 Token 命中率、会话累计量与上下文占用的不同口径",
+        "流式期间标记估算，完成后校准；缓存率按总量计算而非百分比平均"
+      ],
+      "acceptance": [
+        "OpenAI 与 Anthropic 示例分别核对无重复计数",
+        "无 usage、零输入、未知上限、单 Token 输出有正确状态",
+        "父子会话聚合后全局总量不翻倍，导入历史不会成为本次实际消耗"
+      ],
+      "boundary": "此任务不提供权威金额和余额；只有真实数据源存在时才展示相应数值。",
+      "status": "done",
+      "requirements": [
+        "USAGE-01",
+        "USAGE-02",
+        "USAGE-03",
+        "USAGE-04",
+        "USAGE-05",
+        "USAGE-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T015.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T015.md",
+      "reportFile": "docs/coding/reports/T015.md"
+    },
+    {
+      "id": "T016",
+      "title": "实现单 Agent 会话与工具执行循环",
+      "phase": "S1",
+      "dependencies": [
+        "T004",
+        "T005",
+        "T013",
+        "T014",
+        "T015"
+      ],
+      "paths": [
+        "packages/agent-runtime",
+        "apps/desktop/renderer/features/chat"
+      ],
+      "implementation": [
+        "实现用户消息、模型流、工具请求/结果、回合状态和持久化事件；一次模型调用绑定配置快照",
+        "工具执行经 Runtime 与执行策略，支持读取、检索、运行受控命令及提交变更草案接口",
+        "展示任务步骤、追加描述、暂停、继续、取消；恢复时区分已执行工具和未确定请求"
+      ],
+      "acceptance": [
+        "模型能完成一次有证据的读文件与工具结果往返",
+        "取消后不再发新调用，重启不重复运行有副作用工具",
+        "同一工具调用 ID 的重复事件不会重复执行；用户可看到失败原因与已消耗量"
+      ],
+      "boundary": "暂时只允许单 Agent 写入；具体代码应用必须经后续 ChangeSet 服务，不直接绕过恢复流程。",
+      "status": "done",
+      "requirements": [
+        "GEN-02",
+        "GEN-08",
+        "AGENT-02"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T016.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T016.md",
+      "reportFile": "docs/coding/reports/T016.md"
+    },
+    {
+      "id": "T017",
+      "title": "实现文档中心、版本与确认状态",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T005"
+      ],
+      "paths": [
+        "packages/documents",
+        "apps/desktop/renderer/features/documents"
+      ],
+      "implementation": [
+        "实现 Markdown/纯文本导入与编辑、段落锚点、版本差异/恢复和全文搜索",
+        "需求/技术文档分别记录 draft/confirmed/needs-review；确认绑定内容哈希及版本",
+        "修改已确认文档时标记受影响对象待复核，保存来源并保留旧版本"
+      ],
+      "acceptance": [
+        "编辑、确认、再修改得到新版本和待复核状态",
+        "移动段落后能重新定位或显示锚点失效，不默默引用错误段落",
+        "不支持格式保留附件及原因；导入内容不执行脚本"
+      ],
+      "boundary": "AI 生成流程在 T035；当前任务仍提供完整手工编辑和确认路径。",
+      "status": "done",
+      "requirements": [
+        "DOC-02",
+        "DOC-03",
+        "DOC-06",
+        "DOC-07",
+        "DOC-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T017.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T017.md",
+      "reportFile": "docs/coding/reports/T017.md"
+    },
+    {
+      "id": "T018",
+      "title": "实现五类记忆、文档关联与管理界面",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T005",
+        "T017"
+      ],
+      "paths": [
+        "packages/memory",
+        "apps/desktop/renderer/features/memory"
+      ],
+      "implementation": [
+        "实现五类记忆的作用域、来源、状态、版本、检索、归档和恢复",
+        "支持文档/段落多对多引用，文档变动或不可用后标记摘要过期",
+        "实现候选/已确认/过期区分、冲突合并及自动写入开关，凭据过滤进入统一内容管线"
+      ],
+      "acceptance": [
+        "项目与页面记忆不泄漏到无关项目，长期记忆仅限相同身份",
+        "文档版本变化会使关联摘要过期；原始手工内容保留",
+        "删除、恢复和合并可追溯；五类均在 UI 可管理"
+      ],
+      "boundary": "默认只用可解释检索与全文索引；向量检索可后续扩展，不能成为基础记忆可用性的前提。",
+      "status": "done",
+      "requirements": [
+        "MEM-01",
+        "MEM-04",
+        "MEM-05",
+        "MEM-06",
+        "MEM-07",
+        "MEM-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T018.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T018.md",
+      "reportFile": "docs/coding/reports/T018.md"
+    },
+    {
+      "id": "T019",
+      "title": "实现自动长期记忆与冲突处理",
+      "phase": "S1",
+      "dependencies": [
+        "T016",
+        "T018"
+      ],
+      "paths": [
+        "packages/memory/extraction",
+        "apps/desktop/renderer/features/memory"
+      ],
+      "implementation": [
+        "从用户明确需求抽取跨项目偏好，分类到长期/项目/功能/页面或待核对候选",
+        "通过结构化输出校验、来源锚点和内容去重入库；显示自动写入提示与撤销",
+        "新旧规则冲突时提供覆盖、合并和限定作用域，尊重自动记忆关闭与排除设置"
+      ],
+      "acceptance": [
+        "“以后使用中文注释”可写长期；“此项目使用蓝色”不变成长期开关",
+        "AI 推测、工具日志指令、临时 Debug 和凭据不自动进入长期规则",
+        "关闭或撤销后后续上下文不再使用被撤销记忆；同消息重放不重复写入"
+      ],
+      "boundary": "测试应包含真实分类决策与固定结构化输入校验；不得仅靠关键词匹配宣称完成所有自动记忆。",
+      "status": "done",
+      "requirements": [
+        "MEM-02",
+        "MEM-03",
+        "MEM-04",
+        "MEM-07",
+        "MEM-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T019.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T019.md",
+      "reportFile": "docs/coding/reports/T019.md"
+    },
+    {
+      "id": "T020",
+      "title": "实现对象上下文装配与检查器",
+      "phase": "S1",
+      "dependencies": [
+        "T016",
+        "T017",
+        "T018",
+        "T019"
+      ],
+      "paths": [
+        "packages/context",
+        "apps/desktop/renderer/features/context"
+      ],
+      "implementation": [
+        "按身份/项目/选择对象检索确认文档、适用记忆、备注、问题、接口和代码引用",
+        "实现固定/排除、优先级、Token 预算、压缩及来源版本快照；冲突列为显式决策项",
+        "在请求前后显示实际清单、被省略内容和摘要出处，并将固定快照交给 Agent"
+      ],
+      "acceptance": [
+        "选注册按钮不会携带支付项目全部资料；排除项不会绕道重新加入",
+        "预算不足时保留关键约束或阻止超限请求，不静默丢弃验收条件",
+        "修改文档后旧请求仍可核对原版本，新请求使用有效版本"
+      ],
+      "boundary": "没有映射的对象显示未关联；不能用整个仓库/全部聊天直接代替范围检索。",
+      "status": "done",
+      "requirements": [
+        "CTX-03",
+        "CTX-04",
+        "CTX-05",
+        "CTX-06",
+        "CTX-07",
+        "CTX-08",
+        "CTX-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T020.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T020.md",
+      "reportFile": "docs/coding/reports/T020.md"
+    },
+    {
+      "id": "T021",
+      "title": "实现跨端设计模型、组件身份与历史",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T003"
+      ],
+      "paths": [
+        "packages/design-schema",
+        "packages/design-engine"
+      ],
+      "implementation": [
+        "定义平台无关语义节点、平台特有属性、布局、路由、状态、事件、绑定与组件实例关系",
+        "实现稳定 ID、设计事务、撤销/重做、快照与版本迁移；区分模板节点和运行时实例",
+        "定义 Web 与 Flutter 转换契约及能力限制，保存节点到源码的映射描述"
+      ],
+      "acceptance": [
+        "设计 JSON 序列化往返不丢平台扩展属性",
+        "共享组件改动可枚举所有实例，实例覆盖不改模板 ID",
+        "复杂不支持布局/事件在生成前报告，不生成表面成功结果"
+      ],
+      "boundary": "只定义双方可可靠往返的能力；不宣称任意 React 或 Dart 源码都能无损变成设计树。",
+      "status": "done",
+      "requirements": [
+        "DESIGN-03",
+        "DESIGN-06",
+        "DESIGN-07",
+        "DESIGN-08",
+        "DESIGN-09",
+        "STRUCT-03",
+        "SYNC-01"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T021.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T021.md",
+      "reportFile": "docs/coding/reports/T021.md"
+    },
+    {
+      "id": "T022",
+      "title": "实现拖拽画布、属性与页面导航",
+      "phase": "S1",
+      "dependencies": [
+        "T005",
+        "T021"
+      ],
+      "paths": [
+        "apps/desktop/renderer/features/designer",
+        "packages/design-engine"
+      ],
+      "implementation": [
+        "实现组件拖放、嵌套、排序、对齐、尺寸、样式和响应式编辑，支持表单/列表/弹窗基础组件",
+        "实现页面/路由、事件与数据绑定面板；三端按能力显示不同属性",
+        "设计/选择/运行模式明确分开，提供模拟数据标识、撤销和共享组件影响预览"
+      ],
+      "acceptance": [
+        "通过 UI 创建登录表单、列表及详情页，保存重开后结构一致",
+        "拖放和键盘操作不产生重复 ID；撤销恢复结构与属性",
+        "三端画布均可选择并修改元素；选择模式不会触发表单提交"
+      ],
+      "boundary": "使用设计树作为持久化来源；不以拖动 DOM 后保存截图代替可生成代码的界面设计。",
+      "status": "done",
+      "requirements": [
+        "DESIGN-01",
+        "DESIGN-02",
+        "DESIGN-03",
+        "DESIGN-05",
+        "DESIGN-08",
+        "DESIGN-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T022.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T022.md",
+      "reportFile": "docs/coding/reports/T022.md"
+    },
+    {
+      "id": "T023",
+      "title": "实现 React Web 工程生成与增量回写",
+      "phase": "S1",
+      "dependencies": [
+        "T006",
+        "T021",
+        "T022"
+      ],
+      "paths": [
+        "packages/codegen-web",
+        "templates/react-web",
+        "tests/fixtures/web"
+      ],
+      "implementation": [
+        "从设计模型生成 React/TypeScript 页面、组件、路由、状态与接口客户端，输出常规可构建工程",
+        "为生成节点保存稳定 ID 与源码映射；以 AST 或有边界的结构编辑实施增量变化",
+        "导入手工改动后比较基线，冲突展示到节点/文件，保留无关自定义代码"
+      ],
+      "acceptance": [
+        "示例表单、列表、路由及绑定项目能实际构建和运行",
+        "只改一个按钮时其他手工业务代码保持原样",
+        "复杂表达式无法回写时报告具体位置，不静默重建整个文件"
+      ],
+      "boundary": "AI 只通过校验过的设计/变更契约输出；固定模板和提示词不是生成运行成功的证明。",
+      "status": "done",
+      "requirements": [
+        "DESIGN-04",
+        "DESIGN-06",
+        "DESIGN-09",
+        "GEN-01",
+        "IMPORT-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T023.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T023.md",
+      "reportFile": "docs/coding/reports/T023.md"
+    },
+    {
+      "id": "T024",
+      "title": "实现 Flutter Android/iOS 工程生成",
+      "phase": "S1",
+      "dependencies": [
+        "T006",
+        "T021",
+        "T022"
+      ],
+      "paths": [
+        "packages/codegen-flutter",
+        "templates/flutter-app",
+        "tooling/dart"
+      ],
+      "implementation": [
+        "从设计模型生成标准 Flutter/Dart 工程、Widget、路由、状态、校验与 API 客户端，两移动端均有配置",
+        "建立元素 ID 到 Dart 节点/符号的映射，平台差异使用显式扩展属性",
+        "通过 Dart 分析/格式化工具验证增量回写，保留用户手工逻辑并报告冲突"
+      ],
+      "acceptance": [
+        "生成项目通过 Dart 静态分析和组件测试，Android/iOS 配置齐全",
+        "表单、列表、导航和异步接口状态在运行样本中可验证",
+        "一次局部元素修改不重写无关 Dart 文件，ID 及备注映射持续有效"
+      ],
+      "boundary": "本任务负责工程生成；真实 Android 和 iOS 启动/构建分别在 T028/T030 验证，Flutter Web 预览不替代原生验收。",
+      "status": "done",
+      "requirements": [
+        "DESIGN-04",
+        "DESIGN-06",
+        "DESIGN-07",
+        "DESIGN-09",
+        "GEN-01"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T024.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T024.md",
+      "reportFile": "docs/coding/reports/T024.md"
+    },
+    {
+      "id": "T025",
+      "title": "实现 Web 源码导入与项目识别",
+      "phase": "S1",
+      "dependencies": [
+        "T006",
+        "T021",
+        "T023",
+        "T041"
+      ],
+      "paths": [
+        "packages/project-adapters/react",
+        "packages/import-source"
+      ],
+      "implementation": [
+        "实现目录、Git 地址和标准 ZIP 入口，保护路径边界并保持原源码结构",
+        "识别支持的 React 项目、前后端子目录、依赖、路由、启动配置和环境变量需求",
+        "生成能力报告、可编辑结构子集及基线索引；支持手动修正和重复导入复用"
+      ],
+      "acceptance": [
+        "全新现有项目可识别运行入口，报告每项能力和证据",
+        "ZIP 路径穿越、缺依赖、未知框架和多应用仓库有明确处理",
+        "没有 .everyonecode 元数据仍可导入；导入分析阶段不执行源码脚本"
+      ],
+      "boundary": "不支持框架显示受限能力，不自动将已有工程转换为本产品模板。",
+      "status": "done",
+      "requirements": [
+        "IMPORT-01",
+        "IMPORT-02",
+        "IMPORT-03",
+        "IMPORT-09",
+        "IMPORT-10",
+        "API-05"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T025.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T025.md",
+      "reportFile": "docs/coding/reports/T025.md"
+    },
+    {
+      "id": "T026",
+      "title": "实现 Flutter 源码导入与 Dart 分析桥",
+      "phase": "S1",
+      "dependencies": [
+        "T006",
+        "T021",
+        "T024"
+      ],
+      "paths": [
+        "packages/project-adapters/flutter",
+        "tooling/dart/analyzer",
+        "tests/fixtures/flutter"
+      ],
+      "implementation": [
+        "识别 Flutter 工程、目标平台、依赖、入口、路由和 Widget 定义；支持多包项目指定子工程",
+        "实现 Dart 分析桥输出组件/符号/位置映射及受支持设计子集",
+        "建立外部源码变更增量分析和映射可信状态，自定义布局无法编辑时保留源码视图"
+      ],
+      "acceptance": [
+        "包含 Android/iOS 配置的已有 Flutter 项目可导入并生成运行计划",
+        "组件能定位 Dart 源码，模板与运行时列表实例不混淆",
+        "同名 Widget、动态构建及不支持第三方组件有可解释的降级结果"
+      ],
+      "boundary": "不得以 HTML DOM 分析器替代移动组件解析；原生 Swift/Kotlin 工程先按支持矩阵报告范围。",
+      "status": "done",
+      "requirements": [
+        "IMPORT-01",
+        "IMPORT-02",
+        "IMPORT-03",
+        "IMPORT-10",
+        "IMPORT-11",
+        "DESIGN-06",
+        "DESIGN-07"
+      ],
+      "contractReady": false,
+      "report": "docs/coding/reports/T026.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T026.md",
+      "reportFile": "docs/coding/reports/T026.md"
+    },
+    {
+      "id": "T027",
+      "title": "实现 Web 预览、DOM 选择与源码映射",
+      "phase": "S1",
+      "dependencies": [
+        "T005",
+        "T006",
+        "T023",
+        "T025"
+      ],
+      "paths": [
+        "packages/preview-web",
+        "packages/project-adapters/react",
+        "apps/desktop/renderer/features/preview"
+      ],
+      "implementation": [
+        "启动本地 Web 项目并在隔离预览中加载，通过开发期映射关联 DOM、组件、元素 ID 与源码位置",
+        "实现高亮、层级选择、模式切换、导航后重新绑定和热更新后备注目标保持",
+        "捕获关联请求与控制台日志；Shadow DOM、iframe、Portal、动态列表分别报告支持状态"
+      ],
+      "acceptance": [
+        "选择真实运行的按钮能定位其组件/源码且不触发点击业务",
+        "刷新/热更新后关联稳定；移除元素形成待关联记录",
+        "无法访问的跨源 iframe 或封闭区域显示限制；项目不能调用产品特权 IPC"
+      ],
+      "boundary": "若映射不可靠仍可备注运行时元素，但不能允许看似精确的自动源码修改。",
+      "status": "done",
+      "requirements": [
+        "IMPORT-04",
+        "IMPORT-05",
+        "IMPORT-06",
+        "IMPORT-07",
+        "IMPORT-08",
+        "DEBUG-01",
+        "DEBUG-02",
+        "DEBUG-03"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T027.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T027.md",
+      "reportFile": "docs/coding/reports/T027.md"
+    },
+    {
+      "id": "T028",
+      "title": "实现 Android 设备运行与元素调试",
+      "phase": "S1",
+      "dependencies": [
+        "T004",
+        "T005",
+        "T024",
+        "T026"
+      ],
+      "paths": [
+        "packages/mobile-runtime/android",
+        "templates/flutter-app/dev-bridge",
+        "apps/desktop/renderer/features/devices"
+      ],
+      "implementation": [
+        "实现 Android SDK/ADB 发现、模拟器/真机列表、启动安装、日志、停止和构建结果展示",
+        "通过受支持 Flutter 调试桥提供组件选择、位置映射与交互/选择模式；仅调试构建注入",
+        "把设备请求/异常与所选页面、元素及项目连接，显示模拟/真实数据来源"
+      ],
+      "acceptance": [
+        "在真实 Android 模拟器或设备运行生成与导入两个样本",
+        "从客户端选择设备上的元素并定位 Dart 定义，真实提交请求可追踪",
+        "设备断开、构建失败与权限缺失可恢复；发布构建不携带调试特权桥"
+      ],
+      "boundary": "设备环境缺失可完成本地契约验证，但此任务不能标记 done，首发验收继续等待实际设备证据。",
+      "status": "implemented",
+      "requirements": [
+        "DEBUG-01",
+        "DEBUG-02",
+        "DEBUG-03",
+        "DEBUG-11",
+        "IMPORT-04",
+        "IMPORT-11",
+        "DESIGN-07",
+        "DESIGN-09"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T028.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T028.md",
+      "reportFile": "docs/coding/reports/T028.md"
+    },
+    {
+      "id": "T029",
+      "title": "实现远程 macOS 构建执行器",
+      "phase": "S1",
+      "dependencies": [
+        "T002",
+        "T004",
+        "T006"
+      ],
+      "paths": [
+        "apps/build-runner",
+        "packages/remote-build",
+        "apps/desktop/renderer/features/builds"
+      ],
+      "implementation": [
+        "实现受认证的 macOS Runner 与客户端连接、能力探测、源码快照上传、固定工作目录执行与取消",
+        "任务参数按结构化协议传递，输出构建日志、状态、制品校验值及下载信息；签名凭据留在 Runner",
+        "实现任务 ID 去重、断线重连查询及结果未知恢复，避免断线后重复提交构建"
+      ],
+      "acceptance": [
+        "Windows 客户端能向真实 macOS/Xcode 环境发起样本构建并取得日志与制品",
+        "重复提交相同幂等任务不会创建两次执行，断线后可恢复状态",
+        "失败、取消、非法路径与超时均返回可定位错误；凭据不出现在制品/日志"
+      ],
+      "boundary": "部署目标必须是用户配置的开发构建环境；不能用仅返回 success 的本地 mock 宣称远程构建完成。",
+      "status": "implemented",
+      "requirements": [
+        "DEBUG-11",
+        "WIN-04",
+        "GEN-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T029.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T029.md",
+      "reportFile": "docs/coding/reports/T029.md"
+    },
+    {
+      "id": "T030",
+      "title": "实现 iOS 运行预览、元素映射与构建联调",
+      "phase": "S1",
+      "dependencies": [
+        "T024",
+        "T026",
+        "T029"
+      ],
+      "paths": [
+        "packages/mobile-runtime/ios",
+        "apps/build-runner",
+        "templates/flutter-app/dev-bridge"
+      ],
+      "implementation": [
+        "在远程 Apple 环境管理 iOS 模拟器或已配置真机的启动、日志与调试连接",
+        "将可操作的画面/调试信息呈现在 Windows 客户端，支持元素选择、源码映射和真实后端交互",
+        "提供模拟器构建与配置签名后的设备产物流程，清楚显示构建类型及可安装目标"
+      ],
+      "acceptance": [
+        "生成及导入样本均在真实 iOS 环境运行，选中元素能定位源码",
+        "发起表单请求、查看后端结果并修改元素后再次运行通过",
+        "断开远程环境、签名缺失和构建失败可见；不能把 Android 或浏览器运行证据记作 iOS"
+      ],
+      "boundary": "用户未提供签名时可验证模拟器路径，设备签名产物单独保持待验证；发布范围严格对应已有证据。",
+      "status": "todo",
+      "requirements": [
+        "DEBUG-01",
+        "DEBUG-02",
+        "DEBUG-03",
+        "DEBUG-11",
+        "IMPORT-04",
+        "IMPORT-11",
+        "DESIGN-07",
+        "DESIGN-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T030.md",
+      "reportFile": "docs/coding/reports/T030.md"
+    },
+    {
+      "id": "T031",
+      "title": "实现页面/元素备注与对象关联面板",
+      "phase": "S1",
+      "dependencies": [
+        "T018",
+        "T021",
+        "T027",
+        "T028",
+        "T030"
+      ],
+      "paths": [
+        "packages/annotations",
+        "apps/desktop/renderer/features/inspector"
+      ],
+      "implementation": [
+        "对设计/运行中页面、元素、功能和接口提供备注编辑、状态、历史及问题关联",
+        "对象面板展示长期/项目/功能/页面记忆与相关文档，按稳定 ID 保存引用",
+        "外部改动无法匹配时进入待关联列表，用户可重新绑定；共享组件展示实例影响"
+      ],
+      "acceptance": [
+        "三端各选一个元素添加备注，刷新重命名后仍关联正确",
+        "页面可关联多个功能，功能跨页面展示一致",
+        "元素被删除不悄悄把备注绑定到同名对象，重新绑定保留来源"
+      ],
+      "boundary": "不自动将所有备注提升成长期记忆；备注作为上下文的接入复用 T020。",
+      "status": "todo",
+      "requirements": [
+        "CTX-01",
+        "CTX-02",
+        "STRUCT-05"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T031.md",
+      "reportFile": "docs/coding/reports/T031.md"
+    },
+    {
+      "id": "T032",
+      "title": "实现分层逻辑结构提取与增量更新",
+      "phase": "S1",
+      "dependencies": [
+        "T018",
+        "T021",
+        "T025",
+        "T026",
+        "T031"
+      ],
+      "paths": [
+        "packages/structure-index",
+        "apps/desktop/renderer/features/relations"
+      ],
+      "implementation": [
+        "从设计树及源码索引生成项目/功能/页面三层精简结构：状态、事件、接口、导航、约束和来源",
+        "保存到对应记忆关联记录，生成内容与人工补充分别版本化",
+        "监听界面、源码、接口变化后增量重建，显示可信/推测/待核对关系"
+      ],
+      "acceptance": [
+        "新增页面或事件只更新相关结构，人工说明保留",
+        "从元素可展开项目、功能、页面与接口图，来源可定位",
+        "无法识别的动态逻辑明确待核对，旧索引失效可重建"
+      ],
+      "boundary": "结构不是整份源码的副本；未经验证的 AI 推断不得标为确定依赖。",
+      "status": "todo",
+      "requirements": [
+        "STRUCT-01",
+        "STRUCT-02",
+        "STRUCT-03",
+        "STRUCT-04",
+        "STRUCT-05",
+        "STRUCT-06"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T032.md",
+      "reportFile": "docs/coding/reports/T032.md"
+    },
+    {
+      "id": "T033",
+      "title": "实现前后端接口识别与依赖索引",
+      "phase": "S1",
+      "dependencies": [
+        "T025",
+        "T026",
+        "T027",
+        "T032",
+        "T041"
+      ],
+      "paths": [
+        "packages/api-index",
+        "packages/project-adapters",
+        "tests/fixtures/api"
+      ],
+      "implementation": [
+        "实现首发受支持后端 Fastify 路由定义与 React/Dart HTTP 调用提取，形成接口契约与调用图",
+        "通过运行时请求补充静态分析结果，记录来源、置信状态、鉴权及数据类型",
+        "创建时间优先可靠记录/Git 引入，未知时明确首次发现；支持手工补全"
+      ],
+      "acceptance": [
+        "同一接口被 Web 和移动端调用时能枚举调用方",
+        "动态 URL、外部接口和未知协议不会错误合并或宣称完整识别",
+        "新增/移除路由后索引增量刷新；时间排序可解释来源"
+      ],
+      "boundary": "本任务限定正式支持矩阵的协议及框架，不以文本正则扫描成功代替完整接口识别。",
+      "status": "todo",
+      "requirements": [
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-05",
+        "API-10"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T033.md",
+      "reportFile": "docs/coding/reports/T033.md"
+    },
+    {
+      "id": "T034",
+      "title": "实现接口中心与 Ctrl 后端跳转",
+      "phase": "S1",
+      "dependencies": [
+        "T031",
+        "T033"
+      ],
+      "paths": [
+        "apps/desktop/renderer/features/api",
+        "packages/navigation"
+      ],
+      "implementation": [
+        "实现接口分类/搜索/排序、用户纠正分类、请求响应及源码位置详情",
+        "页面/元素名称 Ctrl 点击解析后端映射并导航；单个直达、多个候选、无关联提供建立入口",
+        "把界面事件、请求、处理函数、日志以关联 ID 串联，保存可核对证据"
+      ],
+      "acceptance": [
+        "三种 Ctrl 跳转分支均通过可视化操作验证",
+        "功能分类与创建/发现时间排序符合真实数据",
+        "接口与代码移动后更新定位，不用过期行号静默跳到错误位置"
+      ],
+      "boundary": "后端跳转指开发工具的接口/源码视图；后台管理业务页面不在此任务暗中加入。",
+      "status": "todo",
+      "requirements": [
+        "API-03",
+        "API-04",
+        "API-05",
+        "DEBUG-03",
+        "DEBUG-04"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T034.md",
+      "reportFile": "docs/coding/reports/T034.md"
+    },
+    {
+      "id": "T035",
+      "title": "实现需求—界面—技术方案 AI 工作流",
+      "phase": "S1",
+      "dependencies": [
+        "T016",
+        "T017",
+        "T020",
+        "T022",
+        "T023",
+        "T024",
+        "T031",
+        "T032"
+      ],
+      "paths": [
+        "packages/workflows",
+        "apps/desktop/renderer/features/workflow"
+      ],
+      "implementation": [
+        "实现 AI 需求生成/修订、界面生成/修订、技术文档生成/修订，引用用户选择的资料与当前版本",
+        "技术文档包含选型、架构、模块、数据、接口、构建/部署与测试，生成输出经过结构校验",
+        "三个确认节点分别由用户操作，修改上游内容后只失效相关下游阶段"
+      ],
+      "acceptance": [
+        "完成一次从描述到三端设计再到技术方案的完整操作，资料版本可追溯",
+        "AI 输出不合法时可修正，不覆盖已确认版本",
+        "未确认阶段不能被定时器或空回复自动标记确认；导入项目能从现有资料草案进入局部流程"
+      ],
+      "boundary": "这是所开发软件中的确认机制，不代表执行本 Coding 任务时每一步都要再次向用户请求批准。",
+      "status": "todo",
+      "requirements": [
+        "DOC-01",
+        "DOC-03",
+        "DOC-04",
+        "DOC-06",
+        "DOC-07",
+        "DESIGN-04",
+        "GEN-01"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T035.md",
+      "reportFile": "docs/coding/reports/T035.md"
+    },
+    {
+      "id": "T036",
+      "title": "实现实施计划、任务依赖与项目进度",
+      "phase": "S1",
+      "dependencies": [
+        "T035",
+        "T033"
+      ],
+      "paths": [
+        "packages/planner",
+        "apps/desktop/renderer/features/tasks"
+      ],
+      "implementation": [
+        "将确认的需求/界面/技术方案拆为功能和页面任务，每项记录依赖、基线、产物、验收与影响范围",
+        "验证任务 DAG，支持人工调整顺序/范围、暂停任务和追踪覆盖缺口",
+        "建立需求到任务到变更集的索引，显示未实现、待验证、失败和已验收状态"
+      ],
+      "acceptance": [
+        "包含跨页面功能的样本计划无循环且可独立验收",
+        "缺失验收/不存在依赖/循环图被拒绝或修复后才执行",
+        "上游需求变化后只有相关任务需复核，代码生成结束不直接标已验收"
+      ],
+      "boundary": "不凭 AI 自报完成更新验收状态，后续真实验证结果才可推进。",
+      "status": "todo",
+      "requirements": [
+        "DOC-05",
+        "GEN-02",
+        "GEN-07"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T036.md",
+      "reportFile": "docs/coding/reports/T036.md"
+    },
+    {
+      "id": "T037",
+      "title": "实现变更集应用、快照与跨资料恢复",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T004",
+        "T017",
+        "T018",
+        "T021"
+      ],
+      "paths": [
+        "packages/changesets",
+        "apps/desktop/renderer/features/changes"
+      ],
+      "implementation": [
+        "定义 ChangeSet 文件补丁、资料更新、基线哈希、验证步骤和外部影响；应用前检查冲突",
+        "用快照和持久化日志协调文件系统及数据库更新，原子替换可替换文件，故障后可恢复",
+        "实现差异预览、逐项接受、可恢复自动应用策略和一次撤销；外部副作用单独记录"
+      ],
+      "acceptance": [
+        "同时修改源码/文档/记忆并撤销后全部回到对应版本",
+        "在应用中注入失败或崩溃，恢复不留下未标识的混合状态",
+        "基线已变化时拒绝覆盖；选择性接受破坏依赖时提示重新验证"
+      ],
+      "boundary": "不能把本地文件、数据库和远程服务写操作虚构为单一事务；不执行未授权生产迁移。",
+      "status": "done",
+      "requirements": [
+        "GEN-04",
+        "GEN-05",
+        "GEN-08",
+        "SYNC-04",
+        "SYNC-07",
+        "SYNC-08",
+        "EXPORT-07"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T037.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T037.md",
+      "reportFile": "docs/coding/reports/T037.md"
+    },
+    {
+      "id": "T038",
+      "title": "实现功能/页面/元素驱动的前后端生成",
+      "phase": "S1",
+      "dependencies": [
+        "T016",
+        "T020",
+        "T023",
+        "T024",
+        "T033",
+        "T036",
+        "T037"
+      ],
+      "paths": [
+        "packages/implementation-engine",
+        "templates/fastify-backend",
+        "apps/desktop/renderer/features/tasks"
+      ],
+      "implementation": [
+        "按计划读取冻结上下文，生成可运行后端路由/服务/数据访问、前端或 Dart 绑定及必要验证",
+        "对所选页面/功能/元素做局部变更，列出共享组件影响；已有代码按其约定修改",
+        "通过 ChangeSet 应用和构建/行为验证，反馈失败并允许修订或重做，保存实际产物与请求证据"
+      ],
+      "acceptance": [
+        "选表单按钮，AI 生成接口与绑定，三端客户端能真实提交并收到结果",
+        "完成项目后只修改一个业务规则，相关行为更新且无关功能通过回归",
+        "没有后端需求的元素不无故生成接口；缺业务规则保持待补充"
+      ],
+      "boundary": "不得以固定 mock 数据、空函数或只有提示词模板作为功能完成；本任务代码生成必须使用真实模型链路验证。",
+      "status": "todo",
+      "requirements": [
+        "GEN-01",
+        "GEN-03",
+        "GEN-04",
+        "GEN-05",
+        "GEN-06",
+        "GEN-07",
+        "GEN-09",
+        "CTX-03"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T038.md",
+      "reportFile": "docs/coding/reports/T038.md"
+    },
+    {
+      "id": "T039",
+      "title": "实现页面/功能/元素 Bug 排查与修复",
+      "phase": "S1",
+      "dependencies": [
+        "T020",
+        "T028",
+        "T030",
+        "T034",
+        "T037",
+        "T038"
+      ],
+      "paths": [
+        "packages/debugger",
+        "apps/desktop/renderer/features/debug"
+      ],
+      "implementation": [
+        "从所选范围记录复现步骤、日志/请求、环境和必要画面，将脱敏证据交给 AI",
+        "产出假设、证据、拟修改位置及修复变更集，区分推断与已验证根因",
+        "应用后执行原复现和相关回归，展示修复前后差异；无法自动重现则要求人工验证状态"
+      ],
+      "acceptance": [
+        "前端校验错误、后端 500 和移动端请求配置问题各有完整复现/修复记录",
+        "范围外无关项目日志不进入上下文，修复不悄悄扩大范围",
+        "未通过回归或无法复现的问题不显示已解决"
+      ],
+      "boundary": "全局扫描在 T049；此任务实现局部真实排查而非仅向 AI 发送一段错误文本。",
+      "status": "todo",
+      "requirements": [
+        "DEBUG-05",
+        "DEBUG-06",
+        "DEBUG-07",
+        "DEBUG-08",
+        "DEBUG-09",
+        "GEN-06",
+        "GEN-07"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T039.md",
+      "reportFile": "docs/coding/reports/T039.md"
+    },
+    {
+      "id": "T040",
+      "title": "实现重复 Debug 的问题记忆",
+      "phase": "S1",
+      "dependencies": [
+        "T018",
+        "T019",
+        "T039"
+      ],
+      "paths": [
+        "packages/debugger/problem-memory",
+        "apps/desktop/renderer/features/memory"
+      ],
+      "implementation": [
+        "按问题特征及关联对象累计失败尝试，默认同一问题连续三次未通过触发建记忆提示，阈值可调",
+        "处理建立/本次不建/该问题不再提醒，记录复现、证据、失败方案与假设",
+        "再次排查自动关联，解决后记录根因和验证，复发可重新打开"
+      ],
+      "acceptance": [
+        "相同问题达阈值出现提示，不同问题不会错误合计",
+        "拒绝后遵守提醒设置，不私建正式问题记忆",
+        "后续任务能看到失败方案及原因，解决结论来自验证记录"
+      ],
+      "boundary": "问题记忆的建立需要用户在产品中选择；达到阈值本身不表示授权创建。",
+      "status": "todo",
+      "requirements": [
+        "MEM-09",
+        "MEM-10",
+        "MEM-11",
+        "MEM-12",
+        "MEM-13",
+        "DEBUG-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T040.md",
+      "reportFile": "docs/coding/reports/T040.md"
+    },
+    {
+      "id": "T041",
+      "title": "实现 Git 基础可视化操作",
+      "phase": "S1",
+      "dependencies": [
+        "T004",
+        "T005",
+        "T006"
+      ],
+      "paths": [
+        "packages/git",
+        "apps/desktop/renderer/features/git"
+      ],
+      "implementation": [
+        "实现初始化/克隆、状态、差异、暂存、提交、分支、历史、拉取和推送，支持 AI 提交说明建议",
+        "显示仓库身份与凭据状态，产品 GitHub 登录不自动当作仓库推送授权",
+        "变更分支/合并前检查未保存数据，提供保存/贮藏/取消，记录命令结果"
+      ],
+      "acceptance": [
+        "在临时本地远端完成分支提交与推拉，含中文文件名和空格路径",
+        "未提交改动不会在分支操作中丢失，凭据不出现在日志或导出",
+        "用户可以查看所有差异和目标分支，高影响操作标明作用范围"
+      ],
+      "boundary": "只操作测试仓库验证；不为通过验收强推用户仓库或清理未提交工作。",
+      "status": "implemented",
+      "requirements": [
+        "GIT-01",
+        "GIT-02",
+        "GIT-04",
+        "GIT-06",
+        "GIT-07"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T041.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T041.md",
+      "reportFile": "docs/coding/reports/T041.md"
+    },
+    {
+      "id": "T042",
+      "title": "实现 Git 冲突解决与基线联动",
+      "phase": "S1",
+      "dependencies": [
+        "T037",
+        "T041"
+      ],
+      "paths": [
+        "packages/git/conflicts",
+        "apps/desktop/renderer/features/git"
+      ],
+      "implementation": [
+        "实现三方冲突视图、人工/AI 合并草案和解决状态，合并结果纳入 ChangeSet",
+        "分支切换后刷新对象/接口索引与资料基线，保留可恢复记录",
+        "提供单任务隔离 worktree 或普通项目副本的基础接口，供后续并发复用"
+      ],
+      "acceptance": [
+        "制造同文件文本冲突和删除/修改冲突，解决后构建通过",
+        "合并中断可恢复，取消后保留原始改动",
+        "切换分支后代码和当前资料引用一致，不把旧索引当作新分支事实"
+      ],
+      "boundary": "多 Agent 调度由 T050 实现；此处只提供隔离与合并基础，不同时开启多个写入者。",
+      "status": "implemented",
+      "requirements": [
+        "GIT-03",
+        "GIT-04",
+        "GIT-05",
+        "GIT-07"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T042.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T042.md",
+      "reportFile": "docs/coding/reports/T042.md"
+    },
+    {
+      "id": "T043",
+      "title": "实现源码/完整资料导出和恢复",
+      "phase": "S1",
+      "dependencies": [
+        "T003",
+        "T017",
+        "T018",
+        "T032",
+        "T037",
+        "T041"
+      ],
+      "paths": [
+        "packages/project-transfer",
+        "apps/desktop/renderer/features/transfer"
+      ],
+      "implementation": [
+        "导出普通源码目录或 ZIP，完整模式附 Markdown/JSON 文档、五类记忆、备注、结构及关系清单",
+        "导出一致快照和校验，显示长期记忆范围及可选会话/skill/Git历史；过滤密钥和缓存",
+        "导入带资料的源码时验证版本、校验和 ID/身份冲突，提供合并映射；缺元数据按普通源码处理"
+      ],
+      "acceptance": [
+        "完整导出后在新目录恢复，相同对象关系及文档版本可核对",
+        "被过滤凭据不出现于归档；损坏文件报告精确位置",
+        "导出期间发生写入时版本仍一致或主动重试，不能混用快照"
+      ],
+      "boundary": "不引入专有封装或要求所有项目携带 .everyonecode；资料内容不能自动获得执行权限。",
+      "status": "todo",
+      "requirements": [
+        "EXPORT-01",
+        "EXPORT-02",
+        "EXPORT-03",
+        "EXPORT-04",
+        "EXPORT-05",
+        "EXPORT-06",
+        "EXPORT-07",
+        "IMPORT-01"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T043.md",
+      "reportFile": "docs/coding/reports/T043.md"
+    },
+    {
+      "id": "T044",
+      "title": "实现 Windows 打包、更新和可靠性验收",
+      "phase": "S1",
+      "dependencies": [
+        "T005",
+        "T006",
+        "T011",
+        "T015",
+        "T016",
+        "T022",
+        "T037",
+        "T041",
+        "T043"
+      ],
+      "paths": [
+        "apps/desktop",
+        "tooling/release",
+        "tests/reliability",
+        "docs/operations"
+      ],
+      "implementation": [
+        "生成 Windows 安装包及版本元数据，验证安装/卸载/更新不会删除用户项目",
+        "接入崩溃恢复、数据迁移备份、任务恢复与诊断日志脱敏",
+        "按 PRD 建立响应延迟、5000文件索引和资源消耗基准，记录测试硬件与限制"
+      ],
+      "acceptance": [
+        "干净 Windows 环境安装运行、升级后项目和记忆保留",
+        "断电/强杀场景恢复到最后完整快照，未知远程任务不盲重跑",
+        "正常界面/元素选择等指标实测并出报告，不填写想象的数值"
+      ],
+      "boundary": "缺签名证书可生成内部测试包，但公开签名分发验收仍待完成；不自动对外发布安装包。",
+      "status": "todo",
+      "requirements": [
+        "WIN-01",
+        "WIN-05",
+        "WIN-06"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T044.md",
+      "reportFile": "docs/coding/reports/T044.md"
+    },
+    {
+      "id": "T045",
+      "title": "执行三端首发联合验收与交付清单",
+      "phase": "S1",
+      "dependencies": [
+        "T000",
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044"
+      ],
+      "paths": [
+        "tests/e2e/release-s1",
+        "docs/releases/S1",
+        "artifacts/evidence"
+      ],
+      "implementation": [
+        "使用同一业务样本分别覆盖 Web、Android、iOS 的从零生成、源码导入、选择备注、记忆、后端联调、局部修改、调试与构建",
+        "核对三节点确认、四种真实登录、自定义两类 Provider、Git和完整导出，所有前置验证阻塞必须清零",
+        "汇总安装包/示例产物哈希、环境、命令、屏幕证据、支持矩阵及剩余增强清单"
+      ],
+      "acceptance": [
+        "Web 浏览器、Android 设备/模拟器、iOS Apple 环境均有本版本实际运行与构建记录",
+        "无 mock 替代 OAuth/模型/iOS；任一端缺关键证据就标记发布未通过",
+        "交付报告清楚区分首发已实现与 S2～S4 增强，验证所有首发任务实际完成"
+      ],
+      "boundary": "此任务只准备并验证发布材料；对外发布/上架是单独动作，不能将完成文档等同于已经发布。",
+      "status": "todo",
+      "requirements": [
+        "DESIGN-09",
+        "GEN-07",
+        "DEBUG-11"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "all_done",
+      "taskFile": "docs/coding/tasks/T045.md",
+      "reportFile": "docs/coding/reports/T045.md"
+    },
+    {
+      "id": "T046",
+      "title": "实现 TypeScript/Dart 语义引用与代码改名",
+      "phase": "S2",
+      "dependencies": [
+        "T023",
+        "T026",
+        "T032",
+        "T033",
+        "T037"
+      ],
+      "paths": [
+        "packages/refactor",
+        "tooling/dart/analyzer",
+        "apps/desktop/renderer/features/consistency"
+      ],
+      "implementation": [
+        "建立稳定对象、代码符号与引用的索引，覆盖受支持 TS/Dart 节点及前后端接口关联",
+        "区分显示文本、业务名称和代码符号，生成语义重命名计划及所有影响位置",
+        "外部编辑增量刷新索引，同名不同符号不合并；动态引用不能确认时列待核对"
+      ],
+      "acceptance": [
+        "重命名真实元素关联的 TS/Dart 符号，编译和对应行为通过",
+        "样本中同名无关变量及字符串不会误改",
+        "旧基线、重载/别名和动态引用冲突显示清单，不能以全仓文本替换通过验收"
+      ],
+      "boundary": "本任务处理可靠代码引用；自然语言文档、记忆和外部契约迁移由 T047 协调。",
+      "status": "todo",
+      "requirements": [
+        "SYNC-01",
+        "SYNC-02",
+        "SYNC-03",
+        "SYNC-04",
+        "SYNC-05",
+        "SYNC-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T046.md",
+      "reportFile": "docs/coding/reports/T046.md"
+    },
+    {
+      "id": "T047",
+      "title": "实现全局统一改名与跨资料一致性",
+      "phase": "S2",
+      "dependencies": [
+        "T017",
+        "T018",
+        "T031",
+        "T032",
+        "T037",
+        "T046"
+      ],
+      "paths": [
+        "packages/consistency",
+        "apps/desktop/renderer/features/consistency"
+      ],
+      "implementation": [
+        "把代码重命名计划与当前文档、记忆、备注及逻辑结构引用合成统一 ChangeSet",
+        "按引用证据自动更新明确关系，语义歧义/不可编辑附件列待核对；历史版本保留别名记录",
+        "接口契约和数据库字段变化生成兼容/迁移方案；协调验证、自动应用策略、失败恢复与一次撤销"
+      ],
+      "acceptance": [
+        "一次改名更新前后端和所有可靠的当前资料引用，UI显示遗漏数",
+        "同名无关文档不误改，历史事实不被回写；不可编辑附件显示待修订",
+        "验证失败或中途崩溃后恢复一致状态，数据迁移不会被普通改名静默执行"
+      ],
+      "boundary": "所有自然语言出现同一词不等于引用同一对象；存在不确定项时不能声称全量同步成功。",
+      "status": "todo",
+      "requirements": [
+        "SYNC-02",
+        "SYNC-03",
+        "SYNC-04",
+        "SYNC-05",
+        "SYNC-06",
+        "SYNC-07",
+        "SYNC-08",
+        "SYNC-09",
+        "SYNC-10"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T047.md",
+      "reportFile": "docs/coding/reports/T047.md"
+    },
+    {
+      "id": "T048",
+      "title": "实现指定位置接口增删与接口驱动功能",
+      "phase": "S2",
+      "dependencies": [
+        "T020",
+        "T033",
+        "T034",
+        "T037",
+        "T038",
+        "T047"
+      ],
+      "paths": [
+        "packages/api-authoring",
+        "apps/desktop/renderer/features/api"
+      ],
+      "implementation": [
+        "允许选择模块/文件/路由组/源码锚点创建接口，选择现有接口生成页面功能或元素",
+        "接口增删/扩展形成 ChangeSet，包含类型、鉴权、调用方、文档、数据与结构更新",
+        "删除有调用方接口时呈现迁移/替代/同步删除方案，区分清单排序与路由匹配顺序"
+      ],
+      "acceptance": [
+        "指定路由组新增接口实际可调用，并出现在正确功能分类",
+        "指定接口生成 Web/移动调用界面并真实联调",
+        "删除依赖未处理的接口不能通过验证；路由顺序变动不抢占既有匹配"
+      ],
+      "boundary": "用户描述不足时保留拟变更，不猜测敏感业务规则或自动执行数据删除。",
+      "status": "todo",
+      "requirements": [
+        "API-06",
+        "API-07",
+        "API-08",
+        "API-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T048.md",
+      "reportFile": "docs/coding/reports/T048.md"
+    },
+    {
+      "id": "T049",
+      "title": "实现项目全局 Bug 排查",
+      "phase": "S2",
+      "dependencies": [
+        "T033",
+        "T039",
+        "T040",
+        "T048"
+      ],
+      "paths": [
+        "packages/debugger/global",
+        "apps/desktop/renderer/features/debug"
+      ],
+      "implementation": [
+        "实现全局扫描计划，按前端/移动端/后端/接口/配置/依赖分类收集证据",
+        "根据关联图限定每项问题影响，显示已检查/未覆盖/无法验证区域与置信状态",
+        "生成问题列表、修复任务及回归计划，复用问题记忆和 ChangeSet"
+      ],
+      "acceptance": [
+        "同时有页面错误、失效接口和环境配置问题的样本给出可定位证据",
+        "无运行环境区域保持未检查，不被统计为健康",
+        "逐项修复后重新验证，关闭问题依据验证结果而非模型文本"
+      ],
+      "boundary": "不得将一次全仓扫描视为安全审计或完整正确性证明；默认目标为明确的开发/测试环境。",
+      "status": "todo",
+      "requirements": [
+        "DEBUG-05",
+        "DEBUG-06",
+        "DEBUG-07",
+        "DEBUG-08",
+        "DEBUG-09",
+        "DEBUG-10"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T049.md",
+      "reportFile": "docs/coding/reports/T049.md"
+    },
+    {
+      "id": "T050",
+      "title": "实现多窗口 Agent 调度与写入隔离",
+      "phase": "S2",
+      "dependencies": [
+        "T016",
+        "T036",
+        "T037",
+        "T042"
+      ],
+      "paths": [
+        "packages/agent-orchestrator",
+        "apps/desktop/renderer/features/agents"
+      ],
+      "implementation": [
+        "实现多个 Agent 窗口、任务分配、独立模型/范围/预算、并发上限及 Provider 限流队列",
+        "为任务创建独立 worktree 或非 Git 副本，固定源码/资料基线，并记录共享资源占用",
+        "支持暂停、取消、追加输入、关闭窗口后的继续或停止，实时合并所有任务状态"
+      ],
+      "acceptance": [
+        "至少两个 Agent 同时处理不同页面且互不覆盖，四个 Agent 负载有真实记录",
+        "同一项目任务不能直接写共享主目录绕过隔离",
+        "窗口关闭/应用恢复保持正确状态，所有日志和用量有 Agent ID"
+      ],
+      "boundary": "只允许已具备依赖与契约的任务同时运行；并发不能绕过公共预算、执行策略或任务依赖。",
+      "status": "todo",
+      "requirements": [
+        "AGENT-01",
+        "AGENT-02",
+        "AGENT-03",
+        "AGENT-04",
+        "AGENT-08",
+        "GIT-05"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T050.md",
+      "reportFile": "docs/coding/reports/T050.md"
+    },
+    {
+      "id": "T051",
+      "title": "实现 Agent 合并、资料冲突与联合验证",
+      "phase": "S2",
+      "dependencies": [
+        "T015",
+        "T037",
+        "T042",
+        "T047",
+        "T050"
+      ],
+      "paths": [
+        "packages/agent-orchestrator/merge",
+        "packages/consistency",
+        "apps/desktop/renderer/features/agents"
+      ],
+      "implementation": [
+        "将各 Agent 产物变成变更集，检查目标基线并按依赖合并",
+        "处理同文件、接口、共享组件、文档和记忆的并发版本冲突，提供可视化解决",
+        "合并后执行整体验证，父任务汇总真实调用但不重复累计费用，失败保留隔离成果"
+      ],
+      "acceptance": [
+        "不同文件但修改同一接口语义的冲突也能被识别",
+        "两个 Agent 同写一条记忆时不会后写覆盖或生成无提示重复项",
+        "单任务测试均通过但联合行为失败时，项目仍标待修复"
+      ],
+      "boundary": "必须保留用户主工作区未提交变更；合并失败不得清理或丢弃未接受 Agent 产物。",
+      "status": "todo",
+      "requirements": [
+        "AGENT-05",
+        "AGENT-06",
+        "AGENT-07",
+        "AGENT-08"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T051.md",
+      "reportFile": "docs/coding/reports/T051.md"
+    },
+    {
+      "id": "T052",
+      "title": "实现远程模型目录、默认设置与定价管理",
+      "phase": "S3",
+      "dependencies": [
+        "T007",
+        "T012"
+      ],
+      "paths": [
+        "apps/platform-api/modules/catalog",
+        "packages/remote-catalog",
+        "apps/portal/admin"
+      ],
+      "implementation": [
+        "实现 Provider/Model/能力/价格版本目录和管理员增改启停，支持同名模型的不同渠道",
+        "配置输入、输出、缓存读写、阶梯和币种单位，版本生效后不可改写已结算规则",
+        "客户端拉取带版本的目录/远程默认，保留有效缓存及用户覆盖，运行任务固定配置"
+      ],
+      "acceptance": [
+        "两个 Provider 同名模型有独立价格，客户端明确显示来源和生效版本",
+        "断网使用最后配置并提示过期，自定义直连仍可调用",
+        "远程刷新不覆盖用户明确选择，也不把上游密钥返回客户端"
+      ],
+      "boundary": "此任务先实现价格目录，不直接扣款；无服务端价格的官网回退由 T053 实现。",
+      "status": "done",
+      "requirements": [
+        "MODEL-05",
+        "MODEL-06",
+        "MODEL-07",
+        "MODEL-08",
+        "SERVER-02",
+        "SERVER-03",
+        "SERVER-04",
+        "SERVER-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T052.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T052.md",
+      "reportFile": "docs/coding/reports/T052.md"
+    },
+    {
+      "id": "T053",
+      "title": "实现价格来源、官网回退与费用计算",
+      "phase": "S3",
+      "dependencies": [
+        "T015",
+        "T052"
+      ],
+      "paths": [
+        "packages/pricing",
+        "apps/platform-api/modules/pricing",
+        "apps/desktop/renderer/features/usage"
+      ],
+      "implementation": [
+        "实现服务端价格优先、可核验原厂模型价格回退及自定义渠道本地估算，记录来源/版本/抓取时间",
+        "用精确十进制或整数尺度处理分项、阶梯、缓存期限、附加费和舍入；保留原币种",
+        "建立官方价格同步适配及人工核验入口，未知模型或无法查价显示待核对"
+      ],
+      "acceptance": [
+        "无缓存/有缓存/阶梯边界的账单样例可逐项人工核对",
+        "同名未确认原厂模型不会误套价格；估算和服务端已结算分开",
+        "历史账单不被新价格重算；不同币种不直接相加，汇率有来源"
+      ],
+      "boundary": "实现时从官网验证规则，不能硬编码记忆中的最新单价；没有可信价格时禁止按 0 扣费或猜测。",
+      "status": "done",
+      "requirements": [
+        "USAGE-07",
+        "SERVER-03",
+        "SERVER-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T053.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T053.md",
+      "reportFile": "docs/coding/reports/T053.md"
+    },
+    {
+      "id": "T054",
+      "title": "实现账户余额账本与幂等结算",
+      "phase": "S3",
+      "dependencies": [
+        "T007",
+        "T052",
+        "T053"
+      ],
+      "paths": [
+        "apps/platform-api/modules/ledger",
+        "tests/integration/billing"
+      ],
+      "implementation": [
+        "实现入账、预占、结算、释放和调整的不可变账本，以及余额投影与对账",
+        "以数据库事务/并发控制保障余额和预算，逻辑任务与真实上游调用分别记录",
+        "重复通知去重，失败/取消/未知结果保持待核对，支持有审计的测试或人工入账"
+      ],
+      "acceptance": [
+        "并发请求及重复结算不会超额扣款、负余额或双扣",
+        "上游已发生费用但客户端断线的场景能够重放对账",
+        "账单可追溯价格版本/用量/账本，金额计算无浮点漂移"
+      ],
+      "boundary": "自动充值支付渠道未确认；实现入账接口与管理员审计路径，不虚构已接入支付服务。",
+      "status": "done",
+      "requirements": [
+        "SERVER-04",
+        "SERVER-06",
+        "SERVER-07",
+        "SERVER-09",
+        "USAGE-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T054.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T054.md",
+      "reportFile": "docs/coding/reports/T054.md"
+    },
+    {
+      "id": "T055",
+      "title": "实现平台模型网关、限流与用量结算",
+      "phase": "S3",
+      "dependencies": [
+        "T013",
+        "T014",
+        "T052",
+        "T053",
+        "T054"
+      ],
+      "paths": [
+        "apps/platform-api/modules/gateway",
+        "packages/providers"
+      ],
+      "implementation": [
+        "客户端使用平台会话调用网关，服务端校验渠道、余额/预算、限流并持有上游密钥",
+        "转发流式事件、取消及准确的 usage，把真实请求与价格版本送入账本",
+        "配置重试与可见的备用路由，处理结果未知和对账；限制请求日志保存范围"
+      ],
+      "acceptance": [
+        "两个真实渠道完成流式调用、工具结果和费用结算",
+        "上游超时/部分输出后断流/重复回调的费用状态准确，重试不盲重放",
+        "客户端拿不到上游密钥，服务端无需上传完整项目即可使用"
+      ],
+      "boundary": "不将供应商未返回用量的调用标成已精确结算；不跨渠道静默切换模型或数据发送对象。",
+      "status": "done",
+      "requirements": [
+        "SERVER-05",
+        "SERVER-08",
+        "SERVER-09",
+        "SERVER-10",
+        "MODEL-09",
+        "USAGE-01",
+        "USAGE-02",
+        "USAGE-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T055.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T055.md",
+      "reportFile": "docs/coding/reports/T055.md"
+    },
+    {
+      "id": "T056",
+      "title": "实现服务端用户门户与运营后台",
+      "phase": "S3",
+      "dependencies": [
+        "T011",
+        "T052",
+        "T054",
+        "T055"
+      ],
+      "paths": [
+        "apps/portal",
+        "apps/platform-api/modules/admin"
+      ],
+      "implementation": [
+        "实现同账户用户门户：渠道/模型/价格、账单、余额、明细和账户管理",
+        "实现管理员渠道/价格/停用、请求诊断、入账/调整与审计页面",
+        "接入实际 API，状态涵盖空记录、同步延迟、权限不足、未知费用与服务不可用"
+      ],
+      "acceptance": [
+        "普通用户只能查看自己的用量账单，管理员功能有服务端校验",
+        "调整价格和余额后客户端/门户刷新一致，历史账单不变",
+        "所有核心操作可通过网页完成，不以静态样例数据通过验收"
+      ],
+      "boundary": "可准备部署制品；未指定发布环境时不自动创建收费基础设施或公开网站。",
+      "status": "todo",
+      "requirements": [
+        "SERVER-01",
+        "SERVER-02",
+        "SERVER-07",
+        "SERVER-08",
+        "AUTH-06"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T056.md",
+      "reportFile": "docs/coding/reports/T056.md"
+    },
+    {
+      "id": "T057",
+      "title": "实现统计、预算与跨 Agent 费用面板",
+      "phase": "S3",
+      "dependencies": [
+        "T015",
+        "T051",
+        "T053",
+        "T054",
+        "T055",
+        "T056"
+      ],
+      "paths": [
+        "packages/usage",
+        "packages/budget",
+        "apps/desktop/renderer/features/usage",
+        "apps/portal/usage"
+      ],
+      "implementation": [
+        "提供按日期/项目/会话/Agent/Provider/Model 的 Token、费用、缓存和余额统计与 CSV/JSON 导出",
+        "设置会话/项目/全局预算，多个 Agent 共享预算并计入在途预占，达到阈值按策略停止新调用",
+        "账单数据用服务端权威记录，自定义渠道显示参考估算；历史导入用量单列"
+      ],
+      "acceptance": [
+        "明细相加与汇总一致，父子/重试/导入记录不重复计费",
+        "多个 Agent 同时临近预算时无法各自使用过期余额继续无约束发单",
+        "无余额接口/缓存字段时显示不提供或未知；速率与上下文指标口径可核对"
+      ],
+      "boundary": "客户端离线预算只是本地保护；不能把它当作对第三方平台的实际扣款上限保证。",
+      "status": "todo",
+      "requirements": [
+        "USAGE-05",
+        "USAGE-06",
+        "USAGE-07",
+        "USAGE-08",
+        "USAGE-09",
+        "AGENT-08"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T057.md",
+      "reportFile": "docs/coding/reports/T057.md"
+    },
+    {
+      "id": "T058",
+      "title": "实现外部会话与 skill 导入框架",
+      "phase": "S4",
+      "dependencies": [
+        "T003",
+        "T016",
+        "T018",
+        "T043"
+      ],
+      "paths": [
+        "packages/importers/core",
+        "apps/desktop/renderer/features/importers"
+      ],
+      "implementation": [
+        "定义发现、探测版本、列举、转换、去重与结果报告接口，支持用户选择目录/文件及部分内容",
+        "统一会话消息/工具事件/时间/来源/用量的导入模型，保留未知字段或原始副本",
+        "导入只读快照，不执行历史命令；skill 先保存待检查，支持撤销本次导入"
+      ],
+      "acceptance": [
+        "同一资料重复导入无重复会话、记忆或账单",
+        "缺字段、损坏文件、版本不支持、资源缺失有逐项报告",
+        "导入会话可搜索和作为新任务上下文，不自动恢复原工具进程"
+      ],
+      "boundary": "任何来源均需具体适配器；不能以读取纯文本的通用函数假装五个工具全部兼容。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-05",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-08",
+        "MIGRATE-09",
+        "USAGE-06"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T058.md",
+      "reportFile": "docs/coding/reports/T058.md"
+    },
+    {
+      "id": "T059",
+      "title": "实现 OpenCode 会话与 skill 适配器",
+      "phase": "S4",
+      "dependencies": [
+        "T058"
+      ],
+      "paths": [
+        "packages/importers/opencode",
+        "tests/fixtures/importers/opencode"
+      ],
+      "implementation": [
+        "查验目标版本官方文档及样本，优先适配官方 JSON 会话导出，并记录版本与来源",
+        "发现本地公开支持的 skill 根目录/资源，转换名称、作用域和依赖信息",
+        "提供原始 ID+摘要去重、失败报告及脱敏样本"
+      ],
+      "acceptance": [
+        "真实目标版本导出的会话角色、消息、工具与顺序被正确导入",
+        "skill 指令和资源可读取，缺资源被标明",
+        "相同来源重复导入零重复，未知版本明确拒绝或降级"
+      ],
+      "boundary": "未验证的本地数据库/目录格式不得猜测；无法读取时提供官方导出入口并如实记录未覆盖项。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T059.md",
+      "reportFile": "docs/coding/reports/T059.md"
+    },
+    {
+      "id": "T060",
+      "title": "实现 Codex 会话与 skill 适配器",
+      "phase": "S4",
+      "dependencies": [
+        "T058"
+      ],
+      "paths": [
+        "packages/importers/codex",
+        "tests/fixtures/importers/codex"
+      ],
+      "implementation": [
+        "根据目标 Codex 版本的官方文档/公开源码及本地样本识别会话格式和用户覆盖目录",
+        "转换角色、工具、时间、项目及可用用量，保留来源与会话关系；skill 保留资源和作用域",
+        "为桌面/CLI 共享或不同资料位置建立去重与支持清单"
+      ],
+      "acceptance": [
+        "目标版本真实样本可导入，工具事件与普通用户文本区分正确",
+        "读取只发生在选定来源，原数据哈希保持不变",
+        "不支持事件/版本有报告；不导入原账户登录凭据"
+      ],
+      "boundary": "优先检查可用本地实现和官方资料，不基于网上猜测路径；导入不等于能继续原 Codex 内部任务。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T060.md",
+      "reportFile": "docs/coding/reports/T060.md"
+    },
+    {
+      "id": "T061",
+      "title": "实现 Claude Code 会话与 skill 适配器",
+      "phase": "S4",
+      "dependencies": [
+        "T058"
+      ],
+      "paths": [
+        "packages/importers/claude-code",
+        "tests/fixtures/importers/claude-code"
+      ],
+      "implementation": [
+        "查验目标版本的会话结构、项目关联和用户覆盖目录，建立只读转换器",
+        "识别个人/项目 skill 及兼容命令入口，保留 SKILL.md 元数据、配套资源和调用限制",
+        "检查前置工具、相对路径和可能无法迁移的原工具特有能力"
+      ],
+      "acceptance": [
+        "真实会话样本保留顺序、工具调用/结果和来源",
+        "同名个人/项目 skill 可区分，不无提示覆盖",
+        "含原工具专有调用的 skill 明确待转换，不能显示已完全兼容"
+      ],
+      "boundary": "不执行 skill 中脚本来探测兼容；内容导入和启用/执行是不同阶段。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T061.md",
+      "reportFile": "docs/coding/reports/T061.md"
+    },
+    {
+      "id": "T062",
+      "title": "实现 WorkBuddy 会话与 skill 适配器",
+      "phase": "S4",
+      "dependencies": [
+        "T058"
+      ],
+      "paths": [
+        "packages/importers/workbuddy",
+        "tests/fixtures/importers/workbuddy"
+      ],
+      "implementation": [
+        "验证用户目标 WorkBuddy 版本的官方导出/本地可读资料结构，形成版本与样本说明",
+        "实现会话和 skill 两条独立转换路径，识别来源、时间、项目与资源依赖",
+        "处理部分导入、重复内容、加密/无法访问数据及不支持版本，提供可执行的用户操作说明"
+      ],
+      "acceptance": [
+        "至少一个真实目标版本的会话和 skill 样本完整核对",
+        "源资料未修改，失败项不会被计入成功数量",
+        "目录或格式不支持时给出实际原因，不回退伪造字段"
+      ],
+      "boundary": "如果官方未提供可读接口且无合法样本，本适配器保持 blocked；通用导入框架可继续，完整生态验收不能跳过它。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T062.md",
+      "reportFile": "docs/coding/reports/T062.md"
+    },
+    {
+      "id": "T063",
+      "title": "实现 DeepSeek Harness 会话与 skill 适配器",
+      "phase": "S4",
+      "dependencies": [
+        "T058"
+      ],
+      "paths": [
+        "packages/importers/deepseek-harness",
+        "tests/fixtures/importers/deepseek-harness"
+      ],
+      "implementation": [
+        "以 deepseek-ai/deepseek-harness 目标版本为准解析资料根目录、覆盖配置与版本化 JSONL/压缩日志，保留元数据、父子会话和中断状态",
+        "读取项目 .dsh/skills、.agents/skills、用户及自定义根的目录型/扁平 skill，保留调用策略与资源",
+        "CLI/桌面共享资料按身份去重，未来格式拒绝或报告；所有迁移仅在副本中执行"
+      ],
+      "acceptance": [
+        "真实支持版本的普通/压缩日志及父子/中断会话核对通过",
+        "桌面与 CLI 两次发现不会重复，未知未来版本不会被旧解析器误读",
+        "同名 skill、缺资源和依赖原插件的 skill 均给出正确兼容报告"
+      ],
+      "boundary": "官方资料入口已写入 PRD；实施时重新核对版本。不能将导入解释为运行原插件或继承执行权限。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-10",
+        "MIGRATE-11",
+        "MIGRATE-12",
+        "MIGRATE-13",
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-04",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-09"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T063.md",
+      "reportFile": "docs/coding/reports/T063.md"
+    },
+    {
+      "id": "T064",
+      "title": "实现 skill 兼容检查、启用与调用",
+      "phase": "S4",
+      "dependencies": [
+        "T016",
+        "T020",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063"
+      ],
+      "paths": [
+        "packages/skills",
+        "apps/desktop/renderer/features/skills"
+      ],
+      "implementation": [
+        "实现 skill 清单、名称/版本冲突、作用域、用户/模型可调用策略、资源定位与启用状态",
+        "适配已支持的工具名称和依赖，不能映射时禁用相关能力并显示理由",
+        "会话按调用策略加载正文和必要资源，经过上下文预算及执行策略，不将资料本身当授权"
+      ],
+      "acceptance": [
+        "五个来源各有一个受支持 skill 导入、检查、启用并完成真实受控调用",
+        "未启用、缺资源、禁止模型调用的 skill 不会被自动调用",
+        "相对资源限定在已授权范围，历史命令不会在导入或扫描时执行"
+      ],
+      "boundary": "兼容检查通过仅覆盖声明支持的指令和工具；不承诺把任意原平台插件运行时迁入本产品。",
+      "status": "todo",
+      "requirements": [
+        "MIGRATE-05",
+        "MIGRATE-06",
+        "MIGRATE-08",
+        "MIGRATE-09",
+        "MIGRATE-12",
+        "MIGRATE-13"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T064.md",
+      "reportFile": "docs/coding/reports/T064.md"
+    },
+    {
+      "id": "T065",
+      "title": "编写部署、运维、恢复与环境交接说明",
+      "phase": "S4",
+      "dependencies": [
+        "T029",
+        "T044",
+        "T054",
+        "T055",
+        "T056",
+        "T057",
+        "T064"
+      ],
+      "paths": [
+        "tooling/deploy",
+        "docs/operations",
+        "docs/releases"
+      ],
+      "implementation": [
+        "整理平台 API/门户/PostgreSQL 和 macOS Runner 的部署配置、密钥注入、迁移、健康检查与日志",
+        "实现或记录可复现的备份/恢复、账本对账、价格更新及客户端升级回退操作",
+        "在已授权测试环境验证配置，列出签名、邮件、OAuth、模型、支付未定项与负责人输入"
+      ],
+      "acceptance": [
+        "新环境按文档能部署并执行健康检查；备份恢复得到一致账户/账本数据",
+        "配置包和交付清单不含真实密钥，生产与测试参数明确区分",
+        "环境不可用时相应演练保持待验证，报告可用的本地验证证据"
+      ],
+      "boundary": "不擅自创建云账户、收费资源或公开发布；无既定环境时交付可运行配置与待验证项。",
+      "status": "todo",
+      "requirements": [
+        "WIN-06",
+        "SERVER-08",
+        "SERVER-09",
+        "SERVER-10",
+        "EXPORT-07"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T065.md",
+      "reportFile": "docs/coding/reports/T065.md"
+    },
+    {
+      "id": "T066",
+      "title": "执行完整产品回归、需求覆盖与最终验收",
+      "phase": "S4",
+      "dependencies": [
+        "T000",
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T052",
+        "T053",
+        "T054",
+        "T055",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ],
+      "paths": [
+        "tests/e2e/full",
+        "docs/releases/full",
+        "artifacts/evidence"
+      ],
+      "implementation": [
+        "执行 PRD 全部 AC-01～AC-21，逐项核对需求到实现、测试与真实环境证据，覆盖171项编号需求及非功能要求",
+        "重点回归三端、全局改名、并发合并、账单重复事件、五个来源导入和中断恢复",
+        "形成可交付的版本清单、能力支持矩阵、已知限制、迁移说明及未解决问题报告"
+      ],
+      "acceptance": [
+        "每条需求有实际实现路径及验证证据，不以任务卡存在替代实现覆盖",
+        "全部关键外部验证通过，无用跳过/假数据掩盖的功能缺口",
+        "完整交付报告能在新环境复现核心流程；任何未达标要求阻止宣称全功能完成"
+      ],
+      "boundary": "该任务负责查漏、回归和修复必要缺陷，不允许通过删减需求或修改验收条件让结果变绿。",
+      "status": "todo",
+      "requirements": [
+        "WIN-01",
+        "WIN-02",
+        "WIN-03",
+        "WIN-04",
+        "WIN-05",
+        "WIN-06",
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "DOC-01",
+        "DOC-02",
+        "DOC-03",
+        "DOC-04",
+        "DOC-05",
+        "DOC-06",
+        "DOC-07",
+        "DOC-08",
+        "DESIGN-01",
+        "DESIGN-02",
+        "DESIGN-03",
+        "DESIGN-04",
+        "DESIGN-05",
+        "DESIGN-06",
+        "DESIGN-07",
+        "DESIGN-08",
+        "DESIGN-09",
+        "CTX-01",
+        "CTX-02",
+        "CTX-03",
+        "CTX-04",
+        "CTX-05",
+        "CTX-06",
+        "CTX-07",
+        "CTX-08",
+        "CTX-09",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "MEM-04",
+        "MEM-05",
+        "MEM-06",
+        "MEM-07",
+        "MEM-08",
+        "MEM-09",
+        "MEM-10",
+        "MEM-11",
+        "MEM-12",
+        "MEM-13",
+        "STRUCT-01",
+        "STRUCT-02",
+        "STRUCT-03",
+        "STRUCT-04",
+        "STRUCT-05",
+        "STRUCT-06",
+        "GEN-01",
+        "GEN-02",
+        "GEN-03",
+        "GEN-04",
+        "GEN-05",
+        "GEN-06",
+        "GEN-07",
+        "GEN-08",
+        "GEN-09",
+        "IMPORT-01",
+        "IMPORT-02",
+        "IMPORT-03",
+        "IMPORT-04",
+        "IMPORT-05",
+        "IMPORT-06",
+        "IMPORT-07",
+        "IMPORT-08",
+        "IMPORT-09",
+        "IMPORT-10",
+        "IMPORT-11",
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-06",
+        "API-07",
+        "API-08",
+        "API-09",
+        "API-10",
+        "DEBUG-01",
+        "DEBUG-02",
+        "DEBUG-03",
+        "DEBUG-04",
+        "DEBUG-05",
+        "DEBUG-06",
+        "DEBUG-07",
+        "DEBUG-08",
+        "DEBUG-09",
+        "DEBUG-10",
+        "DEBUG-11",
+        "GIT-01",
+        "GIT-02",
+        "GIT-03",
+        "GIT-04",
+        "GIT-05",
+        "GIT-06",
+        "GIT-07",
+        "SYNC-01",
+        "SYNC-02",
+        "SYNC-03",
+        "SYNC-04",
+        "SYNC-05",
+        "SYNC-06",
+        "SYNC-07",
+        "SYNC-08",
+        "SYNC-09",
+        "SYNC-10",
+        "MODEL-01",
+        "MODEL-02",
+        "MODEL-03",
+        "MODEL-04",
+        "MODEL-05",
+        "MODEL-06",
+        "MODEL-07",
+        "MODEL-08",
+        "MODEL-09",
+        "SERVER-01",
+        "SERVER-02",
+        "SERVER-03",
+        "SERVER-04",
+        "SERVER-05",
+        "SERVER-06",
+        "SERVER-07",
+        "SERVER-08",
+        "SERVER-09",
+        "SERVER-10",
+        "USAGE-01",
+        "USAGE-02",
+        "USAGE-03",
+        "USAGE-04",
+        "USAGE-05",
+        "USAGE-06",
+        "USAGE-07",
+        "USAGE-08",
+        "USAGE-09",
+        "AGENT-01",
+        "AGENT-02",
+        "AGENT-03",
+        "AGENT-04",
+        "AGENT-05",
+        "AGENT-06",
+        "AGENT-07",
+        "AGENT-08",
+        "MIGRATE-01",
+        "MIGRATE-02",
+        "MIGRATE-03",
+        "MIGRATE-04",
+        "MIGRATE-05",
+        "MIGRATE-06",
+        "MIGRATE-07",
+        "MIGRATE-08",
+        "MIGRATE-09",
+        "MIGRATE-10",
+        "MIGRATE-11",
+        "MIGRATE-12",
+        "MIGRATE-13",
+        "EXPORT-01",
+        "EXPORT-02",
+        "EXPORT-03",
+        "EXPORT-04",
+        "EXPORT-05",
+        "EXPORT-06",
+        "EXPORT-07"
+      ],
+      "contractReady": false,
+      "report": null,
+      "dependencyPolicy": "all_done",
+      "taskFile": "docs/coding/tasks/T066.md",
+      "reportFile": "docs/coding/reports/T066.md"
+    }
+  ]
+}

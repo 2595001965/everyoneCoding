@@ -1,0 +1,295 @@
+{
+  "recordedAt": "2026-10-19T01:08:09.588Z",
+  "task": {
+    "id": "T055",
+    "title": "实现平台模型网关、限流与用量结算",
+    "phase": "S3",
+    "dependencies": [
+      "T013",
+      "T014",
+      "T052",
+      "T053",
+      "T054"
+    ],
+    "paths": [
+      "apps/platform-api/modules/gateway",
+      "packages/providers"
+    ],
+    "implementation": [
+      "客户端使用平台会话调用网关，服务端校验渠道、余额/预算、限流并持有上游密钥",
+      "转发流式事件、取消及准确的 usage，把真实请求与价格版本送入账本",
+      "配置重试与可见的备用路由，处理结果未知和对账；限制请求日志保存范围"
+    ],
+    "acceptance": [
+      "两个真实渠道完成流式调用、工具结果和费用结算",
+      "上游超时/部分输出后断流/重复回调的费用状态准确，重试不盲重放",
+      "客户端拿不到上游密钥，服务端无需上传完整项目即可使用"
+    ],
+    "boundary": "不将供应商未返回用量的调用标成已精确结算；不跨渠道静默切换模型或数据发送对象。",
+    "status": "implemented",
+    "requirements": [
+      "SERVER-05",
+      "SERVER-08",
+      "SERVER-09",
+      "SERVER-10",
+      "MODEL-09",
+      "USAGE-01",
+      "USAGE-02",
+      "USAGE-04"
+    ],
+    "contractReady": true,
+    "report": "docs/coding/reports/T055.md",
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T055.md",
+    "reportFile": "docs/coding/reports/T055.md"
+  },
+  "external": {
+    "directory": "artifacts/evidence/T055/external/2026-10-19T01-01-50.638Z",
+    "summaryHash": "c23250399df7b51bcd34a7ad91de45a5b04298040aebdd8373cfdaaf1725b6cc",
+    "recordedAt": "2026-10-19T01:02:19.006Z",
+    "result": "incomplete",
+    "results": [
+      {
+        "endpoint": "openai-responses",
+        "result": "failed",
+        "reason": "Real gateway stream/tool/usage/precise settlement failed; inspect sanitized channel evidence",
+        "calls": [
+          {
+            "attemptId": "5b786d5d-29a1-483f-8876-87df2db0ee67",
+            "settlement": {
+              "status": "reconciling"
+            }
+          }
+        ]
+      },
+      {
+        "endpoint": "anthropic-messages",
+        "result": "failed",
+        "reason": "Real gateway stream/tool/usage/precise settlement failed; inspect sanitized channel evidence",
+        "calls": [
+          {
+            "attemptId": "7d882ddf-7129-44aa-b487-56a1809627c0",
+            "settlement": {
+              "status": "reconciling"
+            }
+          }
+        ]
+      }
+    ],
+    "preflight": {
+      "phase": "channel-verification",
+      "configurationSupplied": true,
+      "credentialPrompts": 1,
+      "databaseStarted": true,
+      "gatewayInvocations": 2
+    },
+    "releaseReady": false,
+    "channels": [
+      {
+        "path": "artifacts/evidence/T055/external/2026-10-19T01-01-50.638Z/channel-0.json",
+        "sha256": "d8cde4307daa7c9e62ae827f7c63d961089bb54ad9446b8ca96f8ac07d3f31f0",
+        "endpoint": "openai-responses",
+        "calls": [
+          {
+            "logicalRequestId": "6cb5c7e6-456c-4af4-9b80-688982c92ba0",
+            "attemptId": "5b786d5d-29a1-483f-8876-87df2db0ee67",
+            "state": "unknown",
+            "toolCount": 0,
+            "usageStatus": "unknown",
+            "settlement": {
+              "status": "reconciling"
+            },
+            "savedUsage": null,
+            "charged": null,
+            "attempts": [
+              {
+                "id": "3ff6ddf9-7085-4243-806b-a0f4d6a82e88",
+                "state": "unknown",
+                "http_status": 200,
+                "upstream_id": null,
+                "response_id": null
+              }
+            ],
+            "errorEvents": [
+              {
+                "sequence": 6,
+                "kind": "error",
+                "metadata": {
+                  "category": "protocol-or-stream",
+                  "remoteResult": "unknown",
+                  "automaticRetry": false,
+                  "failureCode": "UNKNOWN"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "artifacts/evidence/T055/external/2026-10-19T01-01-50.638Z/channel-1.json",
+        "sha256": "54e82b5bda7ac2f1eabcf46e37f9656cdfe051384c6d78f49f462124ab328ec8",
+        "endpoint": "anthropic-messages",
+        "calls": [
+          {
+            "logicalRequestId": "670572a2-5dc9-4bc6-b94c-754f950b2ed6",
+            "attemptId": "7d882ddf-7129-44aa-b487-56a1809627c0",
+            "state": "unknown",
+            "toolCount": 0,
+            "usageStatus": "unknown",
+            "settlement": {
+              "status": "reconciling"
+            },
+            "savedUsage": null,
+            "charged": null,
+            "attempts": [
+              {
+                "id": "9ac4fda1-763a-4e70-bf50-0e26d159c46e",
+                "state": "unknown",
+                "http_status": 503,
+                "upstream_id": null,
+                "response_id": null
+              }
+            ],
+            "errorEvents": [
+              {
+                "sequence": 5,
+                "kind": "error",
+                "metadata": {
+                  "category": "http",
+                  "httpStatus": 503
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "native": {
+    "observed": true,
+    "checks": [
+      {
+        "mode": "native",
+        "exitCode": 2147483651,
+        "signal": null,
+        "stdout": "\r\n",
+        "stderr": ""
+      },
+      {
+        "mode": "node",
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "v24.21.0\r\n",
+        "stderr": ""
+      }
+    ],
+    "sandboxChanged": false
+  },
+  "sourceSnapshots": [
+    {
+      "path": "packages/contracts/src/models.ts",
+      "previousVerifiedHash": "10add9e5a558f4cbac9fb51f9a9af104725d63c66c01df0af01db2287de12783",
+      "beforeThisTurnHash": "10add9e5a558f4cbac9fb51f9a9af104725d63c66c01df0af01db2287de12783",
+      "currentHash": "10add9e5a558f4cbac9fb51f9a9af104725d63c66c01df0af01db2287de12783"
+    },
+    {
+      "path": "packages/pricing/src/index.ts",
+      "previousVerifiedHash": "d99e8998b3798e5e32271261b27655749ab90030786448e065dc35f204344404",
+      "beforeThisTurnHash": "d99e8998b3798e5e32271261b27655749ab90030786448e065dc35f204344404",
+      "currentHash": "d99e8998b3798e5e32271261b27655749ab90030786448e065dc35f204344404"
+    },
+    {
+      "path": "apps/platform-api/src/modules/gateway/invoke.ts",
+      "previousVerifiedHash": "f4790a03bae3a68316366c763ed4271df7c25c4f5de1e99fc11f4369fa35f879",
+      "beforeThisTurnHash": "f4790a03bae3a68316366c763ed4271df7c25c4f5de1e99fc11f4369fa35f879",
+      "currentHash": "f4790a03bae3a68316366c763ed4271df7c25c4f5de1e99fc11f4369fa35f879"
+    },
+    {
+      "path": "apps/platform-api/src/modules/gateway/service.ts",
+      "previousVerifiedHash": "91e6e3260a7742258b8fb85ff0eaf799b30a0be9fd726a4f428324b39c7891b3",
+      "beforeThisTurnHash": "91e6e3260a7742258b8fb85ff0eaf799b30a0be9fd726a4f428324b39c7891b3",
+      "currentHash": "91e6e3260a7742258b8fb85ff0eaf799b30a0be9fd726a4f428324b39c7891b3"
+    },
+    {
+      "path": "tests/fixtures/gateway.mjs",
+      "previousVerifiedHash": "2fb75b4924c36b1e613553b561ab7f5cca14c36c39199ce85ba04e2cd69bed56",
+      "beforeThisTurnHash": "2fb75b4924c36b1e613553b561ab7f5cca14c36c39199ce85ba04e2cd69bed56",
+      "currentHash": "2fb75b4924c36b1e613553b561ab7f5cca14c36c39199ce85ba04e2cd69bed56"
+    },
+    {
+      "path": "tests/integration/billing/gateway.test.mjs",
+      "previousVerifiedHash": "072a4fb593b9338fe3bc3acda8d94283a82e1a978c4ecb15df02c245e42c0749",
+      "beforeThisTurnHash": "072a4fb593b9338fe3bc3acda8d94283a82e1a978c4ecb15df02c245e42c0749",
+      "currentHash": "072a4fb593b9338fe3bc3acda8d94283a82e1a978c4ecb15df02c245e42c0749"
+    },
+    {
+      "path": "tests/contracts/gateway-verification.test.mjs",
+      "previousVerifiedHash": "4205033eb23763f944f7e3d505c06e3e91a05d569904495f0ce9e202ffe05cce",
+      "beforeThisTurnHash": "4205033eb23763f944f7e3d505c06e3e91a05d569904495f0ce9e202ffe05cce",
+      "currentHash": "4205033eb23763f944f7e3d505c06e3e91a05d569904495f0ce9e202ffe05cce"
+    },
+    {
+      "path": "tooling/verify-gateway-external.mjs",
+      "previousVerifiedHash": "89df3aded3c434c2b88e347c67fad1bba090341274180416d6a217b9c6244992",
+      "beforeThisTurnHash": "89df3aded3c434c2b88e347c67fad1bba090341274180416d6a217b9c6244992",
+      "currentHash": "89df3aded3c434c2b88e347c67fad1bba090341274180416d6a217b9c6244992"
+    },
+    {
+      "path": "tooling/gateway-verification-input.mjs",
+      "previousVerifiedHash": "28795106a04e17e9f7c693c8f188f1528f6f576f1d7a6596d220da45ab1d9990",
+      "beforeThisTurnHash": "28795106a04e17e9f7c693c8f188f1528f6f576f1d7a6596d220da45ab1d9990",
+      "currentHash": "28795106a04e17e9f7c693c8f188f1528f6f576f1d7a6596d220da45ab1d9990"
+    },
+    {
+      "path": "tooling/handoff-gateway.mjs",
+      "previousVerifiedHash": "67d8108765007314226c1b5debe1053b3559c4bd1e25534e9d690a2e4f45c0fe",
+      "beforeThisTurnHash": "67d8108765007314226c1b5debe1053b3559c4bd1e25534e9d690a2e4f45c0fe",
+      "currentHash": "67d8108765007314226c1b5debe1053b3559c4bd1e25534e9d690a2e4f45c0fe"
+    }
+  ],
+  "previousBuildObservation": {
+    "matchingArtifacts": 124,
+    "totalArtifacts": 129,
+    "desktopArtifactsChangedOrMissing": 5,
+    "reason": "T028 separately changed desktop integration and built current workspace before this T055 followup; old native/renderer build hashes cannot represent the current desktop"
+  },
+  "existingOtherTaskChangesSinceT055Start": [
+    "T028"
+  ],
+  "taskIndexHash": "b4cddc39bb32af517949bd8b7ac2ed2af196a1303274f8e94b3b5a564a4e991c",
+  "officialPriceRecheck": {
+    "verifiedAt": "2026-10-19T01:08:09.591Z",
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "https://developers.openai.com/api/docs/pricing",
+      "https://platform.claude.com/docs/en/about-claude/pricing"
+    ],
+    "openai": {
+      "model": "gpt-6-luna",
+      "usdPerMillion": {
+        "input": "0.10",
+        "output": "0.50",
+        "cacheRead": "0.01",
+        "cacheWrite": "0.125"
+      },
+      "aboveInputTokens": 272000,
+      "longContextMultipliers": {
+        "inputAndCache": "2",
+        "output": "1.5"
+      }
+    },
+    "anthropic": {
+      "model": "claude-haiku-4-5-20251001",
+      "usdPerMillion": {
+        "input": "1",
+        "output": "5",
+        "cacheRead": "0.10",
+        "cacheWrite5m": "1.25",
+        "cacheWrite1h": "2"
+      }
+    },
+    "matchesConfiguredRates": true,
+    "scope": "Manually read current official pages, reseller billing policy remains based on user confirmation; no exporter or supplier billing acceptance claimed"
+  },
+  "releaseReady": false
+}

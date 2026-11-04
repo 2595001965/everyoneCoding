@@ -1,0 +1,23 @@
+✖ two identities bound to the same real directory cannot trash/rebind while a real Git probe holds it (688.521ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 836.2625
+
+✖ failing tests:
+
+test at tests\contracts\git-source-lease.test.mjs:12:1
+✖ two identities bound to the same real directory cannot trash/rebind while a real Git probe holds it (688.521ms)
+  Error [ContractValidationError]: CONFLICT at $.root: 目录包含其他受管理项目；先分别处理，禁止递归删除父目录
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at ProjectService.prepareTrash (file:///F:/code/program/everyonecode/packages/projects/dist/index.js:215:21)
+      at async ProjectService.beginTrash (file:///F:/code/program/everyonecode/packages/projects/dist/index.js:228:29)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/git-source-lease.test.mjs:25:19)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    issues: [ { code: 'CONFLICT', path: '$.root', message: '目录包含其他受管理项目；先分别处理，禁止递归删除父目录' } ]
+  }

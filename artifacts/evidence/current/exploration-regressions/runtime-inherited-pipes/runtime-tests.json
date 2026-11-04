@@ -1,0 +1,122 @@
+{
+  "recordedAt": "2026-10-26T05:58:37.908Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32"
+  },
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-MjFOAP",
+  "results": [
+    {
+      "name": "root-exit-with-live-descendant-inherited-pipes-0",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "0eafee0f-ae27-4ac0-a880-f248f53912b4",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "0d0ade9d-14c9-4346-9e74-3c1087373ef9",
+            "projectId": "d0cbb7a8-17eb-4509-8799-1d41323b6147"
+          },
+          "correlation": {
+            "requestId": "7cb94a57-9e9e-4854-bc00-ab7d55ece029",
+            "jobId": "0eafee0f-ae27-4ac0-a880-f248f53912b4"
+          },
+          "steps": [
+            {
+              "id": "8b03630c-a043-4fd8-b09a-d0fb7a15e6f5",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require('node:fs');const{spawn}=require('node:child_process');const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:['ignore',process.stdout,process.stderr],windowsHide:true});fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-MjFOAP\\\\inherited-pipes-0.pid\",String(child.pid));process.stdout.write('最后一片中文🙂无换行',()=>process.exit(0));"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-MjFOAP",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 6,
+        "createdAt": "2026-10-26T05:58:25.168Z",
+        "updatedAt": "2026-10-26T05:58:31.952Z",
+        "steps": [
+          {
+            "id": "8b03630c-a043-4fd8-b09a-d0fb7a15e6f5",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-26T05:58:25.201Z",
+            "finishedAt": "2026-10-26T05:58:31.940Z",
+            "elapsedMs": 6724,
+            "exitCode": 0
+          }
+        ],
+        "logsTruncated": false
+      },
+      "childPid": 46680,
+      "descendantExited": true
+    },
+    {
+      "name": "root-exit-with-live-descendant-inherited-pipes-7",
+      "result": "passed",
+      "job": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "68e1578f-1853-4706-8859-bce5ab1c238b",
+          "name": "真实进程验收",
+          "scope": {
+            "identityId": "db1fe3dd-789e-46a2-bc1d-96eae7b64a9a",
+            "projectId": "2ed16552-bd32-4cf1-8672-c1e9db12d116"
+          },
+          "correlation": {
+            "requestId": "7c08d2dc-67af-4fab-975b-159e96fbb1fa",
+            "jobId": "68e1578f-1853-4706-8859-bce5ab1c238b"
+          },
+          "steps": [
+            {
+              "id": "6a970bf7-d642-4f49-99f2-af97e943239c",
+              "name": "运行真实Node",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "const fs=require('node:fs');const{spawn}=require('node:child_process');const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:['ignore',process.stdout,process.stderr],windowsHide:true});fs.writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-中文 空格-MjFOAP\\\\inherited-pipes-7.pid\",String(child.pid));process.stdout.write('最后一片中文🙂无换行',()=>process.exit(7));"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-中文 空格-MjFOAP",
+              "timeoutMs": 20000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "failed",
+        "recovery": "retryable",
+        "attempt": 1,
+        "sequence": 5,
+        "createdAt": "2026-10-26T05:58:32.107Z",
+        "updatedAt": "2026-10-26T05:58:37.880Z",
+        "steps": [
+          {
+            "id": "6a970bf7-d642-4f49-99f2-af97e943239c",
+            "state": "failed",
+            "attempt": 1,
+            "startedAt": "2026-10-26T05:58:32.133Z",
+            "finishedAt": "2026-10-26T05:58:37.879Z",
+            "elapsedMs": 5734,
+            "exitCode": 7,
+            "reason": "Process exited with a nonzero exit code"
+          }
+        ],
+        "error": {
+          "code": "UNAVAILABLE",
+          "message": "Process exited with a nonzero exit code",
+          "retryable": true
+        },
+        "logsTruncated": false
+      },
+      "childPid": 53888,
+      "descendantExited": true
+    }
+  ]
+}

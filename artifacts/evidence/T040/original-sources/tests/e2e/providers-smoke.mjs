@@ -1,0 +1,72 @@
+import { _electron } from 'playwright';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { LocalStore } from '../../packages/storage/dist/index.js';
+import { ProviderRepository } from '../../packages/providers/dist/index.js';
+import { providerCommand } from '../../packages/providers/dist/protocol.js';
+import { root } from '../../tooling/process.mjs';
+const evidence = process.env.EVERYONECODE_EVIDENCE_DIR ?? resolve(root, 'artifacts/evidence/current/providers-ui'); await mkdir(evidence, { recursive: true }); await mkdir(resolve(root, 'artifacts/runtime'), { recursive: true });
+const userData = await mkdtemp(resolve(root, 'artifacts/runtime/T012-desktop-')); const database = resolve(userData, 'storage/everyonecode.sqlite'); const checks = [];
+const fixtureCredential = 'fixture-' + randomUUID(); let mode = 'valid'; let received = 0; let seenAuth;
+const server = createServer((req, res) => { received++; seenAuth = req.headers.authorization;
+  if (mode === 'wait') return;
+  if (mode === 'unauthorized' || req.headers.authorization !== 'Bearer ' + fixtureCredential) { res.writeHead(401, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ error: fixtureCredential })); }
+  res.writeHead(200, { 'content-type': 'application/json' }); res.end(mode === 'bad' ? '{invalid' : JSON.stringify({ data: [{ id: 'shared-model', object: 'model' }] }));
+}); await new Promise(r => server.listen(0, '127.0.0.1', r)); const port = server.address().port; const address = 'http://127.0.0.1:' + port + '/v1';
+let app, page, scope, a, b, ma, mb;
+const panel = () => page.getByRole('region', { name: '模型与渠道', exact: true });
+const status = text => panel().getByRole('status').filter({ hasText: text }).waitFor();
+async function launch() { app = await _electron.launch({ args: ['apps/desktop'], cwd: root, env: { ...process.env, EVERYONECODE_AUTOMATED: '1', EVERYONECODE_USER_DATA: userData } }); page = await app.firstWindow(); page.setDefaultTimeout(45000); await page.getByRole('status').filter({ hasText: '工作台已读取' }).waitFor(); await page.getByLabel('任务终端区域', { exact: true }).uncheck(); await page.getByLabel('属性与上下文', { exact: true }).uncheck(); scope = (await page.evaluate(() => window.everyonecode.storage())).scope; }
+async function open() { const tab = page.getByRole('tab', { name: '模型与渠道', exact: true }); if (await tab.count()) await tab.click(); else await page.getByLabel('打开工作台标签', { exact: true }).selectOption('模型与渠道'); await panel().getByRole('button', { name: '读取模型目录', exact: true }).click(); await status('模型目录已读取'); }
+async function call(payload, targetScope = scope) { const result = await page.evaluate(command => window.everyonecode.providers(command), providerCommand(targetScope, payload)); assert.equal(result.ok, true, JSON.stringify(result.error)); return result.value; }
+async function view() { return (await call({ action: 'read' })).view; }
+async function capture(name, target = panel().getByRole('heading', { name: '模型与渠道', exact: true })) { await target.scrollIntoViewIfNeeded(); await page.screenshot({ path: resolve(evidence, name) }); }
+async function addProvider(name) { await panel().getByLabel('已有 Provider', { exact: true }).selectOption(''); await panel().getByLabel('Provider 名称', { exact: true }).fill(name); await panel().getByLabel('Provider Base URL', { exact: true }).fill(address); await panel().getByRole('button', { name: '保存 Provider', exact: true }).click(); await status('Provider 已保存'); return (await view()).providers.find(p => p.name === name); }
+async function addModel() { await panel().getByLabel('模型标识', { exact: true }).fill('shared-model'); await panel().getByLabel('模型别名', { exact: true }).fill('同名模型'); await panel().getByRole('button', { name: '保存模型', exact: true }).click(); await status('模型已保存'); const providerId = await panel().getByLabel('已有 Provider', { exact: true }).inputValue(); return (await view()).models.find(m => m.model.providerId === providerId); }
+try {
+  await launch(); await open(); a = await addProvider('渠道 A'); ma = await addModel(); b = await addProvider('渠道 B'); mb = await addModel();
+  assert.notEqual(ma.ref.stableId, mb.ref.stableId); assert.equal((await view()).models.length, 2);
+  await panel().getByLabel('选择 Provider / Model', { exact: true }).selectOption(ma.ref.stableId); await panel().getByRole('button', { name: '设为用户默认', exact: true }).click(); await status('用户默认已保存');
+  await panel().getByRole('button', { name: '固定本次模型配置', exact: true }).click(); await status('本次模型配置已固定'); assert.match(await panel().getByLabel('固定模型结果', { exact: true }).innerText(), /渠道 A.*unknown/);
+  await panel().getByLabel('选择 Provider / Model', { exact: true }).selectOption(mb.ref.stableId); await panel().getByRole('button', { name: '设为用户默认', exact: true }).click(); await status('用户默认已保存'); assert.equal((await view()).userDefault.providerId, b.ref.stableId);
+  await capture('models-same-name-defaults.png', panel().getByRole('heading', { name: '默认模型与本次选择', exact: true })); checks.push({ name: 'same-name-local-models-default-and-pinned-snapshot', result: 'passed' });
+  await panel().getByLabel('已有 Provider', { exact: true }).selectOption(a.ref.stableId); await panel().getByLabel('Provider 凭据', { exact: true }).fill(fixtureCredential); await panel().getByRole('button', { name: '保存系统凭据', exact: true }).click(); await status('系统凭据已保存'); assert.equal(await panel().getByLabel('Provider 凭据', { exact: true }).inputValue(), '');
+  a = (await view()).providers.find(p => p.ref.stableId === a.ref.stableId);
+  const encrypted = await readFile(resolve(userData, 'secrets/providers', a.credentialRef + '.bin')); assert.ok(!encrypted.includes(Buffer.from(fixtureCredential))); assert.ok(!(await readFile(database)).includes(Buffer.from(fixtureCredential)));
+  const actualCrypto = await app.evaluate(({ safeStorage }, data) => { const payload = JSON.parse(safeStorage.decryptString(Buffer.from(data.bytes))); return { available: safeStorage.isEncryptionAvailable(), matches: payload.secret === data.expected, ownerBound: payload.owner.identityId === data.identityId && payload.owner.providerId === data.providerId }; }, { bytes: [...encrypted], expected: fixtureCredential, identityId: scope.identityId, providerId: a.ref.stableId });
+  assert.deepEqual(actualCrypto, { available: true, matches: true, ownerBound: true }); assert.ok(!JSON.stringify(await call({ action: 'read' })).includes(fixtureCredential));
+  const rejected = await page.evaluate(command => window.everyonecode.providers(command).then(() => false, () => true), { ...providerCommand(scope, { action: 'read' }), payload: { action: 'export-credential', providerId: a.ref.stableId } }); assert.equal(rejected, true);
+  await panel().getByRole('button', { name: '测试连接并读取模型', exact: true }).click(); await status('连接诊断已结束'); assert.match(await panel().getByLabel('连接诊断结果', { exact: true }).innerText(), /passed/); assert.equal(seenAuth, 'Bearer ' + fixtureCredential); await capture('models-connection-passed.png', panel().getByLabel('连接诊断结果', { exact: true }));
+  const linkStore = new LocalStore(database); const beforeBindingCheck = received;
+  try { const repo = new ProviderRepository(linkStore); let bp = repo.provider(scope, b.ref.stableId); repo.execute(scope, { action: 'attach-credential', providerId: b.ref.stableId, expectedVersion: bp.ref.version, credentialRef: a.credentialRef });
+    const denied = await page.evaluate(c => window.everyonecode.providers(c), providerCommand(scope, { action: 'diagnose', providerId: b.ref.stableId })); assert.equal(denied.ok, false); assert.equal(denied.error.code, 'UNAVAILABLE'); assert.equal(received, beforeBindingCheck);
+    bp = repo.provider(scope, b.ref.stableId); repo.execute(scope, { action: 'attach-credential', providerId: b.ref.stableId, expectedVersion: bp.ref.version, credentialRef: null });
+  } finally { linkStore.close(); }
+  checks.push({ name: 'real-Windows-safeStorage-encryption-IPC-no-export-and-HTTP-auth', result: 'passed', cipherBytes: encrypted.length });
+  mode = 'unauthorized'; await panel().getByRole('button', { name: '测试连接并读取模型', exact: true }).click(); await status('连接诊断已结束'); assert.match(await panel().getByLabel('连接诊断结果', { exact: true }).innerText(), /authentication.*401/); assert.ok(!(await page.content()).includes(fixtureCredential)); await capture('models-authentication-failure.png', panel().getByLabel('连接诊断结果', { exact: true }));
+  mode = 'bad'; await panel().getByRole('button', { name: '测试连接并读取模型', exact: true }).click(); await status('连接诊断已结束'); assert.match(await panel().getByLabel('连接诊断结果', { exact: true }).innerText(), /协议层：JSON/); await capture('models-protocol-failure.png', panel().getByLabel('连接诊断结果', { exact: true }));
+  mode = 'wait'; const before = received; await panel().getByRole('button', { name: '测试连接并读取模型', exact: true }).click(); while (received === before) await new Promise(r => setTimeout(r, 50)); await panel().getByRole('button', { name: '取消连接诊断', exact: true }).click(); await status('连接诊断已结束'); assert.match(await panel().getByLabel('连接诊断结果', { exact: true }).innerText(), /cancelled/);
+  server.closeAllConnections(); await new Promise(r => server.close(r)); await panel().getByRole('button', { name: '测试连接并读取模型', exact: true }).click(); await status('连接诊断已结束'); assert.match(await panel().getByLabel('连接诊断结果', { exact: true }).innerText(), /地址层/); await capture('models-address-failure.png', panel().getByLabel('连接诊断结果', { exact: true }));
+  checks.push({ name: 'authentication-protocol-address-and-real-cancel-failures', result: 'passed' });
+  const store = new LocalStore(database); try { const repo = new ProviderRepository(store); const current = repo.provider(scope, a.ref.stableId); repo.execute(scope, { action: 'save-provider', id: a.ref.stableId, expectedVersion: current.ref.version, name: '渠道 A 外部更新', source: current.source, endpointTypes: current.endpointTypes, settings: current.settings }); } finally { store.close(); }
+  await panel().getByLabel('Provider 名称', { exact: true }).fill('不应覆盖的草稿'); assert.equal(await panel().getByLabel('已有 Provider', { exact: true }).isDisabled(), true);
+  await panel().getByRole('button', { name: '保存 Provider', exact: true }).click(); await panel().getByRole('alert').waitFor(); assert.equal(await panel().getByLabel('Provider 名称', { exact: true }).inputValue(), '不应覆盖的草稿'); await capture('models-conflict-preserves-draft.png', panel().getByRole('alert'));
+  await panel().getByRole('button', { name: '读取模型目录', exact: true }).click(); await status('模型目录已读取'); assert.equal(await panel().getByLabel('Provider 名称', { exact: true }).inputValue(), '渠道 A 外部更新'); checks.push({ name: 'CAS-conflict-draft-preserved-and-explicit-reload', result: 'passed' });
+  const wrong = await page.evaluate(c => window.everyonecode.providers(c), providerCommand({ ...scope, identityId: b.ref.stableId }, { action: 'read' })); assert.equal(wrong.ok, false);
+  const foreign = await app.evaluate(async ({ BrowserWindow }, data) => { const window = new BrowserWindow({ show: false, webPreferences: { preload: data.preload, sandbox: true, nodeIntegration: false, contextIsolation: true } }); try { await window.loadURL('everyonecode://app/index.html'); return await window.webContents.executeJavaScript(`window.everyonecode.providers(${JSON.stringify(data.command)}).then(()=>false,error=>String(error).includes('Rejected IPC sender'))`); } finally { window.destroy(); } }, { preload: resolve(root, 'apps/desktop/dist/node/preload.cjs'), command: providerCommand(scope, { action: 'read' }) }); assert.equal(foreign, true);
+  assert.deepEqual(await page.evaluate(() => [typeof window.require, typeof window.process]), ['undefined', 'undefined']);
+  await app.close(); app = undefined; await launch(); await open(); const reopened = await view(); assert.equal(reopened.providers.length, 2); assert.equal(reopened.userDefault.providerId, b.ref.stableId); assert.equal(reopened.providers.find(p => p.ref.stableId === a.ref.stableId).credentialRef, a.credentialRef);
+  // Real protocol fixture is offline; the saved local configuration and defaults still resolve.
+  const resolved = await call({ action: 'resolve' }); assert.equal(resolved.view.resolved.provider.ref.stableId, b.ref.stableId); await capture('models-offline-reopened.png'); checks.push({ name: 'foreign-IPC-rejection-offline-local-reopen-and-selection', result: 'passed' });
+  const secretFiles = await readdir(resolve(userData, 'secrets/providers'));
+  await app.evaluate(({ safeStorage }) => { safeStorage.isEncryptionAvailable = () => false; });
+  assert.equal((await call({ action: 'read' })).vaultAvailable, false);
+  const current = (await view()).providers.find(p => p.ref.stableId === a.ref.stableId);
+  const unavailable = await page.evaluate(command => window.everyonecode.providers(command), providerCommand(scope, { action: 'write-credential', providerId: a.ref.stableId, expectedVersion: current.ref.version, secret: 'should-never-be-written' }));
+  assert.equal(unavailable.ok, false); assert.equal(unavailable.error.code, 'UNAVAILABLE'); assert.deepEqual(await readdir(resolve(userData, 'secrets/providers')), secretFiles);
+  await app.evaluate(({ ipcMain }) => ipcMain.removeHandler('providers:execute')); await panel().getByRole('button', { name: '读取模型目录', exact: true }).click(); await panel().getByRole('alert').waitFor(); await capture('models-disconnected.png', panel().getByRole('alert')); checks.push({ name: 'secure-storage-unavailable-fails-closed-and-disconnected-UI', result: 'passed' });
+} catch (error) { checks.push({ name: 'unexpected-failure', result: 'failed', reason: String(error) }); console.error(error); process.exitCode = 1; if (page) await page.screenshot({ path: resolve(evidence, 'models-unexpected-failure.png') }).catch(() => {}); }
+finally { await app?.close(); server.closeAllConnections(); if (server.listening) await new Promise(r => server.close(r)); await writeFile(resolve(evidence, 'providers-smoke.json'), JSON.stringify({ recordedAt: new Date().toISOString(), result: process.exitCode ? 'failed' : 'passed', userData, database, scope, checks, note: 'Windows safeStorage, SQLite, IPC and UI are real; HTTP is an explicitly controlled protocol fixture, not external model validation.' }, null, 2)); }

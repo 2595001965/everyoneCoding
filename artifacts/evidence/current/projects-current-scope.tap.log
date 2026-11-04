@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: project create/open/rename/archive/remove/reopen preserve real files, stable ID, config and isolated versions
+ok 1 - project create/open/rename/archive/remove/reopen preserve real files, stable ID, config and isolated versions
+  ---
+  duration_ms: 166.8856
+  type: 'test'
+  ...
+# Subtest: real read-only multi-application inspection, non Git, unknown manifest, no install scripts and project missing requirements
+ok 2 - real read-only multi-application inspection, non Git, unknown manifest, no install scripts and project missing requirements
+  ---
+  duration_ms: 3752.6849
+  type: 'test'
+  ...
+# Subtest: Apple-suspended mixed Flutter inspection retains Android missing gates and rejects old Apple execution plans before any launch
+ok 3 - Apple-suspended mixed Flutter inspection retains Android missing gates and rejects old Apple execution plans before any launch
+  ---
+  duration_ms: 2269.2228
+  type: 'test'
+  ...
+# Subtest: explicit profile SDK directories work outside PATH and invalid explicit paths never fall back to another SDK
+not ok 4 - explicit profile SDK directories work outside PATH and invalid explicit paths never fall back to another SDK
+  ---
+  duration_ms: 5819.4097
+  type: 'test'
+  location: 'F:\\code\\program\\everyonecode\\tests\\runtime\\projects.test.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    [{"name":"node","state":"available","message":"v24.21.0","repair":"https://nodejs.org/en/download · 安装后重启客户端重新探测"},{"name":"git","state":"available","message":"git version 2.55.0.windows.3","repair":"https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"},{"name":"flutter","state":"missing","message":"Flutter SDK 未找到","repair":"https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"},{"name":"android","state":"available","message":"JDK、SDK 目录与 adb 可用；设备、许可证及原生构建尚未验证","repair":"https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"},{"name":"remote_macos","state":"unverified","message":"本次发布暂停 iOS／Apple 功能；已有资料和历史可读取、导出。恢复需用户明确调整范围并具备所需环境。","repair":"本次无需配置 Apple 环境；恢复范围及环境就绪后单独验收。"}]
+    + actual - expected
+    
+    + 'missing'
+    - 'available'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'available'
+  actual: 'missing'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/runtime/projects.test.mjs:113:55)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: real backend/frontend startup dependencies, HTTP data, durable logs, repeated authorization and process-tree stop
+ok 5 - real backend/frontend startup dependencies, HTTP data, durable logs, repeated authorization and process-tree stop
+  ---
+  duration_ms: 20673.2663
+  type: 'test'
+  ...
+# Subtest: actual port conflict and changed/forged plans prevent all launches
+ok 6 - actual port conflict and changed/forged plans prevent all launches
+  ---
+  duration_ms: 2259.9946
+  type: 'test'
+  ...
+# Subtest: frontend nonzero startup fails the combination, identifies stderr and cleans backend plus descendants
+ok 7 - frontend nonzero startup fails the combination, identifies stderr and cleans backend plus descendants
+  ---
+  duration_ms: 11759.7861
+  type: 'test'
+  ...
+# Subtest: health timeout and post-start service exit both terminate the actual combination
+ok 8 - health timeout and post-start service exit both terminate the actual combination
+  ---
+  duration_ms: 39660.9107
+  type: 'test'
+  ...
+# Subtest: v3 database upgrade is transactional and keeps original data and migration recovery copy
+ok 9 - v3 database upgrade is transactional and keeps original data and migration recovery copy
+  ---
+  duration_ms: 155.2221
+  type: 'test'
+  ...
+# Subtest: cancelling a combination during a stalled real HTTP health request stops every launched service tree
+ok 10 - cancelling a combination during a stalled real HTTP health request stops every launched service tree
+  ---
+  duration_ms: 12057.8889
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100646.2362

@@ -1,0 +1,804 @@
+[
+  {
+    "directory": "T048-qREcYP",
+    "path": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T048-qREcYP\\changesets\\6ea431fb-3d7e-4abb-bd45-6f72d32efae0\\101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\\bf20354a-088c-4626-af88-55d18a5be0bb.json",
+    "journal": {
+      "schemaVersion": 1,
+      "scope": {
+        "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+        "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68"
+      },
+      "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T048-qREcYP\\source",
+      "settingsVersion": 1,
+      "id": "bf20354a-088c-4626-af88-55d18a5be0bb",
+      "proposal": {
+        "schemaVersion": 1,
+        "name": "指定路由组接口变更",
+        "files": [
+          {
+            "path": "server.mjs",
+            "operation": "update",
+            "baseHash": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+            "content": "import Fastify from 'fastify';\nimport {DatabaseSync} from 'node:sqlite';\nexport function build(filename=':memory:'){\n const app=Fastify(); const db=new DatabaseSync(filename);\n db.exec('CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY,title TEXT NOT NULL)');\n app.get('/api/health',async()=>({ok:true}));\n app.get('/api/items/:id',async request=>db.prepare('SELECT * FROM items WHERE id=?').get(request.params.id)??{missing:true});\n app.get('/api/items/summary',async()=>({count:db.prepare('SELECT count(*) AS n FROM items').get().n}));\n app.post('/api/items',{schema:{body:{type:'object',required:['title'],additionalProperties:false,properties:{title:{type:'string',minLength:2,maxLength:80}}}},preHandler:async(request,reply)=>{if(request.headers['x-test-user']!=='acceptance')return reply.code(403).send({error:'denied'});}},async(request,reply)=>{const title=request.body.title.trim();if(title.length<2)return reply.code(422).send({error:'title too short'});const row=db.prepare('INSERT INTO items(title) VALUES(?)').run(title);return reply.code(201).send({id:Number(row.lastInsertRowid),title,status:'open'});});\n return {app,db};\n}\n"
+          }
+        ],
+        "updates": [
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/health",
+              "method": "GET",
+              "route": "/api/health",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:267:310",
+                "confidence": "exact",
+                "displayLine": 6
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/items/:id",
+              "method": "GET",
+              "route": "/api/items/:id",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:313:437",
+                "confidence": "exact",
+                "displayLine": 7
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/items/summary",
+              "method": "GET",
+              "route": "/api/items/summary",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:440:542",
+                "confidence": "exact",
+                "displayLine": 8
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+                "version": 2,
+                "kind": "interface"
+              },
+              "name": "POST /api/items",
+              "method": "POST",
+              "route": "/api/items",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:545:1124",
+                "confidence": "exact",
+                "displayLine": 9
+              }
+            },
+            "expectedVersion": 1,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+                "version": 4,
+                "kind": "document"
+              },
+              "name": "接口识别与调用依赖索引",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.api-index\",\"schemaVersion\":1,\"root\":\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T048-qREcYP\\\\source\",\"generation\":4,\"settings\":{\"backendOrigin\":\"http://127.0.0.1:43148\",\"backendFile\":\"server.mjs\",\"frontendOrigin\":\"http://127.0.0.1:43148\"},\"files\":[{\"path\":\"server.mjs\",\"hash\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\"}],\"analyses\":[{\"path\":\"server.mjs\",\"hash\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"analysis\":{\"routes\":[{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:545:1124\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"}],\"calls\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"]}}],\"entries\":[{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"1c0670d9-9847-4eab-ac42-f3c523649eee\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"497c59da-b4f7-4e49-9c4d-2cbc07c01bcd\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"266b598e-eece-4062-99a2-5c1fb14b19b4\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"version\":2,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:545:1124\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.781Z\",\"time\":\"2026-10-25T05:51:43.781Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"}],\"observations\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"],\"updatedAt\":\"2026-10-25T05:51:43.964Z\"}",
+              "status": "draft"
+            },
+            "expectedVersion": 3
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+                "version": 1,
+                "kind": "document"
+              },
+              "name": "接口业务分类与后端关联",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.backend-navigation\",\"schemaVersion\":1,\"root\":\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T048-qREcYP\\\\source\",\"generation\":2,\"categories\":[{\"interfaceId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"features\":[{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"ff970848-d5fc-4d27-bc5c-e76e6d0e7530\",\"version\":1,\"kind\":\"feature\"}]}],\"links\":[]}",
+              "status": "draft"
+            },
+            "expectedVersion": 0
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "fd6a3190-0495-4592-8580-e1146e34e911",
+                "version": 1,
+                "kind": "document"
+              },
+              "name": "接口变更说明 · POST /api/items",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.api-authoring-audit\",\"schemaVersion\":1,\"id\":\"006f45fa-f0b6-4174-8a22-ef0ead478b9c\",\"intent\":{\"operation\":\"extend\",\"location\":\"group\",\"anchorId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"position\":\"after\",\"prefix\":\"/api\",\"method\":\"POST\",\"route\":\"/api/items\",\"feature\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"ff970848-d5fc-4d27-bc5c-e76e6d0e7530\",\"version\":1,\"kind\":\"feature\"},\"targets\":[],\"rules\":\"标题trim长度2到80；POST写入既有SQLite items表，返回201及id/title。其他原路由语句保留。\",\"auth\":\"x-test-user=acceptance，否则403\",\"data\":\"复用独立本地SQLite items表；禁止删除数据，无生产操作\",\"compatibility\":\"保留全部原路由/类型/排序；无项目外用户，外部迁移由后续独立审核\",\"files\":[\"server.mjs\"],\"materials\":[],\"resolutions\":[]},\"dependencies\":[],\"impacts\":{\"types\":\"JSON title string，id number\",\"auth\":\"显式x-test-user验收身份头；403错误可见\",\"data\":\"真实SQLite INSERT；没有执行迁移或删除数据\",\"compatibility\":\"保留原路由及其顺序\",\"structure\":\"接口索引/功能分类更新，源码结构需重建可靠映射\"},\"summary\":\"在指定Fastify服务新增真实持久接口，保留既有查询\",\"bindings\":[],\"sourceBaseline\":[{\"path\":\"server.mjs\",\"hash\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\"}],\"contextId\":\"af8f08ed-d597-4442-adb9-38ef88fb7e5a\",\"contextHash\":\"d77c498e33b502430500c3ddb4b0677d6dbdc9a9b67cedc1f28280ab2f2960d1\",\"validation\":\"未执行；以ChangeSet真实检查和三端运行结果为准\"}",
+              "status": "draft"
+            },
+            "expectedVersion": 0
+          }
+        ],
+        "sourceBaseline": [
+          {
+            "path": "server.mjs",
+            "hash": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941"
+          }
+        ],
+        "checks": [
+          {
+            "name": "可取消真实验证",
+            "tool": "node",
+            "argv": [
+              "-e",
+              "setTimeout(()=>{},30000)"
+            ],
+            "timeoutMs": 60000
+          }
+        ],
+        "dependencies": [
+          {
+            "item": "file:server.mjs",
+            "requires": [
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+            ]
+          },
+          {
+            "item": "entity:document:fd6a3190-0495-4592-8580-e1146e34e911",
+            "requires": [
+              "file:server.mjs",
+              "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+              "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee"
+            ]
+          }
+        ],
+        "validations": [],
+        "externalEffects": []
+      },
+      "change": {
+        "schemaVersion": 1,
+        "ref": {
+          "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+          "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+          "stableId": "bf20354a-088c-4626-af88-55d18a5be0bb",
+          "version": 1,
+          "kind": "changeset"
+        },
+        "name": "指定路由组接口变更",
+        "baseRevision": "5",
+        "filePatches": [
+          {
+            "path": "server.mjs",
+            "operation": "update",
+            "baseHash": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+            "content": "import Fastify from 'fastify';\nimport {DatabaseSync} from 'node:sqlite';\nexport function build(filename=':memory:'){\n const app=Fastify(); const db=new DatabaseSync(filename);\n db.exec('CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY,title TEXT NOT NULL)');\n app.get('/api/health',async()=>({ok:true}));\n app.get('/api/items/:id',async request=>db.prepare('SELECT * FROM items WHERE id=?').get(request.params.id)??{missing:true});\n app.get('/api/items/summary',async()=>({count:db.prepare('SELECT count(*) AS n FROM items').get().n}));\n app.post('/api/items',{schema:{body:{type:'object',required:['title'],additionalProperties:false,properties:{title:{type:'string',minLength:2,maxLength:80}}}},preHandler:async(request,reply)=>{if(request.headers['x-test-user']!=='acceptance')return reply.code(403).send({error:'denied'});}},async(request,reply)=>{const title=request.body.title.trim();if(title.length<2)return reply.code(422).send({error:'title too short'});const row=db.prepare('INSERT INTO items(title) VALUES(?)').run(title);return reply.code(201).send({id:Number(row.lastInsertRowid),title,status:'open'});});\n return {app,db};\n}\n"
+          }
+        ],
+        "entityUpdates": [
+          {
+            "before": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "version": 2,
+              "kind": "interface"
+            },
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "version": 3,
+              "kind": "interface"
+            },
+            "operation": "update"
+          },
+          {
+            "before": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "version": 2,
+              "kind": "interface"
+            },
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "version": 3,
+              "kind": "interface"
+            },
+            "operation": "update"
+          },
+          {
+            "before": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "version": 2,
+              "kind": "interface"
+            },
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "version": 3,
+              "kind": "interface"
+            },
+            "operation": "update"
+          },
+          {
+            "before": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+              "version": 1,
+              "kind": "interface"
+            },
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+              "version": 2,
+              "kind": "interface"
+            },
+            "operation": "update"
+          },
+          {
+            "before": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "version": 3,
+              "kind": "document"
+            },
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "version": 4,
+              "kind": "document"
+            },
+            "operation": "update"
+          },
+          {
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+              "version": 1,
+              "kind": "document"
+            },
+            "operation": "create"
+          },
+          {
+            "after": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "fd6a3190-0495-4592-8580-e1146e34e911",
+              "version": 1,
+              "kind": "document"
+            },
+            "operation": "create"
+          }
+        ],
+        "impacts": [
+          {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+            "version": 2,
+            "kind": "interface"
+          },
+          {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+            "version": 2,
+            "kind": "interface"
+          },
+          {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+            "version": 2,
+            "kind": "interface"
+          },
+          {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+            "version": 1,
+            "kind": "interface"
+          },
+          {
+            "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+            "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+            "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+            "version": 3,
+            "kind": "document"
+          }
+        ],
+        "validations": [
+          {
+            "name": "schema-and-baseline",
+            "result": "passed",
+            "evidence": "实际契约校验、文件哈希与资料 CAS 检查"
+          },
+          {
+            "name": "project-runtime-validation",
+            "result": "failed",
+            "evidence": "Runtime job e793cea6-31d4-4678-acf2-9b30e27afe09；读取持久步骤、退出码和事件",
+            "reason": "真实验证失败、取消或结果未知；查看项目后台任务日志"
+          }
+        ],
+        "externalEffects": [],
+        "recoveryLog": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-10-25T05:51:44.002Z",
+            "action": "snapshot:0582105836e3c0116185fce00972460c6d392e5ce8e4266aa10a536062baa595",
+            "result": "completed"
+          }
+        ],
+        "status": "draft"
+      },
+      "revision": 6,
+      "files": [
+        {
+          "path": "server.mjs",
+          "before": "aW1wb3J0IEZhc3RpZnkgZnJvbSAnZmFzdGlmeSc7CmltcG9ydCB7RGF0YWJhc2VTeW5jfSBmcm9tICdub2RlOnNxbGl0ZSc7CmV4cG9ydCBmdW5jdGlvbiBidWlsZChmaWxlbmFtZT0nOm1lbW9yeTonKXsKIGNvbnN0IGFwcD1GYXN0aWZ5KCk7IGNvbnN0IGRiPW5ldyBEYXRhYmFzZVN5bmMoZmlsZW5hbWUpOwogZGIuZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgaXRlbXMoaWQgSU5URUdFUiBQUklNQVJZIEtFWSx0aXRsZSBURVhUIE5PVCBOVUxMKScpOwogYXBwLmdldCgnL2FwaS9oZWFsdGgnLGFzeW5jKCk9Pih7b2s6dHJ1ZX0pKTsKIGFwcC5nZXQoJy9hcGkvaXRlbXMvOmlkJyxhc3luYyByZXF1ZXN0PT5kYi5wcmVwYXJlKCdTRUxFQ1QgKiBGUk9NIGl0ZW1zIFdIRVJFIGlkPT8nKS5nZXQocmVxdWVzdC5wYXJhbXMuaWQpPz97bWlzc2luZzp0cnVlfSk7CiBhcHAuZ2V0KCcvYXBpL2l0ZW1zL3N1bW1hcnknLGFzeW5jKCk9Pih7Y291bnQ6ZGIucHJlcGFyZSgnU0VMRUNUIGNvdW50KCopIEFTIG4gRlJPTSBpdGVtcycpLmdldCgpLm59KSk7CiBhcHAucG9zdCgnL2FwaS9pdGVtcycse3NjaGVtYTp7Ym9keTp7dHlwZTonb2JqZWN0JyxyZXF1aXJlZDpbJ3RpdGxlJ10sYWRkaXRpb25hbFByb3BlcnRpZXM6ZmFsc2UscHJvcGVydGllczp7dGl0bGU6e3R5cGU6J3N0cmluZycsbWluTGVuZ3RoOjIsbWF4TGVuZ3RoOjgwfX19fSxwcmVIYW5kbGVyOmFzeW5jKHJlcXVlc3QscmVwbHkpPT57aWYocmVxdWVzdC5oZWFkZXJzWyd4LXRlc3QtdXNlciddIT09J2FjY2VwdGFuY2UnKXJldHVybiByZXBseS5jb2RlKDQwMykuc2VuZCh7ZXJyb3I6J2RlbmllZCd9KTt9fSxhc3luYyhyZXF1ZXN0LHJlcGx5KT0+e2NvbnN0IHRpdGxlPXJlcXVlc3QuYm9keS50aXRsZS50cmltKCk7aWYodGl0bGUubGVuZ3RoPDIpcmV0dXJuIHJlcGx5LmNvZGUoNDIyKS5zZW5kKHtlcnJvcjondGl0bGUgdG9vIHNob3J0J30pO2NvbnN0IHJvdz1kYi5wcmVwYXJlKCdJTlNFUlQgSU5UTyBpdGVtcyh0aXRsZSkgVkFMVUVTKD8pJykucnVuKHRpdGxlKTtyZXR1cm4gcmVwbHkuY29kZSgyMDEpLnNlbmQoe2lkOk51bWJlcihyb3cubGFzdEluc2VydFJvd2lkKSx0aXRsZX0pO30pOwogcmV0dXJuIHthcHAsZGJ9Owp9Cg==",
+          "after": "aW1wb3J0IEZhc3RpZnkgZnJvbSAnZmFzdGlmeSc7CmltcG9ydCB7RGF0YWJhc2VTeW5jfSBmcm9tICdub2RlOnNxbGl0ZSc7CmV4cG9ydCBmdW5jdGlvbiBidWlsZChmaWxlbmFtZT0nOm1lbW9yeTonKXsKIGNvbnN0IGFwcD1GYXN0aWZ5KCk7IGNvbnN0IGRiPW5ldyBEYXRhYmFzZVN5bmMoZmlsZW5hbWUpOwogZGIuZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgaXRlbXMoaWQgSU5URUdFUiBQUklNQVJZIEtFWSx0aXRsZSBURVhUIE5PVCBOVUxMKScpOwogYXBwLmdldCgnL2FwaS9oZWFsdGgnLGFzeW5jKCk9Pih7b2s6dHJ1ZX0pKTsKIGFwcC5nZXQoJy9hcGkvaXRlbXMvOmlkJyxhc3luYyByZXF1ZXN0PT5kYi5wcmVwYXJlKCdTRUxFQ1QgKiBGUk9NIGl0ZW1zIFdIRVJFIGlkPT8nKS5nZXQocmVxdWVzdC5wYXJhbXMuaWQpPz97bWlzc2luZzp0cnVlfSk7CiBhcHAuZ2V0KCcvYXBpL2l0ZW1zL3N1bW1hcnknLGFzeW5jKCk9Pih7Y291bnQ6ZGIucHJlcGFyZSgnU0VMRUNUIGNvdW50KCopIEFTIG4gRlJPTSBpdGVtcycpLmdldCgpLm59KSk7CiBhcHAucG9zdCgnL2FwaS9pdGVtcycse3NjaGVtYTp7Ym9keTp7dHlwZTonb2JqZWN0JyxyZXF1aXJlZDpbJ3RpdGxlJ10sYWRkaXRpb25hbFByb3BlcnRpZXM6ZmFsc2UscHJvcGVydGllczp7dGl0bGU6e3R5cGU6J3N0cmluZycsbWluTGVuZ3RoOjIsbWF4TGVuZ3RoOjgwfX19fSxwcmVIYW5kbGVyOmFzeW5jKHJlcXVlc3QscmVwbHkpPT57aWYocmVxdWVzdC5oZWFkZXJzWyd4LXRlc3QtdXNlciddIT09J2FjY2VwdGFuY2UnKXJldHVybiByZXBseS5jb2RlKDQwMykuc2VuZCh7ZXJyb3I6J2RlbmllZCd9KTt9fSxhc3luYyhyZXF1ZXN0LHJlcGx5KT0+e2NvbnN0IHRpdGxlPXJlcXVlc3QuYm9keS50aXRsZS50cmltKCk7aWYodGl0bGUubGVuZ3RoPDIpcmV0dXJuIHJlcGx5LmNvZGUoNDIyKS5zZW5kKHtlcnJvcjondGl0bGUgdG9vIHNob3J0J30pO2NvbnN0IHJvdz1kYi5wcmVwYXJlKCdJTlNFUlQgSU5UTyBpdGVtcyh0aXRsZSkgVkFMVUVTKD8pJykucnVuKHRpdGxlKTtyZXR1cm4gcmVwbHkuY29kZSgyMDEpLnNlbmQoe2lkOk51bWJlcihyb3cubGFzdEluc2VydFJvd2lkKSx0aXRsZSxzdGF0dXM6J29wZW4nfSk7fSk7CiByZXR1cm4ge2FwcCxkYn07Cn0K"
+        }
+      ],
+      "beforeRecords": [
+        {
+          "entity": {
+            "schemaVersion": 1,
+            "ref": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+              "version": 2,
+              "kind": "interface"
+            },
+            "name": "GET /api/health",
+            "method": "GET",
+            "route": "/api/health",
+            "source": {
+              "adapter": "typescript-api",
+              "adapterVersion": "6.0.3",
+              "path": "server.mjs",
+              "revision": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+              "anchor": "ast:267:310",
+              "confidence": "exact",
+              "displayLine": 6
+            }
+          },
+          "archived": false
+        },
+        {
+          "entity": {
+            "schemaVersion": 1,
+            "ref": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+              "version": 2,
+              "kind": "interface"
+            },
+            "name": "GET /api/items/:id",
+            "method": "GET",
+            "route": "/api/items/:id",
+            "source": {
+              "adapter": "typescript-api",
+              "adapterVersion": "6.0.3",
+              "path": "server.mjs",
+              "revision": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+              "anchor": "ast:313:437",
+              "confidence": "exact",
+              "displayLine": 7
+            }
+          },
+          "archived": false
+        },
+        {
+          "entity": {
+            "schemaVersion": 1,
+            "ref": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+              "version": 2,
+              "kind": "interface"
+            },
+            "name": "GET /api/items/summary",
+            "method": "GET",
+            "route": "/api/items/summary",
+            "source": {
+              "adapter": "typescript-api",
+              "adapterVersion": "6.0.3",
+              "path": "server.mjs",
+              "revision": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+              "anchor": "ast:440:542",
+              "confidence": "exact",
+              "displayLine": 8
+            }
+          },
+          "archived": false
+        },
+        {
+          "entity": {
+            "schemaVersion": 1,
+            "ref": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+              "version": 1,
+              "kind": "interface"
+            },
+            "name": "POST /api/items",
+            "method": "POST",
+            "route": "/api/items",
+            "source": {
+              "adapter": "typescript-api",
+              "adapterVersion": "6.0.3",
+              "path": "server.mjs",
+              "revision": "f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941",
+              "anchor": "ast:545:1110",
+              "confidence": "exact",
+              "displayLine": 9
+            }
+          },
+          "archived": false
+        },
+        {
+          "entity": {
+            "schemaVersion": 1,
+            "ref": {
+              "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+              "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+              "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+              "version": 3,
+              "kind": "document"
+            },
+            "name": "接口识别与调用依赖索引",
+            "documentType": "other",
+            "body": "{\"format\":\"everyonecode.api-index\",\"schemaVersion\":1,\"root\":\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T048-qREcYP\\\\source\",\"generation\":3,\"settings\":{\"backendOrigin\":\"http://127.0.0.1:43148\",\"backendFile\":\"server.mjs\",\"frontendOrigin\":\"http://127.0.0.1:43148\"},\"files\":[{\"path\":\"server.mjs\",\"hash\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\"}],\"analyses\":[{\"path\":\"server.mjs\",\"hash\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"analysis\":{\"routes\":[{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:545:1110\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:836:1109\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:836:1109\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"}],\"calls\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"]}}],\"entries\":[{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"1c0670d9-9847-4eab-ac42-f3c523649eee\",\"version\":2,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"497c59da-b4f7-4e49-9c4d-2cbc07c01bcd\",\"version\":2,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"266b598e-eece-4062-99a2-5c1fb14b19b4\",\"version\":2,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"version\":1,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:545:1110\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:836:1109\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\",\"anchor\":\"ast:836:1109\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.781Z\",\"time\":\"2026-10-25T05:51:43.781Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"}],\"observations\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"],\"updatedAt\":\"2026-10-25T05:51:43.781Z\"}",
+            "status": "draft"
+          },
+          "archived": false
+        },
+        null,
+        null
+      ],
+      "phase": "blocked",
+      "selected": [
+        "file:server.mjs",
+        "entity:interface:1c0670d9-9847-4eab-ac42-f3c523649eee",
+        "entity:interface:497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+        "entity:interface:266b598e-eece-4062-99a2-5c1fb14b19b4",
+        "entity:interface:15d944b4-5093-4056-8d60-afd8494b723b",
+        "entity:document:aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+        "entity:document:98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+        "entity:document:fd6a3190-0495-4592-8580-e1146e34e911"
+      ],
+      "automatic": false,
+      "message": "应用/恢复受阻；保留日志、快照及用户修改，核对文件和资料后再恢复",
+      "snapshot": "c11bd2f0-8e3f-4fa5-bbd9-77d3ed7c0914",
+      "transaction": {
+        "mode": "apply",
+        "files": [
+          {
+            "path": "server.mjs",
+            "before": "aW1wb3J0IEZhc3RpZnkgZnJvbSAnZmFzdGlmeSc7CmltcG9ydCB7RGF0YWJhc2VTeW5jfSBmcm9tICdub2RlOnNxbGl0ZSc7CmV4cG9ydCBmdW5jdGlvbiBidWlsZChmaWxlbmFtZT0nOm1lbW9yeTonKXsKIGNvbnN0IGFwcD1GYXN0aWZ5KCk7IGNvbnN0IGRiPW5ldyBEYXRhYmFzZVN5bmMoZmlsZW5hbWUpOwogZGIuZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgaXRlbXMoaWQgSU5URUdFUiBQUklNQVJZIEtFWSx0aXRsZSBURVhUIE5PVCBOVUxMKScpOwogYXBwLmdldCgnL2FwaS9oZWFsdGgnLGFzeW5jKCk9Pih7b2s6dHJ1ZX0pKTsKIGFwcC5nZXQoJy9hcGkvaXRlbXMvOmlkJyxhc3luYyByZXF1ZXN0PT5kYi5wcmVwYXJlKCdTRUxFQ1QgKiBGUk9NIGl0ZW1zIFdIRVJFIGlkPT8nKS5nZXQocmVxdWVzdC5wYXJhbXMuaWQpPz97bWlzc2luZzp0cnVlfSk7CiBhcHAuZ2V0KCcvYXBpL2l0ZW1zL3N1bW1hcnknLGFzeW5jKCk9Pih7Y291bnQ6ZGIucHJlcGFyZSgnU0VMRUNUIGNvdW50KCopIEFTIG4gRlJPTSBpdGVtcycpLmdldCgpLm59KSk7CiBhcHAucG9zdCgnL2FwaS9pdGVtcycse3NjaGVtYTp7Ym9keTp7dHlwZTonb2JqZWN0JyxyZXF1aXJlZDpbJ3RpdGxlJ10sYWRkaXRpb25hbFByb3BlcnRpZXM6ZmFsc2UscHJvcGVydGllczp7dGl0bGU6e3R5cGU6J3N0cmluZycsbWluTGVuZ3RoOjIsbWF4TGVuZ3RoOjgwfX19fSxwcmVIYW5kbGVyOmFzeW5jKHJlcXVlc3QscmVwbHkpPT57aWYocmVxdWVzdC5oZWFkZXJzWyd4LXRlc3QtdXNlciddIT09J2FjY2VwdGFuY2UnKXJldHVybiByZXBseS5jb2RlKDQwMykuc2VuZCh7ZXJyb3I6J2RlbmllZCd9KTt9fSxhc3luYyhyZXF1ZXN0LHJlcGx5KT0+e2NvbnN0IHRpdGxlPXJlcXVlc3QuYm9keS50aXRsZS50cmltKCk7aWYodGl0bGUubGVuZ3RoPDIpcmV0dXJuIHJlcGx5LmNvZGUoNDIyKS5zZW5kKHtlcnJvcjondGl0bGUgdG9vIHNob3J0J30pO2NvbnN0IHJvdz1kYi5wcmVwYXJlKCdJTlNFUlQgSU5UTyBpdGVtcyh0aXRsZSkgVkFMVUVTKD8pJykucnVuKHRpdGxlKTtyZXR1cm4gcmVwbHkuY29kZSgyMDEpLnNlbmQoe2lkOk51bWJlcihyb3cubGFzdEluc2VydFJvd2lkKSx0aXRsZX0pO30pOwogcmV0dXJuIHthcHAsZGJ9Owp9Cg==",
+            "after": "aW1wb3J0IEZhc3RpZnkgZnJvbSAnZmFzdGlmeSc7CmltcG9ydCB7RGF0YWJhc2VTeW5jfSBmcm9tICdub2RlOnNxbGl0ZSc7CmV4cG9ydCBmdW5jdGlvbiBidWlsZChmaWxlbmFtZT0nOm1lbW9yeTonKXsKIGNvbnN0IGFwcD1GYXN0aWZ5KCk7IGNvbnN0IGRiPW5ldyBEYXRhYmFzZVN5bmMoZmlsZW5hbWUpOwogZGIuZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgaXRlbXMoaWQgSU5URUdFUiBQUklNQVJZIEtFWSx0aXRsZSBURVhUIE5PVCBOVUxMKScpOwogYXBwLmdldCgnL2FwaS9oZWFsdGgnLGFzeW5jKCk9Pih7b2s6dHJ1ZX0pKTsKIGFwcC5nZXQoJy9hcGkvaXRlbXMvOmlkJyxhc3luYyByZXF1ZXN0PT5kYi5wcmVwYXJlKCdTRUxFQ1QgKiBGUk9NIGl0ZW1zIFdIRVJFIGlkPT8nKS5nZXQocmVxdWVzdC5wYXJhbXMuaWQpPz97bWlzc2luZzp0cnVlfSk7CiBhcHAuZ2V0KCcvYXBpL2l0ZW1zL3N1bW1hcnknLGFzeW5jKCk9Pih7Y291bnQ6ZGIucHJlcGFyZSgnU0VMRUNUIGNvdW50KCopIEFTIG4gRlJPTSBpdGVtcycpLmdldCgpLm59KSk7CiBhcHAucG9zdCgnL2FwaS9pdGVtcycse3NjaGVtYTp7Ym9keTp7dHlwZTonb2JqZWN0JyxyZXF1aXJlZDpbJ3RpdGxlJ10sYWRkaXRpb25hbFByb3BlcnRpZXM6ZmFsc2UscHJvcGVydGllczp7dGl0bGU6e3R5cGU6J3N0cmluZycsbWluTGVuZ3RoOjIsbWF4TGVuZ3RoOjgwfX19fSxwcmVIYW5kbGVyOmFzeW5jKHJlcXVlc3QscmVwbHkpPT57aWYocmVxdWVzdC5oZWFkZXJzWyd4LXRlc3QtdXNlciddIT09J2FjY2VwdGFuY2UnKXJldHVybiByZXBseS5jb2RlKDQwMykuc2VuZCh7ZXJyb3I6J2RlbmllZCd9KTt9fSxhc3luYyhyZXF1ZXN0LHJlcGx5KT0+e2NvbnN0IHRpdGxlPXJlcXVlc3QuYm9keS50aXRsZS50cmltKCk7aWYodGl0bGUubGVuZ3RoPDIpcmV0dXJuIHJlcGx5LmNvZGUoNDIyKS5zZW5kKHtlcnJvcjondGl0bGUgdG9vIHNob3J0J30pO2NvbnN0IHJvdz1kYi5wcmVwYXJlKCdJTlNFUlQgSU5UTyBpdGVtcyh0aXRsZSkgVkFMVUVTKD8pJykucnVuKHRpdGxlKTtyZXR1cm4gcmVwbHkuY29kZSgyMDEpLnNlbmQoe2lkOk51bWJlcihyb3cubGFzdEluc2VydFJvd2lkKSx0aXRsZSxzdGF0dXM6J29wZW4nfSk7fSk7CiByZXR1cm4ge2FwcCxkYn07Cn0K"
+          }
+        ],
+        "updates": [
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "1c0670d9-9847-4eab-ac42-f3c523649eee",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/health",
+              "method": "GET",
+              "route": "/api/health",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:267:310",
+                "confidence": "exact",
+                "displayLine": 6
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "497c59da-b4f7-4e49-9c4d-2cbc07c01bcd",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/items/:id",
+              "method": "GET",
+              "route": "/api/items/:id",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:313:437",
+                "confidence": "exact",
+                "displayLine": 7
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "266b598e-eece-4062-99a2-5c1fb14b19b4",
+                "version": 3,
+                "kind": "interface"
+              },
+              "name": "GET /api/items/summary",
+              "method": "GET",
+              "route": "/api/items/summary",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:440:542",
+                "confidence": "exact",
+                "displayLine": 8
+              }
+            },
+            "expectedVersion": 2,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "15d944b4-5093-4056-8d60-afd8494b723b",
+                "version": 2,
+                "kind": "interface"
+              },
+              "name": "POST /api/items",
+              "method": "POST",
+              "route": "/api/items",
+              "source": {
+                "adapter": "typescript-api",
+                "adapterVersion": "6.0.3",
+                "path": "server.mjs",
+                "revision": "0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd",
+                "anchor": "ast:545:1124",
+                "confidence": "exact",
+                "displayLine": 9
+              }
+            },
+            "expectedVersion": 1,
+            "archived": false
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "aa978ad7-f8dc-4c55-a812-8c94c6def9bb",
+                "version": 4,
+                "kind": "document"
+              },
+              "name": "接口识别与调用依赖索引",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.api-index\",\"schemaVersion\":1,\"root\":\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T048-qREcYP\\\\source\",\"generation\":4,\"settings\":{\"backendOrigin\":\"http://127.0.0.1:43148\",\"backendFile\":\"server.mjs\",\"frontendOrigin\":\"http://127.0.0.1:43148\"},\"files\":[{\"path\":\"server.mjs\",\"hash\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\"}],\"analyses\":[{\"path\":\"server.mjs\",\"hash\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"analysis\":{\"routes\":[{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:545:1124\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"}],\"calls\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"]}}],\"entries\":[{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"1c0670d9-9847-4eab-ac42-f3c523649eee\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/health\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/health\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:267:310\",\"confidence\":\"exact\",\"displayLine\":6},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:289:309\",\"confidence\":\"exact\",\"displayLine\":6},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"497c59da-b4f7-4e49-9c4d-2cbc07c01bcd\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/:id\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/:id\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:313:437\",\"confidence\":\"exact\",\"displayLine\":7},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:338:436\",\"confidence\":\"exact\",\"displayLine\":7},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"266b598e-eece-4062-99a2-5c1fb14b19b4\",\"version\":3,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|GET|/api/items/summary\",\"server\":\"server.mjs#build:app\",\"method\":\"GET\",\"route\":\"/api/items/summary\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:440:542\",\"confidence\":\"exact\",\"displayLine\":8},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:469:541\",\"confidence\":\"exact\",\"displayLine\":8},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":\\\"unknown\\\",\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"未知：未推断全局/插件/业务鉴权\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.699Z\",\"time\":\"2026-10-25T05:51:43.699Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"},{\"ref\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"version\":2,\"kind\":\"interface\"},\"definition\":{\"key\":\"server.mjs#build:app|POST|/api/items\",\"server\":\"server.mjs#build:app\",\"method\":\"POST\",\"route\":\"/api/items\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:545:1124\",\"confidence\":\"exact\",\"displayLine\":9},\"handler\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"dependencies\":[{\"name\":\"build\",\"source\":{\"adapter\":\"typescript-api\",\"adapterVersion\":\"6.0.3\",\"path\":\"server.mjs\",\"revision\":\"0ee8fbead8ef413d1c86cf3a241a5e33ef61f09928701aa830789b13dd1687bd\",\"anchor\":\"ast:836:1123\",\"confidence\":\"exact\",\"displayLine\":9},\"role\":\"handler\"}],\"request\":\"{\\\"body\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"title\\\"],\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"title\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":2,\\\"maxLength\\\":80}}},\\\"params\\\":\\\"unknown\\\",\\\"query\\\":\\\"unknown\\\"}\",\"response\":\"\\\"unknown\\\"\",\"auth\":\"声明路由钩子；实际鉴权语义待核对\",\"confidence\":\"static\"},\"discoveredAt\":\"2026-10-25T05:51:43.781Z\",\"time\":\"2026-10-25T05:51:43.781Z\",\"timeSource\":\"first_discovery\",\"timeEvidence\":\"无可靠项目/Git引入记录；此时间仅是首次发现，绝不是文件修改时间\",\"manual\":{\"request\":\"\",\"response\":\"\",\"auth\":\"\",\"note\":\"\"},\"state\":\"current\"}],\"observations\":[],\"diagnostics\":[\"server.mjs:7 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\",\"server.mjs:8 调用 get 的接收者不在支持的 HTTP/路由符号绑定中；归属未确定\"],\"updatedAt\":\"2026-10-25T05:51:43.964Z\"}",
+              "status": "draft"
+            },
+            "expectedVersion": 3
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "98a46b77-0b61-4bb3-83e0-f8d55cceb1ee",
+                "version": 1,
+                "kind": "document"
+              },
+              "name": "接口业务分类与后端关联",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.backend-navigation\",\"schemaVersion\":1,\"root\":\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T048-qREcYP\\\\source\",\"generation\":2,\"categories\":[{\"interfaceId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"features\":[{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"ff970848-d5fc-4d27-bc5c-e76e6d0e7530\",\"version\":1,\"kind\":\"feature\"}]}],\"links\":[]}",
+              "status": "draft"
+            },
+            "expectedVersion": 0
+          },
+          {
+            "entity": {
+              "schemaVersion": 1,
+              "ref": {
+                "identityId": "6ea431fb-3d7e-4abb-bd45-6f72d32efae0",
+                "projectId": "101f7ac7-d27b-40fa-aa0c-e9bc63a15f68",
+                "stableId": "fd6a3190-0495-4592-8580-e1146e34e911",
+                "version": 1,
+                "kind": "document"
+              },
+              "name": "接口变更说明 · POST /api/items",
+              "documentType": "other",
+              "body": "{\"format\":\"everyonecode.api-authoring-audit\",\"schemaVersion\":1,\"id\":\"006f45fa-f0b6-4174-8a22-ef0ead478b9c\",\"intent\":{\"operation\":\"extend\",\"location\":\"group\",\"anchorId\":\"15d944b4-5093-4056-8d60-afd8494b723b\",\"position\":\"after\",\"prefix\":\"/api\",\"method\":\"POST\",\"route\":\"/api/items\",\"feature\":{\"identityId\":\"6ea431fb-3d7e-4abb-bd45-6f72d32efae0\",\"projectId\":\"101f7ac7-d27b-40fa-aa0c-e9bc63a15f68\",\"stableId\":\"ff970848-d5fc-4d27-bc5c-e76e6d0e7530\",\"version\":1,\"kind\":\"feature\"},\"targets\":[],\"rules\":\"标题trim长度2到80；POST写入既有SQLite items表，返回201及id/title。其他原路由语句保留。\",\"auth\":\"x-test-user=acceptance，否则403\",\"data\":\"复用独立本地SQLite items表；禁止删除数据，无生产操作\",\"compatibility\":\"保留全部原路由/类型/排序；无项目外用户，外部迁移由后续独立审核\",\"files\":[\"server.mjs\"],\"materials\":[],\"resolutions\":[]},\"dependencies\":[],\"impacts\":{\"types\":\"JSON title string，id number\",\"auth\":\"显式x-test-user验收身份头；403错误可见\",\"data\":\"真实SQLite INSERT；没有执行迁移或删除数据\",\"compatibility\":\"保留原路由及其顺序\",\"structure\":\"接口索引/功能分类更新，源码结构需重建可靠映射\"},\"summary\":\"在指定Fastify服务新增真实持久接口，保留既有查询\",\"bindings\":[],\"sourceBaseline\":[{\"path\":\"server.mjs\",\"hash\":\"f27f0b0ee2457671fa43c74c92c2e03acc99da1c5a353465f43b0ed9120b3941\"}],\"contextId\":\"af8f08ed-d597-4442-adb9-38ef88fb7e5a\",\"contextHash\":\"d77c498e33b502430500c3ddb4b0677d6dbdc9a9b67cedc1f28280ab2f2960d1\",\"validation\":\"未执行；以ChangeSet真实检查和三端运行结果为准\"}",
+              "status": "draft"
+            },
+            "expectedVersion": 0
+          }
+        ],
+        "startVersion": 2,
+        "finishVersion": 3,
+        "revision": 7,
+        "committed": false,
+        "validationJob": "e793cea6-31d4-4678-acf2-9b30e27afe09"
+      }
+    }
+  }
+]

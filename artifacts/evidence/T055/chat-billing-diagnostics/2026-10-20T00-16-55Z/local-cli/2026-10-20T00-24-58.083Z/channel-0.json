@@ -1,0 +1,442 @@
+{
+  "endpoint": "openai-chat",
+  "calls": [
+    {
+      "logicalRequestId": "ea19df2f-a658-4763-84f6-0e7140e0eccb",
+      "attemptId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "2a0392f7-8248-4e49-a93f-2a22457c7110",
+              "modelId": "synthetic-usage-diagnostic",
+              "endpointType": "openai-chat",
+              "configVersion": 2
+            },
+            "address": "http://127.0.0.1:54722/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "a59c148b-c6da-493e-bd80-69cca33badc3",
+              "version": 1,
+              "source": "LOCAL SYNTHETIC diagnostic fixture, not supplier acceptance or supplier pricing"
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 113,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "60ff17dd-b31f-49c3-a240-86f1e20aa523",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "60ff17dd-b31f-49c3-a240-86f1e20aa523",
+            "state": "sending",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+            "responseId": null,
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4"
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "response",
+          "metadata": {
+            "responseId": "synthetic-84485b2d-5021-46a0-89b3-b498fa981d87"
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "tool-delta"
+        },
+        {
+          "sequence": 7,
+          "kind": "usage"
+        },
+        {
+          "sequence": 8,
+          "kind": "attempt",
+          "metadata": {
+            "id": "60ff17dd-b31f-49c3-a240-86f1e20aa523",
+            "state": "completed",
+            "httpStatus": 200,
+            "upstreamRequestId": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+            "responseId": "synthetic-84485b2d-5021-46a0-89b3-b498fa981d87",
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4"
+            }
+          }
+        },
+        {
+          "sequence": 9,
+          "kind": "complete"
+        },
+        {
+          "sequence": 10,
+          "kind": "settlement",
+          "metadata": {
+            "status": "reconciling",
+            "reason": "费用未知，未扣款"
+          }
+        },
+        {
+          "sequence": 11,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "completed",
+        "text": "",
+        "refusal": "",
+        "tools": [
+          {
+            "id": "synthetic-tool-9b57f84e-a759-4545-b2cf-26fa686f21e0",
+            "name": "echo",
+            "arguments": "{\"value\":\"EveryoneCode-812d0946-dab7-4a09-8a85-ed23611e42a2\"}"
+          }
+        ],
+        "responseContext": [],
+        "usage": {
+          "status": "actual",
+          "raw": {
+            "prompt_tokens": 90,
+            "completion_tokens": 43,
+            "total_tokens": 133
+          },
+          "input": 90,
+          "output": 43,
+          "total": 133
+        },
+        "reason": "完整终止事件已校验；工具仅作为数据返回"
+      },
+      "settlement": {
+        "status": "reconciling",
+        "reason": "费用未知，未扣款"
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "reconciling",
+        "price": {
+          "schemaVersion": 1,
+          "id": "a59c148b-c6da-493e-bd80-69cca33badc3",
+          "model": {
+            "providerId": "2a0392f7-8248-4e49-a93f-2a22457c7110",
+            "modelId": "synthetic-usage-diagnostic",
+            "endpointType": "openai-chat",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-20T00:25:12.144Z",
+          "publishedAt": "2026-10-20T00:25:12.147Z",
+          "source": "LOCAL SYNTHETIC diagnostic fixture, not supplier acceptance or supplier pricing",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.10"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.50"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.01"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.125"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "billing": {
+              "schemaVersion": 1,
+              "rounding": {
+                "decimalPlaces": 12,
+                "mode": "half-up"
+              },
+              "tokenMultiplier": "1",
+              "contextBands": [
+                {
+                  "aboveInputTokens": 272000,
+                  "rates": {
+                    "input": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.20"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "output": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.75"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheRead": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.02"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheWrite": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.25"
+                        }
+                      ],
+                      "mode": "graduated"
+                    }
+                  }
+                }
+              ],
+              "extras": []
+            }
+          }
+        },
+        "usage": null,
+        "quote": null,
+        "usageHash": null
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "ea19df2f-a658-4763-84f6-0e7140e0eccb",
+        "attemptId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+        "model": {
+          "modelId": "synthetic-usage-diagnostic",
+          "providerId": "2a0392f7-8248-4e49-a93f-2a22457c7110",
+          "endpointType": "openai-chat",
+          "configVersion": 2
+        },
+        "state": "reconciling",
+        "fallback": false,
+        "upstreamRequestId": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+        "createdAt": "2026-10-20T00:25:12.447Z",
+        "deadline": "2026-10-20T00:28:12.410Z",
+        "upstreamReference": {
+          "id": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+          "kind": "http-request",
+          "schemaVersion": 1
+        },
+        "usage": {
+          "ref": {
+            "kind": "usage",
+            "version": 1,
+            "stableId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+            "projectId": null,
+            "identityId": "e4ce7dac-faba-4461-a29c-23b32db35558"
+          },
+          "name": "网关实际用量",
+          "model": {
+            "modelId": "synthetic-usage-diagnostic",
+            "providerId": "2a0392f7-8248-4e49-a93f-2a22457c7110",
+            "endpointType": "openai-chat",
+            "configVersion": 2
+          },
+          "rawUsage": {
+            "total_tokens": 133,
+            "prompt_tokens": 90,
+            "completion_tokens": 43
+          },
+          "attemptId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+          "timestamp": "2026-10-20T00:25:12.386Z",
+          "usageInfo": {
+            "state": "completed",
+            "issues": [],
+            "origin": "live",
+            "context": {
+              "accounting": {
+                "sessionId": "ea19df2f-a658-4763-84f6-0e7140e0eccb"
+              },
+              "contextLimit": {
+                "reason": "用量凭证不估计上下文容量",
+                "status": "unknown"
+              },
+              "inputEstimate": {
+                "value": 90,
+                "source": "provider-usage",
+                "status": "actual"
+              },
+              "reservedOutput": {
+                "reason": "用量凭证不估计输出",
+                "status": "unknown"
+              }
+            },
+            "reasoning": {
+              "reason": "上游未返回 reasoning_tokens",
+              "status": "unknown"
+            },
+            "startedAt": "2026-10-20T00:25:12.386Z",
+            "accounting": {
+              "sessionId": "ea19df2f-a658-4763-84f6-0e7140e0eccb"
+            },
+            "observedAt": "2026-10-20T00:25:12.509Z",
+            "totalInput": {
+              "value": 90,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "totalOutput": {
+              "value": 43,
+              "source": "provider-usage",
+              "status": "actual"
+            },
+            "schemaVersion": 1,
+            "outputEstimate": {
+              "reason": "使用上游实际用量",
+              "status": "unknown"
+            },
+            "sourceSequence": 1
+          },
+          "normalized": {
+            "input": {
+              "reason": "缺少总量或子类，无法拆分普通 Token",
+              "status": "unknown"
+            },
+            "total": {
+              "value": 133,
+              "source": "不重复的分项合计",
+              "status": "actual"
+            },
+            "output": {
+              "reason": "缺少总量或子类，无法拆分普通 Token",
+              "status": "unknown"
+            },
+            "cacheRead": {
+              "reason": "上游未返回 cached_tokens",
+              "status": "unknown"
+            },
+            "cacheWrite": {
+              "reason": "上游未返回 cache_write_tokens",
+              "status": "unknown"
+            }
+          },
+          "correlation": {
+            "attemptId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+            "requestId": "ea19df2f-a658-4763-84f6-0e7140e0eccb",
+            "logicalRequestId": "ea19df2f-a658-4763-84f6-0e7140e0eccb"
+          },
+          "schemaVersion": 1,
+          "logicalRequestId": "ea19df2f-a658-4763-84f6-0e7140e0eccb",
+          "upstreamReference": {
+            "id": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+            "kind": "http-request",
+            "schemaVersion": 1
+          },
+          "upstreamRequestId": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4"
+        },
+        "attempts": [
+          {
+            "id": "60ff17dd-b31f-49c3-a240-86f1e20aa523",
+            "state": "completed",
+            "http_status": 200,
+            "upstream_id": "synthetic-f526f704-04f4-4c1e-ad52-395ff95ebfc4",
+            "response_id": "synthetic-84485b2d-5021-46a0-89b3-b498fa981d87"
+          }
+        ],
+        "settlement": {
+          "status": "reconciling",
+          "charged": null,
+          "priceId": "a59c148b-c6da-493e-bd80-69cca33badc3"
+        }
+      },
+      "billingDiagnostics": {
+        "schemaVersion": 1,
+        "stage": "billing",
+        "code": "MISSING_BILLING_BREAKDOWN",
+        "missingFields": [
+          "prompt_tokens_details.cached_tokens",
+          "prompt_tokens_details.cache_write_tokens"
+        ],
+        "unknownCategories": [
+          "input",
+          "cache-read",
+          "cache-write"
+        ],
+        "totalInputTokens": 90,
+        "totalOutputTokens": 43,
+        "knownSubtotal": {
+          "amount": "0.0000215",
+          "currency": "USD"
+        },
+        "exactTotalAvailable": false,
+        "settlementStatus": "reconciling"
+      }
+    }
+  ]
+}

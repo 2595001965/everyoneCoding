@@ -1,0 +1,35 @@
+✔ no independent regression or no ChangeSet proof cannot close a finding; failed fix can be corrected after another real scan (50444.5228ms)
+✖ unknown repair creation reconciles the same artifact without replay; public local-debug link must match graph (9279.5264ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60109.1215
+
+✖ failing tests:
+
+test at tests\contracts\global-debug.test.mjs:68:1
+✖ unknown repair creation reconciles the same artifact without replay; public local-debug link must match graph (9279.5264ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /disconnect/. Input:
+  
+  'Error: Contract operation failed. Retry or inspect local diagnostics.'
+  
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/global-debug.test.mjs:73:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Contract operation failed. Retry or inspect local diagnostics.
+        at call (file:///F:/code/program/everyonecode/tests/fixtures/global-debug.mjs:30:136)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/global-debug.test.mjs:73:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /disconnect/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

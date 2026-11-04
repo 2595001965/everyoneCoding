@@ -1,0 +1,36 @@
+✔ verification requires two explicit supported channels and verified prices before accepting credentials (2.5793ms)
+✔ Responses verification forwards opaque reasoning, actual call ID and controlled result in the adapter request (2.5415ms)
+✔ hidden credential reader refuses non-TTY, never echoes input and restores terminal mode on cancellation/EOF (3.7995ms)
+▶ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing
+  ✔ migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users (513.2295ms)
+  ✔ both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace (245.7998ms)
+  ✔ 12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused (333.6347ms)
+  ✔ persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge (348.1663ms)
+  ✔ partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs (424.1341ms)
+  ✔ stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target (101.4151ms)
+  ✔ actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload (365.0369ms)
+  ✖ Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price (3.0847ms)
+✖ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing (14809.3534ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15729.0325
+
+✖ failing tests:
+
+test at tests\integration\billing\gateway.test.mjs:17:29
+✖ Responses gateway preserves tool results and reasoning context; actual observed usage settles with its exact price (3.0847ms)
+  Error: 渠道配置须递增一个版本。
+      at CatalogService.mutate (file:///F:/code/program/everyonecode/apps/platform-api/dist/modules/catalog/service.js:54:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.mutate (file:///F:/code/program/everyonecode/tests/fixtures/catalog.mjs:16:48)
+      at async file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:83:109
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:17:53)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:82:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

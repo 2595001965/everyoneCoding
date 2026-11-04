@@ -1,0 +1,59 @@
+✔ actual T031/T032/T033 contract: object-source-call-feature-handler single direct mapping and inferred classification (826.2035ms)
+✖ three branches and three platform object identities; explicit user links never silently bind a same-name replacement (1552.9489ms)
+✖ manual multi-feature classification overrides inference, survives source refresh and store reopen; CAS, scope and future schema reject (1731.3322ms)
+✔ current hash-checked handler follows line changes, byte-identical file moves preserve UUID/manual associations; ambiguous or edited moves do not guess (2726.9013ms)
+✖ handler moved into another source file resolves freshly; old hash, links, unknown results and removed interfaces are never silently reused (2239.0615ms)
+✔ request trace persistence is separate from static event inference; manual UI observation cannot be mistaken for an executed handler (1483.8132ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11029.8287
+
+✖ failing tests:
+
+test at tests\contracts\navigation.test.mjs:22:1
+✖ three branches and three platform object identities; explicit user links never silently bind a same-name replacement (1552.9489ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.archived: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at file:///F:/code/program/everyonecode/packages/storage/dist/index.js:177:86
+      at Array.map (<anonymous>)
+      at #batch (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:177:30)
+      at LocalStore.saveBatch (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:165:27)
+      at LocalStore.save (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:155:37)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/navigation.test.mjs:28:103)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.archived', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\contracts\navigation.test.mjs:32:1
+✖ manual multi-feature classification overrides inference, survives source refresh and store reopen; CAS, scope and future schema reject (1731.3322ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.identityId: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at LocalStore.history (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:213:31)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/navigation.test.mjs:41:493)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.identityId', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }
+
+test at tests\contracts\navigation.test.mjs:54:1
+✖ handler moved into another source file resolves freshly; old hash, links, unknown results and removed interfaces are never silently reused (2239.0615ms)
+  Error: EPERM: operation not permitted, symlink 'F:\code\program\everyonecode\artifacts\runtime\T031-OThP42\source\original.ts' -> 'F:\code\program\everyonecode\artifacts\runtime\T031-OThP42\source\handler.ts'
+      at async symlink (node:internal/fs/promises:1707:10)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/navigation.test.mjs:61:149)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'F:\\code\\program\\everyonecode\\artifacts\\runtime\\T031-OThP42\\source\\original.ts',
+    dest: 'F:\\code\\program\\everyonecode\\artifacts\\runtime\\T031-OThP42\\source\\handler.ts'
+  }

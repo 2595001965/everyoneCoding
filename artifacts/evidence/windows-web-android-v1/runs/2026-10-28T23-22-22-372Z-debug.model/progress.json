@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-10-28T23:27:54.273Z",
+  "results": [
+    {
+      "name": "page-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/page-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/page-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/page-verified.json"
+      ],
+      "detail": {
+        "targetKind": "page",
+        "browser": "actual Edge form and HTTP/SQLite"
+      }
+    },
+    {
+      "name": "feature-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/feature-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/feature-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/feature-verified.json"
+      ],
+      "detail": {
+        "targetKind": "feature",
+        "actualBackend500": true
+      }
+    },
+    {
+      "name": "real-regression-and-recovery",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/recovery-proof.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/recovery-confirmation-lost.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/recovery-verified.json"
+      ],
+      "detail": {
+        "originalChangeSet": "4d4f5005-f1f8-4367-9b2c-4b193717ba85",
+        "modelReplay": 0
+      }
+    },
+    {
+      "name": "global-fix",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/global-before.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/global-interface-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/global-interface-verified.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/global-verified.json"
+      ],
+      "detail": {
+        "realModelFinding": "6d649dc6-f2b8-4104-8593-a39e4522c7f9",
+        "manualConfigurationExplicitlyLabelled": true,
+        "uninspectedRegionsRemainVisible": true
+      }
+    },
+    {
+      "name": "failed-attempt-memory",
+      "result": "passed",
+      "mock": false,
+      "evidence": [
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/authored-failed-attempts.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/memory-provider.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/memory-verified.json",
+        "artifacts/evidence/windows-web-android-v1/runs/2026-10-28T23-22-22-372Z-debug.model/memory-proof.json"
+      ],
+      "detail": {
+        "authorReviewedNegativeAttempts": 3,
+        "negativeModelRequests": 0,
+        "subsequentActualModelRequest": "dc04a0a6-0879-4ebb-912a-a57e31c74ec2"
+      }
+    }
+  ],
+  "nativeAndroid": {
+    "result": "not_run",
+    "required": true,
+    "reason": "Set EVERYONECODE_DEBUG_NATIVE=1 for the new-model patch and actual original Android regression; Web passing cannot waive this requirement"
+  }
+}

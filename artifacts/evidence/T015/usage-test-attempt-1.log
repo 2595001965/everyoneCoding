@@ -1,0 +1,32 @@
+✔ OpenAI cache read/write/reasoning and Anthropic TTL are disjoint, raw retained (21.5236ms)
+✔ missing usage, missing subsets, zero input, unknown budget and one-token timing (5.7069ms)
+✔ timing starts at first output and rolling rate stalls; authoritative final calibrates estimate (5.1552ms)
+✔ retry/cancel totals count real attempts; repeated upstream IDs once; weighted cache ratio (6.3286ms)
+✔ parent/child sessions roll up leaf requests once and exclude historical imports (6.2449ms)
+✔ SQLite reconciliation is idempotent, persists raw, rejects scope/collision, resists stale writers (100.815ms)
+✖ actual HTTP/SSE adapter records convert Chat/Responses duplicate events without double counting (20.3802ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.495
+
+✖ failing tests:
+
+test at tests\contracts\usage.test.mjs:67:1
+✖ actual HTTP/SSE adapter records convert Chat/Responses duplicate events without double counting (20.3802ms)
+  Error [ContractValidationError]: MISSING_FIELD at $.schemaVersion: Required field missing
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:107:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at streamOpenAI (file:///F:/code/program/everyonecode/packages/providers/dist/openai/index.js:32:37)
+      at file:///F:/code/program/everyonecode/tests/contracts/usage.test.mjs:73:64
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async check (file:///F:/code/program/everyonecode/tests/contracts/usage.test.mjs:26:38)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'MISSING_FIELD', path: '$.schemaVersion', message: 'Required field missing' } ]
+  }

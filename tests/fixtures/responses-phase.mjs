@@ -1,0 +1,14 @@
+// Explicit synthetic Responses wire. It proves protocol behavior, not a model.
+export function phaseEvents({messages=[{id:'msg-progress',phase:'commentary',text:'我先核对实际源码。\n'},{id:'msg-final',phase:'final_answer',text:'{"schemaVersion":1,"value":"完整最终结果🙂"}'}],calls=[],opaque=[],status='completed',complete=true}={}){
+ const events=[],output=[],add=(type,data)=>events.push({type,...data}),base={id:'resp-phase-fixture',model:'fixture-model'};
+ add('response.created',{response:{...base,status:'in_progress',output:[]}});
+ for(const item of opaque){const index=output.length;output.push(structuredClone(item));add('response.output_item.added',{output_index:index,item:structuredClone(item)});add('response.output_item.done',{output_index:index,item:structuredClone(item)});}
+ for(const message of messages){const index=output.length,parts=[];if(message.text!==undefined)parts.push({type:'output_text',text:message.text,annotations:[]});if(message.refusal!==undefined)parts.push({type:'refusal',refusal:message.refusal});const item={id:message.id,type:'message',role:'assistant',status:'completed',content:parts,...('phase'in message?{phase:message.phase}:{})};output.push(item);add('response.output_item.added',{output_index:index,item:{...item,status:'in_progress',content:[]}});
+  for(const[content_index,part]of parts.entries()){const refusal=part.type==='refusal',text=refusal?part.refusal:part.text,type=refusal?'refusal':'output_text';const split=Math.floor(text.length/2);for(const delta of [text.slice(0,split),text.slice(split)])if(delta)add('response.'+type+'.delta',{output_index:index,content_index,item_id:item.id,delta});add('response.'+type+'.done',{output_index:index,content_index,item_id:item.id,...(refusal?{refusal:text}:{text})});}add('response.output_item.done',{output_index:index,item:structuredClone(item)});
+ }
+ for(const call of calls){const index=output.length,item={id:'fc-'+call.id,type:'function_call',call_id:call.id,name:call.name,arguments:JSON.stringify(call.args),status:'completed'};output.push(item);add('response.output_item.added',{output_index:index,item:{...item,status:'in_progress',arguments:''}});add('response.function_call_arguments.delta',{output_index:index,item_id:item.id,delta:item.arguments});add('response.function_call_arguments.done',{output_index:index,item_id:item.id,arguments:item.arguments});add('response.output_item.done',{output_index:index,item:structuredClone(item)});}
+ if(complete)add('response.'+status,{response:{...base,status,output:structuredClone(output),usage:{input_tokens:31,output_tokens:17,total_tokens:48,output_tokens_details:{reasoning_tokens:7}}}});
+ return structuredClone(events);
+}
+export const encodePhase=events=>events.map((event,index)=>'event: '+event.type+'\ndata: '+JSON.stringify({...event,sequence_number:index})+'\n\n').join('');
+export const phaseSSE=options=>encodePhase(phaseEvents(options));

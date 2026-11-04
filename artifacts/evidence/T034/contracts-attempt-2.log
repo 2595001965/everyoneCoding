@@ -1,0 +1,32 @@
+✔ actual T031/T032/T033 contract: object-source-call-feature-handler single direct mapping and inferred classification (786.1319ms)
+✖ three branches and three platform object identities; explicit user links never silently bind a same-name replacement (1385.2935ms)
+✔ manual multi-feature classification overrides inference, survives source refresh and store reopen; CAS, scope and future schema reject (1270.9226ms)
+✔ current hash-checked handler follows line changes, byte-identical file moves preserve UUID/manual associations; ambiguous or edited moves do not guess (3516.7985ms)
+✔ handler moved into another source file resolves freshly; old hash, links, unknown results and removed interfaces are never silently reused (3609.5384ms)
+✔ request trace persistence is separate from static event inference; manual UI observation cannot be mistaken for an executed handler (1717.1485ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12790.4002
+
+✖ failing tests:
+
+test at tests\contracts\navigation.test.mjs:22:1
+✖ three branches and three platform object identities; explicit user links never silently bind a same-name replacement (1385.2935ms)
+  Error [ContractValidationError]: UNKNOWN_FIELD at $.archived: Unknown field; extensions require explicit compatibility metadata
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:102:17
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at file:///F:/code/program/everyonecode/packages/storage/dist/index.js:177:86
+      at Array.map (<anonymous>)
+      at #batch (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:177:30)
+      at LocalStore.saveBatch (file:///F:/code/program/everyonecode/packages/storage/dist/index.js:165:27)
+      at TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/contracts/navigation.test.mjs:28:103)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    issues: [ { code: 'UNKNOWN_FIELD', path: '$.archived', message: 'Unknown field; extensions require explicit compatibility metadata' } ]
+  }

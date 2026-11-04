@@ -1,0 +1,553 @@
+{
+  "recordedAt": "2026-10-14T09:24:47.394Z",
+  "task": "T055",
+  "node": "v24.21.0",
+  "localResult": "incomplete",
+  "externalResult": "incomplete",
+  "taskExternalResult": "not_run",
+  "releaseReady": false,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "gateway-prerequisite-tests",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/billing/gateway.test.mjs",
+        "tests/integration/billing/ledger.test.mjs",
+        "tests/contracts/openai.test.mjs",
+        "tests/contracts/anthropic.test.mjs",
+        "tests/integration/platform-accounts.test.mjs",
+        "tests/integration/catalog.test.mjs",
+        "tests/integration/pricing.test.mjs",
+        "tests/contracts/pricing.test.mjs",
+        "tests/contracts/core.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "gateway-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/gateway-smoke.mjs"
+      ],
+      "exitCode": 2,
+      "result": "incomplete"
+    },
+    {
+      "name": "gateway-external",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/verify-gateway-external.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "acceptanceResult": "not_run"
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "flutter-sdk",
+      "result": "unavailable",
+      "detail": "Flutter/Dart SDK unavailable or version command failed",
+      "exitCode": 3
+    },
+    {
+      "name": "flutter-analyze",
+      "result": "unavailable",
+      "detail": "Native validation is not executed by doctor; use T024/T028 with the authorized SDK and device"
+    },
+    {
+      "name": "flutter-test",
+      "result": "unavailable",
+      "detail": "Native validation is not executed by doctor; use T024/T028 with the authorized SDK and device"
+    },
+    {
+      "name": "android-build",
+      "result": "unavailable",
+      "detail": "Native validation is not executed by doctor; use T024/T028 with the authorized SDK and device"
+    },
+    {
+      "name": "android-device-run",
+      "result": "unavailable",
+      "detail": "Native validation is not executed by doctor; use T024/T028 with the authorized SDK and device"
+    },
+    {
+      "name": "macos-xcode",
+      "result": "unavailable",
+      "detail": "No local macOS/Xcode toolchain; remote Runner validation belongs to T029/T030"
+    },
+    {
+      "name": "ios-build-run-sign",
+      "result": "unavailable",
+      "detail": "No authenticated Runner validation or signed device artifact has been executed"
+    },
+    {
+      "name": "postgresql",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "apple-runner",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "mail",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "google-oauth",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "github-oauth",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "wechat-oauth",
+      "result": "unavailable",
+      "configured": false,
+      "detail": "Inherited external verification pending; configured does not mean verified"
+    },
+    {
+      "name": "real-providers-signing-import-samples",
+      "result": "unavailable",
+      "detail": "Real model calls, Windows signing and five import formats remain pending in their owning tasks"
+    },
+    {
+      "report": "T013",
+      "result": "incomplete",
+      "detail": [
+        "完整继承尚未通过的外部项：Flutter/Dart、JDK/Android SDK/设备与原生 analyze/test/build/run；认证 macOS/Xcode Runner、iOS 模拟器/设备/签名；真实PostgreSQL及平台事务；邮件、Google/GitHub/微信应用/回调/测试身份；真实OpenAI Chat/Responses及Anthropic生成/工具/用量/缓存；Windows安装/更新/签名；五类工具目标版本及授权样本；测试部署、运维/恢复、支付商业输入、云CI/新机器复现；T041真实AI提交建议、系统Git凭据辅助器和外部仓库认证。T012的DPAPI通过不表示Git辅助器通过。",
+        "[environment.json](../../../artifacts/evidence/T013/environment.json) 的14项外部检查仍不可用，T013另外两个真实端点均not_run，标准verification共16项未通过。configured不等于passed；缺字段不补0，协议样本不计作真实模型。**externalResult=incomplete、releaseReady=false**。Web/Android/iOS同期首发和T045/T066全部前置done保持；不能使用implemented/contractReady或跳过检查代替联合/最终验收。此前报告记录的历史证据覆盖事故沿用原事实，本次只保护开工时现存前序字节。"
+      ]
+    },
+    {
+      "report": "T014",
+      "result": "incomplete",
+      "detail": [
+        "完整继承未通过项：Flutter/Dart、JDK/Android SDK/设备与原生analyze/test/build/run；认证macOS/Xcode Runner、iOS模拟器/设备/签名；真实PostgreSQL与平台事务；邮件、Google/GitHub/微信应用/回调/测试身份；真实OpenAI Chat/Responses与Anthropic生成/流式/工具/用量/缓存；Windows安装/更新/签名；五类导入工具的目标版本/授权脱敏样本；部署、运维/恢复、支付商业输入、云CI/新机器复现；T041真实AI提交建议、系统Git凭据辅助器与外部仓库认证。系统safeStorage通过不代表Git辅助器或真实模型通过。",
+        "[environment.json](../../../artifacts/evidence/T014/environment.json) 的14项外部检查仍不可用，T014专用真实端点另有1项not_run；verification共15项未通过检查。configured不等于passed，协议样本不计作真实模型，缺字段不转0。**externalResult=incomplete、releaseReady=false**。历史T006/T017证据覆盖事故保留原报告事实，本次只保护开工时现存字节。Web/Android/iOS同期首发与T045/T066全部前置done的门槛保持，不能以implemented/contractReady/跳过代替发布验收。"
+      ]
+    },
+    {
+      "report": "T052",
+      "result": "incomplete",
+      "detail": [
+        "完整继承前置/已有报告的未通过项：Flutter/Dart/JDK/Android SDK/设备及原生analyze/test/run/build；认证macOS/Xcode Runner、iOS模拟器/设备/签名；真实邮件、Google/GitHub/微信应用/回调/授权身份；T013/T014真实Chat兼容性失败及完整生成/流式/工具/缓存/用量专项，T019记录的Responses不完整流和Haiku不合契约；Windows安装/更新/签名；五类来源固定版本与授权样本；账本/平台部署、运维/备份恢复、支付商业输入、云CI/新机器；T041系统Git凭据/外部仓库/真实AI提交建议和T042真实AI合并。T016已验证的两条真实模型往返也不代替上述前置完整专项。本次没有读取真实模型密钥或重新调用外部模型。",
+        "**externalResult=incomplete、releaseReady=false**；configured不等于passed，unknown不补零。既有T006/T017报告的历史证据覆盖事故保持原事实，仅保护开工时现存字节。Web/Android/iOS同期首发及T045/T066全部前置done门槛不变，不能用implemented或跳过检查代替。"
+      ]
+    },
+    {
+      "report": "T053",
+      "result": "incomplete",
+      "detail": [
+        "完整继承 T015/T052 的未通过项：Flutter/Dart/JDK/Android SDK/设备及原生 analyze/test/run/build；认证 macOS/Xcode Runner、iOS模拟器/设备/签名；真实邮件、Google/GitHub/微信应用/回调/授权身份；T013/T014 的真实 Chat 兼容性失败及完整生成/流式/工具/缓存/用量专项，T019 的 Responses 不完整流和 Haiku 契约失败；Windows安装/更新/签名；五类来源固定版本及授权样本；平台账本/部署、运维/备份恢复、支付商业输入、云CI/新机器；T041真实 Git 外部认证/系统凭据/AI提交建议和T042真实AI合并。T016已通过的两条模型往返不替代其他端点的完整专项。",
+        "本轮原生 PostgreSQL 仅证明本地账户/目录/价格预览子集，不能使生产部署、账本或备份恢复自动通过。doctor 的 configured 不是 passed；保留现有 T006/T017 等报告披露的历史证据事件，本次只核对开工现存字节。**externalResult=incomplete、releaseReady=false**。T045/T066 仍 all_done，Web/Android/iOS 同期首发不缩减。"
+      ]
+    },
+    {
+      "report": "T054",
+      "result": "incomplete",
+      "detail": [
+        "完整继承 T007/T052/T053 尚未通过的外部项：Flutter/Dart/JDK/Android SDK、设备和原生analyze/test/run/build；认证macOS/Xcode Runner、iOS模拟器/设备/签名；真实邮件、Google/GitHub/微信应用/回调/授权身份；T013/T014真实Chat兼容性失败及完整生成/流式/工具/缓存/用量专项、T019的Responses不完整流及Haiku契约失败；Windows安装/更新/签名；五来源固定版本和授权样本；真实上游权威账单/网关、生产部署、运维/备份恢复、支付商业输入、云CI/新机器；T041系统Git凭据/外部认证/真实AI提交建议及T042真实AI合并。T016已有两条模型往返不替代前置完整专项。",
+        "本轮只解除**本地账本子集**未验项；本地SCRAM隔离库不等于生产部署、真实费用核账或灾备已验。doctor 的 configured/unavailable 是环境探测，不能取代实际测试。既有T006/T017等报告披露的历史证据事故保持原事实。**externalResult=incomplete、releaseReady=false**；Web/Android/iOS同期首发和T045/T066全部前置done门槛保持，不能以implemented或跳过代替。"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "packages/contracts/dist/catalog.d.ts",
+      "sha256": "08f051e2cce8260b7a16561644fd6c55fc9282cbec36c5e1db118ab8a759f97d"
+    },
+    {
+      "path": "packages/contracts/dist/catalog.js",
+      "sha256": "f4fb97e4a6df9068897ec57fc37b69b4f242abf8c24e6838dac8558ade9c8260"
+    },
+    {
+      "path": "packages/contracts/dist/email-auth.d.ts",
+      "sha256": "0e11b105e5a37bfff9f6e60479365dae9ce3bda1715f912c13a50089958f98cf"
+    },
+    {
+      "path": "packages/contracts/dist/email-auth.js",
+      "sha256": "cca1b079e5fb6fbf68aec57fd00790a5f8c01dc00bafcab40f40d2a8e944ee1f"
+    },
+    {
+      "path": "packages/contracts/dist/examples.d.ts",
+      "sha256": "056c967cb9cf9f58f645a60e98513a03959b3665d96e9dce75ef30e74b3e5ceb"
+    },
+    {
+      "path": "packages/contracts/dist/examples.js",
+      "sha256": "e5b48938caf05e72934b4163de312ae33fce68fb523a2882a22e3352653173d9"
+    },
+    {
+      "path": "packages/contracts/dist/index.d.ts",
+      "sha256": "4941cbe279db14293228f5d2fd46efc6552e5a3e522cf9d5bb405f8709804f4c"
+    },
+    {
+      "path": "packages/contracts/dist/index.js",
+      "sha256": "4941cbe279db14293228f5d2fd46efc6552e5a3e522cf9d5bb405f8709804f4c"
+    },
+    {
+      "path": "packages/contracts/dist/ledger.d.ts",
+      "sha256": "c0d9d23bfc6082c1258a285e78b26093ab4775a9167ce377e57f1a3d3385a807"
+    },
+    {
+      "path": "packages/contracts/dist/ledger.js",
+      "sha256": "e5180ceeb3d6c4290fd308f3a6721158397a1f9273ee0b4cb25a36fe221d99f0"
+    },
+    {
+      "path": "packages/contracts/dist/models.d.ts",
+      "sha256": "f73f0d04a26d180ba0fcb54ac05c40238fa0083e757ee60100c19ab780baea82"
+    },
+    {
+      "path": "packages/contracts/dist/models.js",
+      "sha256": "be5f97eac6f3beadf073e44684c02b0d2a9de5e91b526a4f967e3b8175ca478b"
+    },
+    {
+      "path": "packages/contracts/dist/oauth.d.ts",
+      "sha256": "761aa6e6e97e4a2c792724d2ed9ccfb7721f79a5a8113a6b7c91007373cb3e63"
+    },
+    {
+      "path": "packages/contracts/dist/oauth.js",
+      "sha256": "560356c2108021842c4d5c5ed746ffb21a63fa9d0e55c0560230f8704de0cc7b"
+    },
+    {
+      "path": "packages/contracts/dist/platform.d.ts",
+      "sha256": "c7fa20628f35e9e4eec8392bad8ab31d670f5002d173bf7b65808a7133ccdb65"
+    },
+    {
+      "path": "packages/contracts/dist/platform.js",
+      "sha256": "76e4f04747befd5d73f5f0aeb3d5c69f3e632f2dadef329aad3468c7dc746586"
+    },
+    {
+      "path": "packages/contracts/dist/protocol.d.ts",
+      "sha256": "c1ff2090fb6aa31ebbcec75f28a113bf59c7ab971319a3429832b9e6baaf0a34"
+    },
+    {
+      "path": "packages/contracts/dist/protocol.js",
+      "sha256": "c546abff49808ac363416acc6cc88be6ef12beeeea0594497a489ae6f1481179"
+    },
+    {
+      "path": "packages/contracts/dist/provider-settings.d.ts",
+      "sha256": "e66f4deb6285511f45dc45702a45ab8f24e2e005304b14b756f8dc0c832b24e7"
+    },
+    {
+      "path": "packages/contracts/dist/provider-settings.js",
+      "sha256": "bbc82abcc8a382318867597c5a5fa1b139ea97aa05f57d306fb29bdd4be95e23"
+    },
+    {
+      "path": "packages/contracts/dist/validation.d.ts",
+      "sha256": "bad5ba320a52422d2f8b59c7ecfb5f4058306db8f152a08d0036742547efa536"
+    },
+    {
+      "path": "packages/contracts/dist/validation.js",
+      "sha256": "a719f8515a7202c25f44773aa95c27b3dd1cf5859d553d79b85ed7b52efbd1ee"
+    },
+    {
+      "path": "packages/contracts/dist/wechat-auth.d.ts",
+      "sha256": "0476a2f69adb55c62f66f8f47789e1ffb8eb9602cceaffb5d48a5bfc413b8253"
+    },
+    {
+      "path": "packages/contracts/dist/wechat-auth.js",
+      "sha256": "081f81d7fac0249f140995f61d2224dfec90f24d14406fab8ebbe43ca59ffcd6"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/index.d.ts",
+      "sha256": "94d59b80d6889de1e598d948b0ea0cade9eb8a195176e65fc3086ad071a89397"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/index.js",
+      "sha256": "151883dc1f88cb87ef8b00da1454b8d46a74abee96a90a6ec00c7a0c01e7371e"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/parser.d.ts",
+      "sha256": "23471d180bfc3944d509c744c35c3b7bd39881f39bf83d595b58a918647012ad"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/parser.js",
+      "sha256": "16a9b06db98a26dd4c34ee8d670d512eecc50ccd8899e6f91d589cd11ae2d478"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/protocol.d.ts",
+      "sha256": "ff9e654082f8316c2d316ab43c3596f7f155716283141bfcfc364e1851e6f02f"
+    },
+    {
+      "path": "packages/providers/dist/anthropic/protocol.js",
+      "sha256": "a72567783d267502fb2444a3cda5f5024bd18a2659ecc1db6136f97a97ac7cd1"
+    },
+    {
+      "path": "packages/providers/dist/diagnostics.d.ts",
+      "sha256": "d5448cfc85b0fd12cc4544847a28b8c8bd61c101d68e9e9d08f6552bfab54e24"
+    },
+    {
+      "path": "packages/providers/dist/diagnostics.js",
+      "sha256": "5e4c5b04aed838105b538e1c618960869ecd5b0ae27e4ee7ea18cefaabfcfd96"
+    },
+    {
+      "path": "packages/providers/dist/gateway/index.d.ts",
+      "sha256": "49df0986f8c83810931dc0b982483edff0f0c51a4eb628a7181b653a46250dcf"
+    },
+    {
+      "path": "packages/providers/dist/gateway/index.js",
+      "sha256": "58f589c0711685e284b4dc7791934652df318cbe4bc90517ab5c3aa577b0ceaf"
+    },
+    {
+      "path": "packages/providers/dist/gateway/protocol.d.ts",
+      "sha256": "0297d37e609f3686e59c8a7b9b0a791e50aa567d48ff6a06fc453b43cc109a12"
+    },
+    {
+      "path": "packages/providers/dist/gateway/protocol.js",
+      "sha256": "9d90d1c2099a9f60d1d834bee4b158d00c96025ee0ba50c4c7ac9ac41449c096"
+    },
+    {
+      "path": "packages/providers/dist/index.d.ts",
+      "sha256": "1a0463f31a33e6280c0e1ae64ec079522412aa9eebaef67754d25e197c4a8ed5"
+    },
+    {
+      "path": "packages/providers/dist/index.js",
+      "sha256": "b93540bfe3fea2abf7ecd1b1023ae1cf11fa9d8948fc62f8ee92c3b0b2775b98"
+    },
+    {
+      "path": "packages/providers/dist/openai/index.d.ts",
+      "sha256": "48040311cfd670092a0d8c4b9508b26b8ccbf3564caaff9850944ed4a536aac8"
+    },
+    {
+      "path": "packages/providers/dist/openai/index.js",
+      "sha256": "752ad34e8c1cc8d1f6b694670ba90a94dcd11b146a2b990ec33992430dde43fe"
+    },
+    {
+      "path": "packages/providers/dist/openai/parsers.d.ts",
+      "sha256": "620cfc52434a426dda9e57fce9f4f36495d6e3ffd5517abb6a0c0e24db45efd3"
+    },
+    {
+      "path": "packages/providers/dist/openai/parsers.js",
+      "sha256": "fa26cad2cc0f8e9d316bfdfb3e598faee963e8a7db37fea5e7d338575366ff81"
+    },
+    {
+      "path": "packages/providers/dist/openai/protocol.d.ts",
+      "sha256": "4a36e71705c8e902793b758d6bda305da3dda9142564062a0ef7114468a5da29"
+    },
+    {
+      "path": "packages/providers/dist/openai/protocol.js",
+      "sha256": "1cf0d9c9ea87d9d13adb886c9881631ab1da4104f13b204cf70bf8afd8d90746"
+    },
+    {
+      "path": "packages/providers/dist/openai/sse.d.ts",
+      "sha256": "9b074cc7325dcf5b8ccac3e3bbaa0c7c7dc1c808ff67a85bbc02d4172d4f0e3b"
+    },
+    {
+      "path": "packages/providers/dist/openai/sse.js",
+      "sha256": "181720075fad9ed6507f206d501747bb7fc5cba3118d63f0dbc9e7dbf38be5c7"
+    },
+    {
+      "path": "packages/providers/dist/protocol.d.ts",
+      "sha256": "2a623605befcedeeaef287571d0638f17769c604c9921c0001ff3cc5698070a4"
+    },
+    {
+      "path": "packages/providers/dist/protocol.js",
+      "sha256": "fee628b1f659fd6fbb58228ce164f84ed05134cb9ea743298372f556a44ccf68"
+    },
+    {
+      "path": "packages/usage/dist/index.d.ts",
+      "sha256": "fce6b866a6afe3b6ae961440d6bfb80e9b28018fb49f692999a9f41e843063f7"
+    },
+    {
+      "path": "packages/usage/dist/index.js",
+      "sha256": "02d3c39131f0948f915954794ff84693628b996e6c7f8f1db429c90b8be68c32"
+    },
+    {
+      "path": "packages/usage/dist/protocol.d.ts",
+      "sha256": "ee4ddc674fd480cb80e012ab1f7828ae71ef428e522e499796e6e8abb806fed6"
+    },
+    {
+      "path": "packages/usage/dist/protocol.js",
+      "sha256": "d17445680107442c80afa50694cc59ff8ae57519370fe0f80949a4b72e9765d2"
+    },
+    {
+      "path": "packages/usage/dist/service.d.ts",
+      "sha256": "95d8469c6539983ee43bb0ca9efa28f7080457b0cea4c849cac0f9678b33720e"
+    },
+    {
+      "path": "packages/usage/dist/service.js",
+      "sha256": "a402362c76a3c3405ba6f39397f5fb4bd60512501c82ab35e3abdb23d61669fa"
+    },
+    {
+      "path": "packages/storage/dist/index.d.ts",
+      "sha256": "584b3bb7234d4deeeb619ecd7cbc3a6fe7af39bfa6a47077889c5f59d77bea34"
+    },
+    {
+      "path": "packages/storage/dist/index.js",
+      "sha256": "b1e97847798d2eb2b26ad23dc085d028692c82fe2f2fc16343e3fe7a7a5bd0ad"
+    },
+    {
+      "path": "packages/storage/dist/migrations.d.ts",
+      "sha256": "182834328b15c895544c0ca6798585371eea4bed2cfe64c20e5115bfdc454714"
+    },
+    {
+      "path": "packages/storage/dist/migrations.js",
+      "sha256": "dc4c1cfbc6d0e5a72f4f34fe555a39cfb38d079b57d94373daf59dd4a6412632"
+    },
+    {
+      "path": "packages/storage/dist/protocol.d.ts",
+      "sha256": "d5e4d5e09697b7b8a4463ce0ab0378a7e55a76258969838993db1997b8b61f59"
+    },
+    {
+      "path": "packages/storage/dist/protocol.js",
+      "sha256": "a4b81d450a8a2bf370764eba5d9f893c99d2cfe31c6833c6c4bf8af67467577a"
+    },
+    {
+      "path": "packages/storage/dist/service.d.ts",
+      "sha256": "993b197445700ea79754a4dd6f64910b943506c45d7beb7629e170b61248623e"
+    },
+    {
+      "path": "packages/storage/dist/service.js",
+      "sha256": "414011da4cd73294836f113e8c50319ba9639b15f1f49724668d84a0c58f9069"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/migrate.js",
+      "sha256": "cc7b57fa7303700a98153c494ad5971383803cdd52252d4f486443a2148ddb88"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/migration.js",
+      "sha256": "bb079ebe3ffcfeedda00569ab5873ce0652c66d5bf3ab9d93bf09e905f60d6dc"
+    },
+    {
+      "path": "apps/platform-api/dist/accounts/service.js",
+      "sha256": "5b310658e19f899b3eeafcc9bedab0b5ec0e2bcb518986d74e6257691d4a76dc"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/mail.js",
+      "sha256": "a32fdaa94ddae56a62020f954f83897c3f6676427c720a0a2235e34d6df97751"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/migration.js",
+      "sha256": "ee8cffa3b2abdf017e74d044c48aa9ac64d26a91f8835b3f4a3c577727315ae1"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/password.js",
+      "sha256": "54d050eae4962cf0ec3afe26bd96a45038827b92035c67be182d5a449ac1acc5"
+    },
+    {
+      "path": "apps/platform-api/dist/auth/service.js",
+      "sha256": "697820fe331c505ad9926e3e8a91c72a6a1bf27f2a9a59520d9b682c0613a5e7"
+    },
+    {
+      "path": "apps/platform-api/dist/main.js",
+      "sha256": "2394883dfe5f8027ccce419bcbe518649652bbbcb5d4fdbb935431c5dda84329"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/migration.js",
+      "sha256": "82fc41f978be2c35af6e9fc8ea07e2ed8d3d0e38c39208f2e38236f8745be9aa"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/service.js",
+      "sha256": "351f7fb595bdb8b6419281d0525d1abdde4cd84e1265cda0acdae2c2ec0d4d3b"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/client.js",
+      "sha256": "e88f6457e8938f71c44606c459f7c40a75f83f30ce86344cb3164d0ed6901d84"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/migration.js",
+      "sha256": "a2ef7281093b31b89fe2002263e3407ae805e5745e0e0e54cc4c70dd78625bba"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/auth/providers/wechat/service.js",
+      "sha256": "9b6d4be083345ced06e9e025707d8c915cff91b93130dccd5eade8519ba5466f"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/catalog/migration.js",
+      "sha256": "e4d8ae54e09cb229d7c04245c982a5f998fc98402b39b4dd3d6ac6041d91135d"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/catalog/service.js",
+      "sha256": "e468d9e390bd3e4c9523eaddfbe31e6f1d7133c22343f147aac03d870ef90bf1"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/invoke.js",
+      "sha256": "8461a25bde740493a0c7b61b19c941d93dc4159cc5f8cf7f933546d6b0bc6a59"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/migration.js",
+      "sha256": "5ce897fc739a558d468333068dc06c7ba2c15860ae65e3bdfcc83ec923f47d1e"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/service.js",
+      "sha256": "48b263858965cab48ec7339828575c79eb1dfa2b0a2dd8e010780e00391b5d8c"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/gateway/upstream.js",
+      "sha256": "c63dab93362f5c3e918c99c738481ce6aa752e57f803f7e5f0d3a433824795ab"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/ledger/migration.js",
+      "sha256": "a68891dc01792255b7330e48925dc9cd5f5305a86c8a2ef0bed21a1e17faa893"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/ledger/service.js",
+      "sha256": "49b942632037c3cbf6b3058c32dbbff5bb7f8c6dfb45e2cbc29dacb2a0237b61"
+    },
+    {
+      "path": "apps/platform-api/dist/modules/pricing/service.js",
+      "sha256": "c2d37d94a5eddb9fa4591d689695549afa5229b77f511d3b08e05f660437f13f"
+    },
+    {
+      "path": "apps/platform-api/dist/server.js",
+      "sha256": "2284261c6c37dee5cb86c715f976a520a1c83030354b1487820f100f8ed3d2cd"
+    },
+    {
+      "path": "apps/portal/dist/assets/index-CgLnuT4Z.css",
+      "sha256": "2c8b6297ce3acdb01e2b8c35fe9ed2e87e9b80f6e26739264ecf2c34b3eb73d3"
+    },
+    {
+      "path": "apps/portal/dist/assets/index-j0ShGSBC.js",
+      "sha256": "0e014f50b8263aa68be8aadd5f968ddb29c5ae4277c66a3fd07f183000f972ee"
+    },
+    {
+      "path": "apps/portal/dist/index.html",
+      "sha256": "51fe9646777c629c482351b86145abefbd2da398937f698a56f158a7773dc0f8"
+    }
+  ],
+  "runDirectory": "artifacts/evidence/T055/runs/2026-10-14T09-22-10.269Z"
+}

@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-10-26T07:46:10.394Z",
+  "result": "failed",
+  "jobId": "0893686e-d39b-4564-b0b3-14dee6ed9925",
+  "jobState": "failed",
+  "diagnostic": {
+    "verification": "host_exit_diagnostic",
+    "helperPid": 49016,
+    "helperExitCode": 125,
+    "helperSignal": null,
+    "targetResultObserved": false,
+    "targetExitCode": null,
+    "heartbeatMaxGapMs": 6315,
+    "heartbeatLastWriteAgeMs": 40,
+    "callbackMaxMs": 5950,
+    "elapsedMs": 44034,
+    "meaning": "Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes"
+  },
+  "conclusion": "Actual helper guardian125 after heartbeat gap6315ms; longest synchronous persistence callback5950ms. No target result observed. Preserve unknown external effects; do not replay original job or relax success/heartbeat gates.",
+  "rootCauseRemaining": "Identify and remove synchronous persistence blocking of heartbeat. Current callback metrics do not by themselves identify the precise database or filesystem wait."
+}

@@ -1,0 +1,57 @@
+▶ T056 real account scope, operator diagnostics, pagination and immutable billing
+  ✔ ordinary user cannot read any operator projection or change money/catalog/secrets (217.7383ms)
+  ✔ actual gateway settlement, unknown charge and own-only receipt/ledger are traceable (139.6942ms)
+  ✖ price and balance change refresh all API consumers without modifying original bill (43.4944ms)
+  ✔ keyset pages preserve equal microsecond timestamps; filters and invalid cursors are checked (68.5854ms)
+  ✔ operator role revoked after session issuance is denied, including direct service consumer (5.1643ms)
+  ✔ missing database returns safe unavailable and secrets never appear (7.0098ms)
+✖ T056 real account scope, operator diagnostics, pagination and immutable billing (9508.7343ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9888.8386
+
+✖ failing tests:
+
+test at tests\integration\portal-operations.test.mjs:14:41
+✖ price and balance change refresh all API consumers without modifying original bill (43.4944ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      catalogId: 'a0393581-c33b-42ca-a30c-465b8ad446bf',
+      directory: {
+        defaultModel: {
+          configVersion: 2,
+  ...
+      },
+  +   expiresAt: '2026-10-25T08:29:17.317Z',
+  +   fetchedAt: '2026-10-25T08:24:17.317Z',
+  -   expiresAt: '2026-10-25T08:29:17.320Z',
+  -   fetchedAt: '2026-10-25T08:24:17.320Z',
+      prices: [
+        {
+          effectiveFrom: '2026-10-25T08:24:16.651Z',
+          id: 'eae3a9b7-2c11-4312-a5fd-e195843c3de6',
+          model: {
+  
+      at file:///F:/code/program/everyonecode/tests/integration/portal-operations.test.mjs:43:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/portal-operations.test.mjs:14:61)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async check (file:///F:/code/program/everyonecode/tests/integration/portal-operations.test.mjs:14:33)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/portal-operations.test.mjs:36:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { schemaVersion: 1, catalogId: 'a0393581-c33b-42ca-a30c-465b8ad446bf', version: 15, updatedAt: '2026-10-25T08:24:17.283Z', fetchedAt: '2026-10-25T08:24:17.317Z', expiresAt: '2026-10-25T08:29:17.317Z', directory: { providers: [Array], models: [Array], defaultModel: [Object] }, prices: [ [Object], [Object], [Object], [Object], [Object] ] },
+    expected: { schemaVersion: 1, catalogId: 'a0393581-c33b-42ca-a30c-465b8ad446bf', version: 15, updatedAt: '2026-10-25T08:24:17.283Z', fetchedAt: '2026-10-25T08:24:17.320Z', expiresAt: '2026-10-25T08:29:17.320Z', directory: { providers: [Array], models: [Array], defaultModel: [Object] }, prices: [ [Object], [Object], [Object], [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,35 @@
+▶ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing
+  ✔ migrations preserve v1; concurrent v2, unknown/tampered checksums reject; server secrets encrypted and unreadable to users (351.0684ms)
+  ✖ both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace (161.2417ms)
+  ✔ 12 simultaneous same logical ID produce one upstream request and one reservation; different input replay refused (276.4965ms)
+  ✔ persistent delivery survives failed settlement/restart; repeated reconciliation never repeats model or charge (255.0467ms)
+  ✔ partial EOF/missing usage/cancel/timeout retain unknown cost and never blind retry; explicit 429 safe retry has distinct HTTP IDs (301.9095ms)
+  ✔ stale config/disabled channel/capabilities/insufficient balance forbidden before sending; fallback requires explicit full target (82.2151ms)
+  ✔ actual HTTP SSE arrives before upstream completion; abort does not race body completion; session isolation and no project payload (248.7715ms)
+✖ T055 real PostgreSQL/HTTP gateway admission, stream, recovery and billing (11241.3163ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11558.0323
+
+✖ failing tests:
+
+test at tests\integration\billing\gateway.test.mjs:17:29
+✖ both adapters transfer tools/results and settle exact observed usage; price pin and full raw receipt trace (161.2417ms)
+  Error [ContractValidationError]: INVALID_VALUE at $.input: Value does not match any supported variant
+      at fail (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:10:51)
+      at Object.read (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:125:9)
+      at file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:109:71
+      at Object.parse (file:///F:/code/program/everyonecode/packages/contracts/dist/validation.js:63:61)
+      at GatewayRunner.invoke (file:///F:/code/program/everyonecode/apps/platform-api/dist/modules/gateway/invoke.js:76:42)
+      at call (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:18:86)
+      at file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:34:28
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///F:/code/program/everyonecode/tests/integration/billing/gateway.test.mjs:17:53)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    issues: [ { code: 'INVALID_VALUE', path: '$.input', message: 'Value does not match any supported variant' } ]
+  }

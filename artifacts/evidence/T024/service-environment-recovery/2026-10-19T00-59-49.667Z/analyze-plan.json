@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "identityId": "addb6aa1-25e4-4c16-b310-5d1a2cfe071a",
+    "projectId": "5111e15d-e9a6-40a6-a8ac-076247963d95"
+  },
+  "state": "operation-planned",
+  "message": "请审核实际命令/目录；授权后在后台运行并保存真实日志",
+  "ready": false,
+  "diagnostics": [],
+  "runtime": {
+    "schemaVersion": 1,
+    "scope": {
+      "identityId": "addb6aa1-25e4-4c16-b310-5d1a2cfe071a",
+      "projectId": "5111e15d-e9a6-40a6-a8ac-076247963d95"
+    },
+    "roots": [
+      "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T024-service-recovery-nR88Nr\\source"
+    ],
+    "tools": [
+      "node",
+      "git",
+      "powershell"
+    ],
+    "jobs": [
+      {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "c0f0f643-79c2-459f-a86f-21f9fc26d12d",
+          "name": "Flutter Mobile install",
+          "scope": {
+            "identityId": "addb6aa1-25e4-4c16-b310-5d1a2cfe071a",
+            "projectId": "5111e15d-e9a6-40a6-a8ac-076247963d95"
+          },
+          "correlation": {
+            "requestId": "6e3b41ec-7474-4dcc-b7f4-70f046f7364f",
+            "jobId": "c0f0f643-79c2-459f-a86f-21f9fc26d12d"
+          },
+          "steps": [
+            {
+              "id": "ca46be6e-84cc-4c7e-b705-481e6b4214c1",
+              "name": "Flutter pub get --enforce-lockfile",
+              "tool": "powershell",
+              "argv": [
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "F:\\code\\program\\everyonecode\\tooling\\dart\\run-flutter.ps1",
+                "-SdkRoot",
+                "F:\\code\\program\\everyonecode\\artifacts\\tools\\flutter-3.47.7\\flutter",
+                "-GitExe",
+                "C:\\Program Files\\Git\\cmd\\git.exe",
+                "-ArgumentsBase64",
+                "WyJwdWIiLCJnZXQiLCItLWVuZm9yY2UtbG9ja2ZpbGUiXQ=="
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T024-service-recovery-nR88Nr\\source",
+              "timeoutMs": 300000,
+              "recovery": "manual"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 83,
+        "createdAt": "2026-10-19T00:59:56.263Z",
+        "updatedAt": "2026-10-19T01:00:22.132Z",
+        "steps": [
+          {
+            "id": "ca46be6e-84cc-4c7e-b705-481e6b4214c1",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-19T00:59:56.294Z",
+            "finishedAt": "2026-10-19T01:00:22.119Z",
+            "elapsedMs": 25813,
+            "exitCode": 0,
+            "resources": {
+              "sampledAt": "2026-10-19T01:00:19.690Z",
+              "pid": 28284,
+              "cpuMs": 2406,
+              "rssBytes": 89034752,
+              "scope": "root_process"
+            }
+          }
+        ],
+        "logsTruncated": false
+      }
+    ],
+    "events": [],
+    "plan": {
+      "spec": {
+        "schemaVersion": 1,
+        "jobId": "5a53d7b2-7a98-489d-a987-d22404c0bc6e",
+        "name": "Flutter Mobile analyze",
+        "scope": {
+          "identityId": "addb6aa1-25e4-4c16-b310-5d1a2cfe071a",
+          "projectId": "5111e15d-e9a6-40a6-a8ac-076247963d95"
+        },
+        "correlation": {
+          "requestId": "a1993b04-dc4e-4ad5-ba5a-da97185990fd",
+          "jobId": "5a53d7b2-7a98-489d-a987-d22404c0bc6e"
+        },
+        "steps": [
+          {
+            "id": "898cef21-55d1-492c-9c65-9d845633c1ef",
+            "name": "Flutter analyze --no-pub",
+            "tool": "powershell",
+            "argv": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "F:\\code\\program\\everyonecode\\tooling\\dart\\run-flutter.ps1",
+              "-SdkRoot",
+              "F:\\code\\program\\everyonecode\\artifacts\\tools\\flutter-3.47.7\\flutter",
+              "-GitExe",
+              "C:\\Program Files\\Git\\cmd\\git.exe",
+              "-ArgumentsBase64",
+              "WyJhbmFseXplIiwiLS1uby1wdWIiXQ=="
+            ],
+            "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T024-service-recovery-nR88Nr\\source",
+            "timeoutMs": 300000,
+            "recovery": "manual"
+          }
+        ]
+      },
+      "digest": "94ebf7f267201cb9957f248459710ec44dac523ab6284874d9ddd46722171edb",
+      "commands": [
+        {
+          "stepId": "898cef21-55d1-492c-9c65-9d845633c1ef",
+          "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "argv": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "F:\\code\\program\\everyonecode\\tooling\\dart\\run-flutter.ps1",
+            "-SdkRoot",
+            "F:\\code\\program\\everyonecode\\artifacts\\tools\\flutter-3.47.7\\flutter",
+            "-GitExe",
+            "C:\\Program Files\\Git\\cmd\\git.exe",
+            "-ArgumentsBase64",
+            "WyJhbmFseXplIiwiLS1uby1wdWIiXQ=="
+          ],
+          "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T024-service-recovery-nR88Nr\\source",
+          "timeoutMs": 300000
+        }
+      ],
+      "boundary": "policy_only_no_os_sandbox"
+    },
+    "boundary": "policy_only_no_os_sandbox"
+  },
+  "jobId": "5a53d7b2-7a98-489d-a987-d22404c0bc6e",
+  "files": []
+}

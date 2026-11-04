@@ -1,0 +1,154 @@
+{
+  "task": "T065",
+  "at": "2026-10-25T22:27:35.521Z",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "evidence": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T065\\runs\\2026-10-25T22-24-14.989Z",
+  "localResult": "passed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "sourceFrozen": true,
+  "inheritedReports": [
+    {
+      "id": "T029",
+      "status": "implemented",
+      "contractReady": true,
+      "report": "docs/coding/reports/T029.md",
+      "sha256": "8793d315efa66ce15a86480e6968b85e6078129d5af709f299836622052cb4fe"
+    },
+    {
+      "id": "T044",
+      "status": "implemented",
+      "contractReady": true,
+      "report": "docs/coding/reports/T044.md",
+      "sha256": "b4fb61b74c44abb308683674f41b923d0b316d1ae7acd8995fa3aa3c63232f68"
+    },
+    {
+      "id": "T054",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T054.md",
+      "sha256": "e93efcaf110bd4219193e584a98884db0884676773628ad64884ce43658faceb"
+    },
+    {
+      "id": "T055",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T055.md",
+      "sha256": "a43e508328d5e311f2f1843bc07519b404425cfdd4ecbb3b836b66a21048f492"
+    },
+    {
+      "id": "T056",
+      "status": "done",
+      "contractReady": true,
+      "report": "docs/coding/reports/T056.md",
+      "sha256": "9744969f52ffd556c517a9ce039022306759548131c5f396140dc39f47661aab"
+    },
+    {
+      "id": "T057",
+      "status": "implemented",
+      "contractReady": true,
+      "report": "docs/coding/reports/T057.md",
+      "sha256": "194c83257c3c6f3490dd609fde92ca67500291943888cf6d8a5bf3c3106a8849"
+    },
+    {
+      "id": "T064",
+      "status": "implemented",
+      "contractReady": true,
+      "report": "docs/coding/reports/T064.md",
+      "sha256": "c11132f49d3e8a335e1d0a2c5230ea7fed7e45b8dc51f4b508e0f25bd8eb11a2"
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "production-and-cross-host-recovery",
+      "result": "not_run",
+      "reason": "生产主机、TLS/Nginx/systemd、异机/介质/停写切换、RPO/RTO未提供；本地原生PG演练不替代。"
+    },
+    {
+      "name": "Apple-Runner",
+      "result": "not_run",
+      "reason": "T029/T030及依赖链：认证macOS/Xcode/iOS、launchd、运行/选择/映射/备注/修改/构建/签名与故障。"
+    },
+    {
+      "name": "Windows-distribution",
+      "result": "incomplete",
+      "reason": "T044：干净/第二台Windows、正式签名、物理断电与云CI；现有内部包/本机升级恢复事实保留。"
+    },
+    {
+      "name": "auth-and-upstream",
+      "result": "incomplete",
+      "reason": "T054/T055/T056及其前置：真实邮件/OAuth/微信、公网回调、未通过模型/流/工具/缓存/用量专项、旧unknown费用和供应商现金核账。T055两真实渠道既有成功不重置。"
+    },
+    {
+      "name": "concurrency-Git-and-skills",
+      "result": "incomplete",
+      "reason": "T057/T064及全部前置：真实供应商多Agent并发/AI合并、Git私库与系统凭据/AI建议、五来源真实skill受控调用和声明版本限制；其他尚未通过的上游外验全部继承。"
+    },
+    {
+      "name": "payment",
+      "result": "not_run",
+      "reason": "自动支付/退款/发票及商业输入未定义；审计测试/人工入账不是支付接入。"
+    }
+  ],
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "deployment-restore-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/deployment.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "prerequisite-contracts",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/runtime/remote-build.test.mjs",
+        "tests/reliability/release.test.mjs",
+        "tests/integration/billing/ledger.test.mjs",
+        "tests/integration/billing/gateway.test.mjs",
+        "tests/integration/portal-operations.test.mjs",
+        "tests/integration/budget.test.mjs",
+        "tests/integration/skills.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed"
+    }
+  ]
+}

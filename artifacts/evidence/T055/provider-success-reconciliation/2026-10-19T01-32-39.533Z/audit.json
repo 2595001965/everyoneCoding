@@ -1,0 +1,106 @@
+{
+  "recordedAt": "2026-10-19T01:32:39.602Z",
+  "task": "T055",
+  "userStatement": "合聚的调用是成功的",
+  "interpretation": "Accept as the user report of supplier-side success. Do not equate the local acceptance failure with proven upstream execution failure or rewrite either side. Correlate exact requests before deciding where delivery/parse/accounting was lost.",
+  "requests": [
+    {
+      "evidence": "artifacts/evidence/T055/external/2026-10-19T01-22-40.317Z/channel-0.json",
+      "sha256": "5afced4bb8f23232b647c757f3b1bd35dd1ebc959306abf4151a84cb19d99632",
+      "model": {
+        "modelId": "gpt-6-luna",
+        "providerId": "844e28ad-34db-446f-bd9b-ef469449399e",
+        "endpointType": "openai-responses",
+        "configVersion": 2
+      },
+      "createdAt": "2026-10-19T01:22:58.766Z",
+      "logicalRequestId": "21d8410e-79fc-42ca-bb1e-79a0fe4f9c82",
+      "ledgerAttemptId": "f35899c2-4169-41fb-8fa8-fa0bcbaf7af3",
+      "clientRequestId": "c3c750e8-1907-4982-8a83-44fb4383c086",
+      "observedHttpStatus": 200,
+      "errors": [
+        {
+          "sequence": 6,
+          "kind": "error",
+          "metadata": {
+            "category": "protocol-or-stream",
+            "remoteResult": "unknown",
+            "automaticRetry": false,
+            "failureCode": "MISSING_CREATED"
+          }
+        }
+      ],
+      "upstreamRequestId": null,
+      "responseId": null,
+      "quote": null,
+      "charged": null,
+      "usage": null,
+      "settlement": {
+        "status": "reconciling"
+      }
+    },
+    {
+      "evidence": "artifacts/evidence/T055/external/2026-10-19T01-22-40.317Z/channel-1.json",
+      "sha256": "d0ee825ab07ced3adb2db7bcca1f568eab61b2a6a2a218d3cbac044a45d269ec",
+      "model": {
+        "modelId": "claude-haiku-4-5-20251001",
+        "providerId": "d77d055e-9c03-4cad-b1ea-8817f1fce884",
+        "endpointType": "anthropic-messages",
+        "configVersion": 2
+      },
+      "createdAt": "2026-10-19T01:23:01.475Z",
+      "logicalRequestId": "85a3dd0a-6c66-472f-98c5-de9e358a403d",
+      "ledgerAttemptId": "0c8f66a4-9266-4384-bf97-9b4d1456fe23",
+      "clientRequestId": "2b466c0c-6d06-42f8-8326-1312c4ac9f31",
+      "observedHttpStatus": 503,
+      "errors": [
+        {
+          "sequence": 5,
+          "kind": "error",
+          "metadata": {
+            "category": "http",
+            "httpStatus": 503
+          }
+        }
+      ],
+      "upstreamRequestId": null,
+      "responseId": null,
+      "quote": null,
+      "charged": null,
+      "usage": null,
+      "settlement": {
+        "status": "reconciling"
+      }
+    }
+  ],
+  "historicalSuccess": {
+    "evidence": "artifacts/evidence/T016/real-authorized/roundtrip-audit.json",
+    "recordedAt": "2026-10-13T05:08:28.895Z",
+    "endpoints": [
+      "openai-responses",
+      "anthropic-messages"
+    ],
+    "scope": "Same base/model tool roundtrips passed historically; neither current T055 call success nor current fees are inferred."
+  },
+  "codeReview": {
+    "responses": "MISSING_CREATED was raised only after a valid typed SSE JSON event was parsed and before a created identity was saved. Original first event type/body was not retained; no safe retrospective reconstruction is available.",
+    "anthropic": "Adapter sets httpStatus directly from fetch Response.status before the parser, cancels non-2xx body and marks 5xx unknown. Its observed 503 cannot be attributed to the Responses parser or assumed to mean no supplier work/charge.",
+    "sse": "Reviewed UTF-8 and CR/LF dispatch; existing byte-split/ordering/terminal tests passed. No newly proven successful-stream parser defect is established by the backend-success statement alone."
+  },
+  "missingCorrelation": [
+    "Supplier request IDs for the two exact model/time records",
+    "Supplier status, actual input/output/cache tokens and fees for those records",
+    "If available, response delivery or first-event metadata without credentials"
+  ],
+  "currentVerifiedRun": "artifacts/evidence/T055/runs/2026-10-19T01-25-32.517Z",
+  "matchingBuildArtifacts": 131,
+  "sourceMismatches": [],
+  "artifactMismatches": [],
+  "productCodeChanged": false,
+  "newModelRequests": 0,
+  "oldUnknownCallsReplayed": false,
+  "financialMutation": false,
+  "taskIndexSha256": "b4cddc39bb32af517949bd8b7ac2ed2af196a1303274f8e94b3b5a564a4e991c",
+  "goalAchieved": false,
+  "releaseReady": false
+}

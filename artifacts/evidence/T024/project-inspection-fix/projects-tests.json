@@ -1,0 +1,121 @@
+{
+  "recordedAt": "2026-10-14T02:36:59.378Z",
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-yyNkft",
+  "results": [
+    {
+      "name": "read-only-multi-app-no-Git-environment-missing-and-symlink-boundary",
+      "result": "passed",
+      "inspection": {
+        "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-yyNkft\\多应用源码",
+        "exists": true,
+        "git": "not_git",
+        "apps": [
+          {
+            "path": "backend",
+            "kind": "node",
+            "name": "真实后端",
+            "scripts": [],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "frontend",
+            "kind": "node",
+            "name": "真实前端",
+            "scripts": [
+              {
+                "name": "dev",
+                "command": "node app.mjs"
+              },
+              {
+                "name": "postinstall",
+                "command": "node postinstall.mjs"
+              }
+            ],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "mobile",
+            "kind": "flutter",
+            "name": "mobile_sample",
+            "scripts": [],
+            "dependenciesInstalled": false
+          }
+        ],
+        "diagnostics": [
+          "backend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "frontend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "mobile：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。"
+        ],
+        "environment": [
+          {
+            "name": "node",
+            "state": "available",
+            "message": "v24.21.0",
+            "repair": "https://nodejs.org/en/download · 安装后重启客户端重新探测"
+          },
+          {
+            "name": "git",
+            "state": "available",
+            "message": "git version 2.55.0.windows.3",
+            "repair": "https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"
+          },
+          {
+            "name": "flutter",
+            "state": "missing",
+            "message": "Flutter SDK 未找到",
+            "repair": "https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"
+          },
+          {
+            "name": "android",
+            "state": "missing",
+            "message": "缺少 JDK / Android SDK / adb",
+            "repair": "https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"
+          },
+          {
+            "name": "remote_macos",
+            "state": "missing",
+            "message": "未配置认证 macOS/Xcode Runner",
+            "repair": "按 docs/engineering/environment-dependencies.md 配置；T029 接通认证与真实能力验证"
+          }
+        ],
+        "missing": [
+          "flutter",
+          "android",
+          "remote_macos"
+        ]
+      },
+      "detectedEnvironment": [
+        {
+          "name": "node",
+          "state": "available",
+          "message": "v24.21.0",
+          "repair": "https://nodejs.org/en/download · 安装后重启客户端重新探测"
+        },
+        {
+          "name": "git",
+          "state": "available",
+          "message": "git version 2.55.0.windows.3",
+          "repair": "https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"
+        },
+        {
+          "name": "flutter",
+          "state": "available",
+          "message": "Flutter 3.47.7 / Dart 3.13.5",
+          "repair": "https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"
+        },
+        {
+          "name": "android",
+          "state": "missing",
+          "message": "缺少 JDK / Android SDK / adb",
+          "repair": "https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"
+        },
+        {
+          "name": "remote_macos",
+          "state": "missing",
+          "message": "未配置认证 macOS/Xcode Runner",
+          "repair": "按 docs/engineering/environment-dependencies.md 配置；T029 接通认证与真实能力验证"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-10-20T00:22:57.934Z",
+  "source": "artifacts/evidence/T055/external/2026-10-20T00-16-02.323Z",
+  "scope": "Read-only diagnosis of already persisted real evidence, not an additional model call, new usage receipt, fee settlement or alteration of history",
+  "endpoint": "openai-chat",
+  "logicalRequestId": "f7dd50ee-3e9c-42dc-8619-45c8248c05d8",
+  "attemptId": "79c8f5ea-df57-48b9-b1df-5b1a14fb5258",
+  "physicalAttemptId": "d36b1166-5e0a-4eb6-b8ea-cebf00779c49",
+  "supplierRequestId": "202610200016521575885968268d9d67URiKBit",
+  "upstreamReference": {
+    "id": "resp_0555693b83302572016ad6b2f4d8188199a1e4eb5ce302a022",
+    "kind": "response",
+    "schemaVersion": 1
+  },
+  "completeFirstToolCall": true,
+  "toolResultRoundtrip": "not_run: precise settlement gate stopped after first call",
+  "rawUsage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 43,
+    "total_tokens": 133
+  },
+  "priceId": "268f2e59-4523-4376-a135-e392671462a7",
+  "priceVersion": 1,
+  "publishedBeforeRequest": true,
+  "diagnosis": {
+    "schemaVersion": 1,
+    "stage": "billing",
+    "code": "MISSING_BILLING_BREAKDOWN",
+    "missingFields": [
+      "prompt_tokens_details.cached_tokens",
+      "prompt_tokens_details.cache_write_tokens"
+    ],
+    "unknownCategories": [
+      "input",
+      "cache-read",
+      "cache-write"
+    ],
+    "totalInputTokens": 90,
+    "totalOutputTokens": 43,
+    "knownSubtotal": {
+      "amount": "0.0000215",
+      "currency": "USD"
+    },
+    "exactTotalAvailable": false,
+    "settlementStatus": "reconciling"
+  },
+  "knownSubtotalMeaning": "Output only: 43 / 1000000 * 0.50 USD = 0.0000215; not the whole fee and never charged as the total",
+  "settlement": "reconciling",
+  "inferredMissingZeros": false,
+  "priceRulesModified": false,
+  "ledgerWrites": 0,
+  "newModelInvocations": 0
+}

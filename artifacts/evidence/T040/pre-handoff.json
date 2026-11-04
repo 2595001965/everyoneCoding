@@ -1,0 +1,104 @@
+{
+  "recordedAt": "2026-10-25T02:34:19.899Z",
+  "changed": [
+    {
+      "path": "apps/desktop/src/renderer/features/debug/debug-panel.tsx",
+      "before": "b7613ecf8e240e51066599f3f245a04b7cf412a10f4a526310abeae420c82bb7",
+      "after": "b326fa494f9bbd3a8c1261c8486f67a2b93738789c3f8f97ac390f7456d364c2"
+    },
+    {
+      "path": "apps/desktop/src/renderer/features/memory/memory-panel.tsx",
+      "before": "2462ab7d8d540fbb67e007e5e730b299e24c83ee2e26a9879cd994282d9088f9",
+      "after": "7550cd2f9dc3f116530c214cf2ee6a502b47e96f8d71af11f2515fe5a72f1301"
+    },
+    {
+      "path": "apps/desktop/src/renderer/main.tsx",
+      "before": "e8ee88e7e0682b5d1a5ebdbfc0ddc94837210ed4151ca9e4f51a80afafc072c5",
+      "after": "27040f46ec617f014caf9b3a8d431cd559e9b970e3bb289377dacbd77b54a764"
+    },
+    {
+      "path": "packages/debugger/src/index.ts",
+      "before": "c64ea58340447518a0ea9134e94104f2e9157318d720658e63a5301b04f8a1d1",
+      "after": "dfde1bdf662c3239586279b1467636a511a5a8addcbb4281384194ade85c8f4b"
+    },
+    {
+      "path": "packages/debugger/src/protocol.ts",
+      "before": "fb5a4b176d599492a7413333e20cda5abee9f14d6a7a7a0ed26fdc3d940d7ed2",
+      "after": "2f6ac800234e3ba8d5b0ede6c74bec266ce56bfe16420bccdb3deb66d2bb758c"
+    },
+    {
+      "path": "packages/ui/src/workbench.tsx",
+      "before": "f22b197fae4e85d95d6047ee3e6a9d5f473155460a3400856851e80c2e7a75a4",
+      "after": "028d7c49b87bfdb205b6311c5ec49c7cad75bd962afcd71d67304b320f0cc22e"
+    },
+    {
+      "path": "tests/e2e/memory-smoke.mjs",
+      "before": "9016d940f5ece2c1bc76784c1182337f78d438e17d3688861e6ea82c575a5cfe",
+      "after": "66d2ad374a9bdd7bc5661e2f5d63b69687a04169ba39278fffc67e90b0a98909"
+    },
+    {
+      "path": "tooling/verify-task.mjs",
+      "before": "0be916d065cee33f0c1993189286687690ba88a738870f881130ae2dba5ee602",
+      "after": "05973f42c944fe86b3c034a84cb51ce282b55508c2a0d314c642da5fd62e6281"
+    },
+    {
+      "path": "docs/coding/tasks.json",
+      "before": "4df735e6c1470963927d8c83c18b8c7b30b522dfa0aa60ec82de753ba4596865",
+      "after": "9012d169d8973e7eec62d22493d29cc007c6f52ebd5116e53a6d19b3d2c02469"
+    }
+  ],
+  "added": [
+    "apps/desktop/src/renderer/features/memory/problem-memory-panel.tsx",
+    "packages/debugger/src/problem-memory/index.ts",
+    "packages/debugger/src/problem-memory/protocol.ts",
+    "tests/contracts/problem-memory.test.mjs",
+    "tests/e2e/problem-memory-smoke.mjs",
+    "tests/fixtures/problem-memory.mjs",
+    "tooling/verify-problem-memory.mjs",
+    "docs/architecture/problem-memory-v1.md",
+    "docs/coding/reports/T040.md"
+  ],
+  "unexpected": [],
+  "otherTasksAndAllTaskMetadataPreserved": true,
+  "originalMemoryAssertionsPreserved": true,
+  "protectedOriginalFiles": 1089,
+  "task": {
+    "id": "T040",
+    "title": "实现重复 Debug 的问题记忆",
+    "phase": "S1",
+    "dependencies": [
+      "T018",
+      "T019",
+      "T039"
+    ],
+    "paths": [
+      "packages/debugger/problem-memory",
+      "apps/desktop/renderer/features/memory"
+    ],
+    "implementation": [
+      "按问题特征及关联对象累计失败尝试，默认同一问题连续三次未通过触发建记忆提示，阈值可调",
+      "处理建立/本次不建/该问题不再提醒，记录复现、证据、失败方案与假设",
+      "再次排查自动关联，解决后记录根因和验证，复发可重新打开"
+    ],
+    "acceptance": [
+      "相同问题达阈值出现提示，不同问题不会错误合计",
+      "拒绝后遵守提醒设置，不私建正式问题记忆",
+      "后续任务能看到失败方案及原因，解决结论来自验证记录"
+    ],
+    "boundary": "问题记忆的建立需要用户在产品中选择；达到阈值本身不表示授权创建。",
+    "status": "in_progress",
+    "requirements": [
+      "MEM-09",
+      "MEM-10",
+      "MEM-11",
+      "MEM-12",
+      "MEM-13",
+      "DEBUG-09"
+    ],
+    "contractReady": false,
+    "report": null,
+    "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+    "taskFile": "docs/coding/tasks/T040.md",
+    "reportFile": "docs/coding/reports/T040.md"
+  }
+}

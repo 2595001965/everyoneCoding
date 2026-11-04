@@ -1,0 +1,61 @@
+{
+  "recordedAt": "2026-10-19T04:53:29.562Z",
+  "task": "T024",
+  "scope": "Supplementary current changed-consumer validation plus actual default native desktop launch; does not replace failed full verification.",
+  "sourceCount": 598,
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "lint.log"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "typecheck.log"
+    },
+    {
+      "name": "changed-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/openai.test.mjs",
+        "tests/integration/billing/gateway.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "changed-consumers.log"
+    }
+  ],
+  "localChecksResult": "passed",
+  "desktop": {
+    "command": [
+      "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+      "tests/e2e/codegen-flutter-smoke.mjs"
+    ],
+    "exitCode": 1,
+    "result": "failed",
+    "log": "flutter-ui.log"
+  },
+  "nativeExitCode": 2147483651,
+  "nodeModeExitCode": 0,
+  "nativeAndroidIosBuildRunResult": "not_run",
+  "completeTaskVerification": "incomplete",
+  "contractReady": false,
+  "releaseReady": false,
+  "goalAchieved": false
+}

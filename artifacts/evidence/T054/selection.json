@@ -1,0 +1,127 @@
+{
+  "task": "T054",
+  "candidates": [
+    "T009",
+    "T010",
+    "T024",
+    "T029",
+    "T054"
+  ],
+  "dependencies": [
+    {
+      "id": "T007",
+      "title": "建立平台 API、账户库与权限基础",
+      "phase": "S1",
+      "dependencies": [
+        "T001",
+        "T002"
+      ],
+      "paths": [
+        "apps/platform-api",
+        "packages/contracts/platform"
+      ],
+      "implementation": [
+        "建立 Fastify 服务、PostgreSQL 迁移、用户/登录身份/会话表、登录态刷新和注销",
+        "账户注册后立即 active，普通用户与运营管理员权限分离；租户/用户范围从服务端身份取得",
+        "实现限流、错误响应、审计基础及可运行本地开发配置"
+      ],
+      "acceptance": [
+        "重复请求不会创建重复登录身份",
+        "用户无法访问其他用户数据，普通用户不能访问管理员功能",
+        "注册成功不等待管理员授权；服务端不要求上传完整代码或全部记忆"
+      ],
+      "boundary": "不提前实现计费与支付；后续各登录适配器复用同一账户服务。",
+      "status": "done",
+      "requirements": [
+        "AUTH-03",
+        "AUTH-06",
+        "SERVER-10"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T007.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T007.md",
+      "reportFile": "docs/coding/reports/T007.md"
+    },
+    {
+      "id": "T052",
+      "title": "实现远程模型目录、默认设置与定价管理",
+      "phase": "S3",
+      "dependencies": [
+        "T007",
+        "T012"
+      ],
+      "paths": [
+        "apps/platform-api/modules/catalog",
+        "packages/remote-catalog",
+        "apps/portal/admin"
+      ],
+      "implementation": [
+        "实现 Provider/Model/能力/价格版本目录和管理员增改启停，支持同名模型的不同渠道",
+        "配置输入、输出、缓存读写、阶梯和币种单位，版本生效后不可改写已结算规则",
+        "客户端拉取带版本的目录/远程默认，保留有效缓存及用户覆盖，运行任务固定配置"
+      ],
+      "acceptance": [
+        "两个 Provider 同名模型有独立价格，客户端明确显示来源和生效版本",
+        "断网使用最后配置并提示过期，自定义直连仍可调用",
+        "远程刷新不覆盖用户明确选择，也不把上游密钥返回客户端"
+      ],
+      "boundary": "此任务先实现价格目录，不直接扣款；无服务端价格的官网回退由 T053 实现。",
+      "status": "done",
+      "requirements": [
+        "MODEL-05",
+        "MODEL-06",
+        "MODEL-07",
+        "MODEL-08",
+        "SERVER-02",
+        "SERVER-03",
+        "SERVER-04",
+        "SERVER-08"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T052.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T052.md",
+      "reportFile": "docs/coding/reports/T052.md"
+    },
+    {
+      "id": "T053",
+      "title": "实现价格来源、官网回退与费用计算",
+      "phase": "S3",
+      "dependencies": [
+        "T015",
+        "T052"
+      ],
+      "paths": [
+        "packages/pricing",
+        "apps/platform-api/modules/pricing",
+        "apps/desktop/renderer/features/usage"
+      ],
+      "implementation": [
+        "实现服务端价格优先、可核验原厂模型价格回退及自定义渠道本地估算，记录来源/版本/抓取时间",
+        "用精确十进制或整数尺度处理分项、阶梯、缓存期限、附加费和舍入；保留原币种",
+        "建立官方价格同步适配及人工核验入口，未知模型或无法查价显示待核对"
+      ],
+      "acceptance": [
+        "无缓存/有缓存/阶梯边界的账单样例可逐项人工核对",
+        "同名未确认原厂模型不会误套价格；估算和服务端已结算分开",
+        "历史账单不被新价格重算；不同币种不直接相加，汇率有来源"
+      ],
+      "boundary": "实现时从官网验证规则，不能硬编码记忆中的最新单价；没有可信价格时禁止按 0 扣费或猜测。",
+      "status": "done",
+      "requirements": [
+        "USAGE-07",
+        "SERVER-03",
+        "SERVER-04"
+      ],
+      "contractReady": true,
+      "report": "docs/coding/reports/T053.md",
+      "dependencyPolicy": "done_or_implemented_with_verified_contracts",
+      "taskFile": "docs/coding/tasks/T053.md",
+      "reportFile": "docs/coding/reports/T053.md"
+    }
+  ],
+  "reason": "Reuse verified native PostgreSQL accounts, immutable catalog prices and exact pricing; OAuth, Flutter and macOS environment unavailable. No other task started.",
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

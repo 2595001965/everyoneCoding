@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+    "--input-type=module",
+    "-e",
+    "import assert from 'node:assert/strict';\nimport {createServer} from 'node:http';\nconst client=await import('./page-0.mjs'),backend=await import('./page-1.mjs');\nconst server=createServer(async(req,res)=>{let body='';for await(const chunk of req)body+=chunk;const value=JSON.parse(body);const ok=req.url==='/items'&&req.method==='POST'&&value.amount+backend.limit<=6;res.writeHead(ok?201:422,{'content-type':'application/json'});res.end(JSON.stringify({amount:value.amount,limit:backend.limit,accepted:ok}));});\nawait new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,originalFetch=globalThis.fetch;globalThis.fetch=(url,options)=>originalFetch(new URL(url,origin),options);\ntry{const response=await client.submit();assert.equal(response.status,201);const body=await response.json();assert.equal(body.amount,client.amount);assert.equal(body.limit,backend.limit);console.log('real-joint-http-201:'+JSON.stringify(body));}catch(error){console.error('real-joint-regression:'+error.message);process.exitCode=9;}finally{globalThis.fetch=originalFetch;server.closeAllConnections();await new Promise(r=>server.close(r));}\nassert.equal((await import('./page-0.mjs')).amount,3);"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "output": "real-joint-http-201:{\"amount\":3,\"limit\":2,\"accepted\":true}\n"
+}

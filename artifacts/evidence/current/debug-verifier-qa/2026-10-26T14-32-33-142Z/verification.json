@@ -1,0 +1,107 @@
+{
+  "recordedAt": "2026-10-26T14:32:42.361Z",
+  "result": "passed",
+  "sourceFrozen": true,
+  "before": [
+    {
+      "path": "tooling/verify-debug-external.mjs",
+      "sha256": "db06570155306cda8ecd0900c11b3e605ffbe6acc5ce26bbacff75262d8f2ce0"
+    },
+    {
+      "path": "tooling/debug-external-support.mjs",
+      "sha256": "893f997fdf126d16bcd50318980344dba3acee1d1e31b72c3c0d1a6c04bbe07f"
+    },
+    {
+      "path": "tests/contracts/debug-external-proof.test.mjs",
+      "sha256": "e5198f2ce390f71ae0ea0e6a87bed6afe6c5875e356bdd122cf0060ed25ff8c0"
+    }
+  ],
+  "after": [
+    {
+      "path": "tooling/verify-debug-external.mjs",
+      "sha256": "db06570155306cda8ecd0900c11b3e605ffbe6acc5ce26bbacff75262d8f2ce0"
+    },
+    {
+      "path": "tooling/debug-external-support.mjs",
+      "sha256": "893f997fdf126d16bcd50318980344dba3acee1d1e31b72c3c0d1a6c04bbe07f"
+    },
+    {
+      "path": "tests/contracts/debug-external-proof.test.mjs",
+      "sha256": "e5198f2ce390f71ae0ea0e6a87bed6afe6c5875e356bdd122cf0060ed25ff8c0"
+    }
+  ],
+  "steps": [
+    {
+      "name": "syntax-main",
+      "command": [
+        "node",
+        "--check",
+        "tooling/verify-debug-external.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "syntax-support",
+      "command": [
+        "node",
+        "--check",
+        "tooling/debug-external-support.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "tooling/verify-debug-external.mjs",
+        "tooling/debug-external-support.mjs",
+        "tests/contracts/debug-external-proof.test.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "strict-proof-logic",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/debug-external-proof.test.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "result": "passed"
+    },
+    {
+      "name": "strict-missing-config",
+      "command": [
+        "node",
+        "tooling/verify-debug-external.mjs"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "result": "passed"
+    },
+    {
+      "name": "existing-evidence-refused",
+      "command": [
+        "node",
+        "tooling/verify-debug-external.mjs"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "result": "passed"
+    }
+  ],
+  "uiLaunched": false,
+  "deviceLaunched": false,
+  "newModelRequests": 0,
+  "actualDebugAcceptance": "not_run",
+  "publication": "not_run"
+}

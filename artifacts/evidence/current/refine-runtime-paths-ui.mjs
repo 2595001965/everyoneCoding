@@ -1,0 +1,2 @@
+import {readFile,writeFile}from'node:fs/promises';
+const path='tests/e2e/runtime-paths-smoke.mjs';let source=await readFile(path,'utf8');source=source.replace("local.close();const android=", "local.close();await page.getByRole('button',{name:'重新读取工作台',exact:true}).click();await page.getByRole('status').filter({hasText:'工作台已读取'}).waitFor();await page.getByLabel('任务终端区域',{exact:true}).uncheck();await page.getByLabel('属性与上下文',{exact:true}).uncheck();const android=");await writeFile(path,source);

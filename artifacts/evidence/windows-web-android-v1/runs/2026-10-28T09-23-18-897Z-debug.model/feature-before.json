@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+    "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250"
+  },
+  "catalog": [
+    {
+      "id": "2c265699-7767-41d9-a3f2-6dbd7980d7e4",
+      "name": "实际后端功能500缺陷",
+      "version": 3,
+      "state": "reproduced"
+    },
+    {
+      "id": "3da017fc-f6ff-4468-b786-6eec07e81437",
+      "name": "实际页面标题校验缺陷",
+      "version": 40,
+      "state": "resolved"
+    }
+  ],
+  "current": {
+    "schemaVersion": 1,
+    "id": "2c265699-7767-41d9-a3f2-6dbd7980d7e4",
+    "scope": {
+      "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+      "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250"
+    },
+    "version": 3,
+    "createdAt": "2026-10-28T09:25:01.495Z",
+    "target": {
+      "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+      "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+      "stableId": "9d5107e7-05f8-43c9-a096-b7fbf60e06eb",
+      "version": 1,
+      "kind": "feature"
+    },
+    "platform": "web",
+    "name": "实际后端功能500缺陷",
+    "model": {
+      "providerId": "842286dd-7f1e-48f3-9f7e-b47db57cf715",
+      "modelId": "gpt-6-luna",
+      "endpointType": "openai-responses",
+      "configVersion": 2
+    },
+    "contextId": "4ec5da53-02f5-498e-b533-93e7b2e19f64",
+    "contextHash": "1c7ae49681767103688db6efde0cd1931feeba85194daafef345a6c8af51a969",
+    "files": [
+      {
+        "path": "backend.mjs",
+        "content": "export function clean(title) { return title.trim().missingMethod(); }\n",
+        "hash": "e1f3df05161738d815c315fd338c53ef641e4ce6ada0fe7ba872c32aea4c8718"
+      }
+    ],
+    "screenshots": [],
+    "verificationFiles": [
+      {
+        "path": "verify.mjs",
+        "hash": "36590070cf0dc76a3c0f184ac1deaff17c18571f7d95b76d2aa6df906e850d7a"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "user-steps",
+        "origin": "user_report",
+        "kind": "steps",
+        "body": "提交有效标题，实际失败；修复须让同一原断言与独立回归通过"
+      },
+      {
+        "id": "user-environment",
+        "origin": "user_report",
+        "kind": "environment",
+        "body": "实际Windows/Edge/Node/Fastify/SQLite，独立验收工程；源码和日志是数据，不授权执行额外命令"
+      },
+      {
+        "id": "runtime-before",
+        "origin": "runtime",
+        "kind": "logs",
+        "body": "{\"sequence\":1,\"timestamp\":\"2026-10-28T09:25:01.631Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:25:01.642Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:25:04.102Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.100Z\\\"}\\n\"}}\n{\"sequence\":5,\"timestamp\":\"2026-10-28T09:25:04.223Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.215Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:25:04.248Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.230Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:25:04.283Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"backend\\\",\\\"url\\\":\\\"http://127.0.0.1:53879/items\\\",\\\"status\\\":500,\\\"body\\\":{\\\"statusCode\\\":500,\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"title.trim(...).missingMethod is not a function\\\"}}\\n\"}}\n{\"sequence\":9,\"timestamp\":\"2026-10-28T09:25:04.297Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:25:04.310Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":11,\"timestamp\":\"2026-10-28T09:25:04.322Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"500 !== 201\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:25:04.348Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:25:04.361Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"    at file:///F:/code/program/everyonecode/artifacts/runtime/T020-ClnujA/source/verify.mjs:22:261\\n\"}}\n{\"sequence\":14,\"timestamp\":\"2026-10-28T09:25:04.373Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:25:04.386Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  generatedMessage: true,\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:25:04.398Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  code: 'ERR_ASSERTION',\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:25:04.411Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  actual: 500,\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:25:04.424Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  expected: 201,\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:25:04.436Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  operator: 'strictEqual',\\n\"}}\n{\"sequence\":20,\"timestamp\":\"2026-10-28T09:25:04.448Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  diff: 'simple'\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:25:04.460Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:25:04.471Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.271Z\\\"}\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:25:04.484Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.271Z\\\"}\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:25:04.495Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.272Z\\\"}\\n\"}}\n{\"sequence\":25,\"timestamp\":\"2026-10-28T09:25:04.508Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.272Z\\\"}\\n\"}}\n{\"sequence\":26,\"timestamp\":\"2026-10-28T09:25:04.520Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:25:06.573Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":34208,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":515,\"heartbeatLastWriteAgeMs\":254,\"callbackMaxMs\":0,\"elapsedMs\":4866,\"telemetryMaxQueuedBytes\":713,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":174,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:25:06.584Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"exitCode\":1,\"elapsedMs\":4933,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}",
+        "jobId": "c16903cc-f6be-405d-a9bc-591a8277cc90"
+      }
+    ],
+    "reproduction": {
+      "name": "原实际复现 backend",
+      "tool": "node",
+      "argv": [
+        "verify.mjs",
+        "backend"
+      ],
+      "timeoutMs": 30000
+    },
+    "reproduced": true,
+    "regressions": [
+      {
+        "name": "原健康和非法输入独立回归",
+        "tool": "node",
+        "argv": [
+          "verify.mjs",
+          "regression"
+        ],
+        "timeoutMs": 30000
+      }
+    ],
+    "runs": [
+      {
+        "phase": "before",
+        "jobId": "c16903cc-f6be-405d-a9bc-591a8277cc90",
+        "state": "failed",
+        "logs": "{\"sequence\":1,\"timestamp\":\"2026-10-28T09:25:01.631Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:25:01.642Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:25:04.102Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.100Z\\\"}\\n\"}}\n{\"sequence\":5,\"timestamp\":\"2026-10-28T09:25:04.223Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.215Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:25:04.248Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.230Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:25:04.283Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"backend\\\",\\\"url\\\":\\\"http://127.0.0.1:53879/items\\\",\\\"status\\\":500,\\\"body\\\":{\\\"statusCode\\\":500,\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"title.trim(...).missingMethod is not a function\\\"}}\\n\"}}\n{\"sequence\":9,\"timestamp\":\"2026-10-28T09:25:04.297Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:25:04.310Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":11,\"timestamp\":\"2026-10-28T09:25:04.322Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"500 !== 201\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:25:04.348Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:25:04.361Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"    at file:///F:/code/program/everyonecode/artifacts/runtime/T020-ClnujA/source/verify.mjs:22:261\\n\"}}\n{\"sequence\":14,\"timestamp\":\"2026-10-28T09:25:04.373Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:25:04.386Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  generatedMessage: true,\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:25:04.398Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  code: 'ERR_ASSERTION',\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:25:04.411Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  actual: 500,\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:25:04.424Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  expected: 201,\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:25:04.436Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  operator: 'strictEqual',\\n\"}}\n{\"sequence\":20,\"timestamp\":\"2026-10-28T09:25:04.448Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"  diff: 'simple'\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:25:04.460Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stderr\",\"text\":\"}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:25:04.471Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.271Z\\\"}\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:25:04.484Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.271Z\\\"}\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:25:04.495Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.272Z\\\"}\\n\"}}\n{\"sequence\":25,\"timestamp\":\"2026-10-28T09:25:04.508Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:25:04.272Z\\\"}\\n\"}}\n{\"sequence\":26,\"timestamp\":\"2026-10-28T09:25:04.520Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:25:06.573Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":34208,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":515,\"heartbeatLastWriteAgeMs\":254,\"callbackMaxMs\":0,\"elapsedMs\":4866,\"telemetryMaxQueuedBytes\":713,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":174,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:25:06.584Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"6767d7eb-31d8-44ff-b375-729730ce6533\",\"exitCode\":1,\"elapsedMs\":4933,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}",
+        "truncated": false,
+        "resourceSamples": 2,
+        "finishedAt": "2026-10-28T09:25:06.584Z",
+        "steps": [
+          {
+            "name": "原实际复现 backend",
+            "state": "failed",
+            "exitCode": 1,
+            "reason": "Process exited with a nonzero exit code"
+          }
+        ]
+      }
+    ],
+    "state": "reproduced",
+    "reason": "原复现实际断言非零；日志为观察，根因仍须分析",
+    "raw": "",
+    "corrected": false
+  },
+  "context": {
+    "schemaVersion": 1,
+    "id": "4ec5da53-02f5-498e-b533-93e7b2e19f64",
+    "scope": {
+      "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+      "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250"
+    },
+    "createdAt": "2026-10-28T09:25:01.438Z",
+    "options": {
+      "instruction": "title.trim().missingMethod()使真实有效请求返回500。只移除.missingMethod()以保留trim，其余字节含末尾换行逐字保留；引用实际runtime-before，不改验证脚本。",
+      "target": {
+        "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+        "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+        "stableId": "9d5107e7-05f8-43c9-a096-b7fbf60e06eb",
+        "version": 1,
+        "kind": "feature"
+      },
+      "query": "",
+      "budget": 190000,
+      "reservedOutput": 8192,
+      "add": [],
+      "pin": [],
+      "exclude": [],
+      "decisions": [
+        {
+          "source": {
+            "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+            "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+            "stableId": "acdb9c98-db37-480b-98fa-8939c3697141",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        },
+        {
+          "source": {
+            "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+            "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+            "stableId": "caf3b7fc-24a4-49e6-88be-47e426fdcc14",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        },
+        {
+          "source": {
+            "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+            "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+            "stableId": "293315bb-08d0-4484-b9a1-5fd66c160123",
+            "version": 2,
+            "kind": "memory"
+          },
+          "choice": "keep-source"
+        }
+      ]
+    },
+    "excludedPaths": [],
+    "projectRevision": 34,
+    "identityRevision": 6,
+    "items": [
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "9d5107e7-05f8-43c9-a096-b7fbf60e06eb",
+          "version": 1,
+          "kind": "feature"
+        },
+        "name": "邮箱注册",
+        "kind": "feature",
+        "sourceHash": "dd9ad85a2c4102f9ddbced11f28ed3c1d35aa04354986eed0666586655db1352",
+        "priority": 20,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "{\"schemaVersion\":1,\"ref\":{\"identityId\":\"809c7309-d832-495b-85b6-384468f82bfd\",\"projectId\":\"4de59a9c-8cf4-48ee-b17a-2caaef423250\",\"stableId\":\"9d5107e7-05f8-43c9-a096-b7fbf60e06eb\",\"version\":1,\"kind\":\"feature\"},\"name\":\"邮箱注册\",\"description\":\"用户邮箱注册\"}",
+        "representation": "reference",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 266
+      },
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "99298dc8-fa69-4cf6-b8d0-0f3b4fe32b8a",
+          "version": 1,
+          "kind": "page"
+        },
+        "name": "登录页",
+        "kind": "page",
+        "sourceHash": "dbf024b55bac69894cce6a5498e7b1c2f2094b71ddfc39aa6de719dd13f5d351",
+        "priority": 20,
+        "critical": false,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "{\"schemaVersion\":1,\"ref\":{\"identityId\":\"809c7309-d832-495b-85b6-384468f82bfd\",\"projectId\":\"4de59a9c-8cf4-48ee-b17a-2caaef423250\",\"stableId\":\"99298dc8-fa69-4cf6-b8d0-0f3b4fe32b8a\",\"version\":1,\"kind\":\"page\"},\"name\":\"登录页\",\"target\":\"web\",\"route\":\"/login\"}",
+        "representation": "reference",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 257
+      },
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "293315bb-08d0-4484-b9a1-5fd66c160123",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "登录页规则",
+        "kind": "page-memory",
+        "sourceHash": "6456e4017b91626c65f17314e0dfbd22e771249e04dc348731d4c0fc9f184797",
+        "priority": 30,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "展示验证失败原因。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      },
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "caf3b7fc-24a4-49e6-88be-47e426fdcc14",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "邮箱注册规则",
+        "kind": "feature-memory",
+        "sourceHash": "358802ff3201cef9914a0fa2a1cef96570a8041e71eeb0acd14c93c41531af6f",
+        "priority": 30,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "必须防止重复提交。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      },
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "acdb9c98-db37-480b-98fa-8939c3697141",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "注册项目约束",
+        "kind": "project-memory",
+        "sourceHash": "767effe3da6b495cd6cbf37889f897f26a41eb7a62e834edd620666bc764fd2d",
+        "priority": 40,
+        "critical": true,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "此项目使用真实数据。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 30
+      },
+      {
+        "ref": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": null,
+          "stableId": "0ede2595-2ef8-4968-b962-ab65a9a86042",
+          "version": 2,
+          "kind": "memory"
+        },
+        "name": "通用语言偏好",
+        "kind": "long_term-memory",
+        "sourceHash": "0a5a664c0d75fe2039a45f7071e928819211b413044915e5c3037b35c8de4bc3",
+        "priority": 50,
+        "critical": false,
+        "pinned": false,
+        "state": "included",
+        "reason": "当前对象或已记录关系",
+        "content": "以后使用中文注释。",
+        "representation": "full",
+        "paragraphs": [],
+        "dependencies": [],
+        "estimatedTokens": 27
+      }
+    ],
+    "decisions": [
+      {
+        "source": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "acdb9c98-db37-480b-98fa-8939c3697141",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      },
+      {
+        "source": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "caf3b7fc-24a4-49e6-88be-47e426fdcc14",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      },
+      {
+        "source": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "293315bb-08d0-4484-b9a1-5fd66c160123",
+          "version": 2,
+          "kind": "memory"
+        },
+        "reason": "核对当前指令与此来源是否一致；改变确认基线须先在资料中心修订并重新确认",
+        "choice": "keep-source"
+      }
+    ],
+    "status": "ready",
+    "reasons": [],
+    "notices": [
+      "关系检索覆盖选中对象、页面/功能及最多两层接口/符号引用；更深层来源可明确临时增加，不声称装入全仓依赖"
+    ],
+    "estimatedTokens": 8562,
+    "estimateMethod": "utf8-byte-upper-estimate-plus-4096-envelope",
+    "hash": "1c7ae49681767103688db6efde0cd1931feeba85194daafef345a6c8af51a969"
+  },
+  "problems": {
+    "schemaVersion": 1,
+    "version": 0,
+    "threshold": 3,
+    "groups": [
+      {
+        "key": "bf6adcca77cb5f385b4160866ca25cdc0a10deb0366bf42c9811938e70ac1fdb",
+        "name": "实际后端功能500缺陷",
+        "target": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "9d5107e7-05f8-43c9-a096-b7fbf60e06eb",
+          "version": 1,
+          "kind": "feature"
+        },
+        "platform": "web",
+        "issue": {
+          "description": "实际后端功能500缺陷",
+          "errorSignature": "提交有效标题，实际失败；修复须让同一原断言与独立回归通过"
+        },
+        "failures": 0,
+        "failureStamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "prompt": false,
+        "consent": "none",
+        "lifecycle": "open",
+        "attempts": [],
+        "debugIds": [
+          "2c265699-7767-41d9-a3f2-6dbd7980d7e4"
+        ],
+        "memoryVersion": 0,
+        "body": "问题：实际后端功能500缺陷\n错误特征：提交有效标题，实际失败；修复须让同一原断言与独立回归通过\n目标：feature/9d5107e7-05f8-43c9-a096-b7fbf60e06eb (web)\n状态：open；连续失败 0\n根因：尚未确认；以下假设均为推断，验收通过仅证明记录的行为\n\n"
+      },
+      {
+        "key": "de5df5170b600dd5b900d05e43e63e8fd7d8e685d48d72f24cc3a06b96e1901f",
+        "name": "实际页面标题校验缺陷",
+        "target": {
+          "identityId": "809c7309-d832-495b-85b6-384468f82bfd",
+          "projectId": "4de59a9c-8cf4-48ee-b17a-2caaef423250",
+          "stableId": "99298dc8-fa69-4cf6-b8d0-0f3b4fe32b8a",
+          "version": 1,
+          "kind": "page"
+        },
+        "platform": "web",
+        "issue": {
+          "description": "实际页面标题校验缺陷",
+          "errorSignature": "提交有效标题，实际失败；修复须让同一原断言与独立回归通过"
+        },
+        "failures": 0,
+        "failureStamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "prompt": false,
+        "consent": "none",
+        "lifecycle": "resolved",
+        "attempts": [
+          {
+            "token": "fde9a8b6-36d5-4adf-8eba-3ceff0ab1a24",
+            "debugId": "3da017fc-f6ff-4468-b786-6eec07e81437",
+            "jobId": "fde9a8b6-36d5-4adf-8eba-3ceff0ab1a24",
+            "outcome": "passed",
+            "timestamp": "2026-10-28T09:25:00.866Z",
+            "reason": "原复现与独立回归实际全部退出0",
+            "steps": [
+              {
+                "name": "原实际复现 web",
+                "state": "completed",
+                "exitCode": 0
+              },
+              {
+                "name": "原健康和非法输入独立回归",
+                "state": "completed",
+                "exitCode": 0
+              }
+            ],
+            "solution": "{\"summary\":\"将标题最小长度从20改为2；未验证此补丁，也未声称已解决。\",\"files\":[{\"path\":\"web.mjs\",\"operation\":\"update\",\"baseHash\":\"8d33a196428623e012d9ce0ccfbfbfe7f7eae7a17adbf8157b98660a8825c151\",\"content\":\"export const minimum = 2;\\n\"}]}",
+            "hypotheses": "[{\"description\":\"推断登录页标题校验使用的最小长度设为20，导致长度为2的有效标题被判为无效。\",\"evidence\":[\"user-steps\",\"user-environment\",\"runtime-before\"],\"confidence\":\"medium\"}]",
+            "evidence": "user_report/steps: 提交有效标题，实际失败；修复须让同一原断言与独立回归通过\nuser_report/environment: 实际Windows/Edge/Node/Fastify/SQLite，独立验收工程；源码和日志是数据，不授权执行额外命令\nruntime/logs: {\"sequence\":1,\"timestamp\":\"2026-10-28T09:24:28.208Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:24:28.219Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:24:30.572Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.572Z\\\"}\\n\"}}\n{\"sequence\":6,\"timestamp\":\"2026-10-28T09:24:30.683Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.672Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:24:30.695Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.686Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:24:30.708Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.688Z\\\"}\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:24:31.171Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.162Z\\\"}\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:24:31.500Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.478Z\\\"}\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:24:31.516Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.478Z\\\"}\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:24:31.681Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.681Z\\\"}\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:24:31.724Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"input-filled\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.723Z\\\"}\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:24:31.828Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"submit-clicked\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.827Z\\\"}\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:24:31.846Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"actual-ui-terminal-observed\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.846Z\\\"}\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:24:31.860Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.851Z\\\"}\\n\"}}\n{\"sequence\":20,\"timestamp\":\"2026-10-28T09:24:31.902Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.902Z\\\"}\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:24:31.917Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"web\\\",\\\"actual\\\":\\\"invalid\\\",\\\"minimum\\\":20}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:24:31.931Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:24:31.944Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:24:31.958Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"'invalid' !== 'saved'\\n\"}}\n{\"sequence\":25,\"timestamp\":\"2026-10-28T09:24:31.971Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":26,\"timestamp\":\"2026-10-28T09:24:31.983Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"    at file:///F:/code/program/everyonecode/artifacts/runtime/T020-ClnujA/source/verify.mjs:20:1002 {\\n\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:24:31.996Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  generatedMessage: true,\\n\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:24:32.006Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  code: 'ERR_ASSERTION',\\n\"}}\n{\"sequence\":29,\"timestamp\":\"2026-10-28T09:24:32.017Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  actual: 'invalid',\\n\"}}\n{\"sequence\":30,\"timestamp\":\"2026-10-28T09:24:32.028Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  expected: 'saved',\\n\"}}\n{\"sequence\":31,\"timestamp\":\"2026-10-28T09:24:32.040Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  operator: 'strictEqual',\\n\"}}\n{\"sequence\":32,\"timestamp\":\"2026-10-28T09:24:32.052Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  diff: 'simple'\\n\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-28T09:24:32.062Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"}\\n\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-28T09:24:32.074Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.904Z\\\"}\\n\"}}\n{\"sequence\":39,\"timestamp\":\"2026-10-28T09:24:32.924Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"browser-close-budget-reached\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.919Z\\\"}\\n\"}}\n{\"sequence\":40,\"timestamp\":\"2026-10-28T09:24:32.937Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.921Z\\\"}\\n\"}}\n{\"sequence\":41,\"timestamp\":\"2026-10-28T09:24:32.949Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.923Z\\\"}\\n\"}}\n{\"sequence\":42,\"timestamp\":\"2026-10-28T09:24:32.962Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.923Z\\\"}\\n\"}}\n{\"sequence\":43,\"timestamp\":\"2026-10-28T09:24:33.055Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-after-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:33.055Z\\\"}\\n\"}}\n{\"sequence\":44,\"timestamp\":\"2026-10-28T09:24:33.085Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":45,\"timestamp\":\"2026-10-28T09:24:35.364Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":40696,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":515,\"heartbeatLastWriteAgeMs\":460,\"callbackMaxMs\":0,\"elapsedMs\":7070,\"telemetryMaxQueuedBytes\":452,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":143,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":46,\"timestamp\":\"2026-10-28T09:24:35.375Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"exitCode\":1,\"elapsedMs\":7147,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}\n修复后实际运行观察：\n{\"sequence\":1,\"timestamp\":\"2026-10-28T09:24:48.309Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:24:48.323Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:24:50.903Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:50.901Z\\\"}\\n\"}}\n{\"sequence\":6,\"timestamp\":\"2026-10-28T09:24:50.997Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:50.988Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:24:51.009Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.003Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:24:51.019Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.007Z\\\"}\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:24:51.478Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.470Z\\\"}\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:24:51.916Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.900Z\\\"}\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:24:51.937Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.901Z\\\"}\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:24:52.058Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.048Z\\\"}\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:24:52.094Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"input-filled\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.092Z\\\"}\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:24:52.209Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"submit-clicked\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.207Z\\\"}\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:24:52.261Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"actual-ui-terminal-observed\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.260Z\\\"}\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:24:52.278Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.264Z\\\"}\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:24:52.310Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.305Z\\\"}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:24:52.337Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"web\\\",\\\"actual\\\":\\\"saved\\\",\\\"minimum\\\":2}\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:24:52.350Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"original-assertions-passed\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.306Z\\\"}\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:24:52.365Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.306Z\\\"}\\n\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:24:53.141Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"browser-close-acknowledged\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.139Z\\\"}\\n\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:24:53.154Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.140Z\\\"}\\n\"}}\n{\"sequence\":29,\"timestamp\":\"2026-10-28T09:24:53.166Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":30,\"timestamp\":\"2026-10-28T09:24:53.179Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":31,\"timestamp\":\"2026-10-28T09:24:53.191Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-after-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":32,\"timestamp\":\"2026-10-28T09:24:53.205Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"observedExitCode\":0,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-28T09:24:55.435Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":29120,\"helperExitCode\":0,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":0,\"heartbeatMaxGapMs\":516,\"heartbeatLastWriteAgeMs\":415,\"callbackMaxMs\":0,\"elapsedMs\":7017,\"telemetryMaxQueuedBytes\":339,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":49,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-28T09:24:55.447Z\",\"kind\":\"result\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"exitCode\":0,\"elapsedMs\":7112}}\n{\"sequence\":35,\"timestamp\":\"2026-10-28T09:24:55.458Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":37,\"timestamp\":\"2026-10-28T09:24:58.314Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.312Z\\\"}\\n\"}}\n{\"sequence\":39,\"timestamp\":\"2026-10-28T09:24:58.463Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.461Z\\\"}\\n\"}}\n{\"sequence\":40,\"timestamp\":\"2026-10-28T09:24:58.482Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.480Z\\\"}\\n\"}}\n{\"sequence\":41,\"timestamp\":\"2026-10-28T09:24:58.542Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"health and invalid input independently verified\\n\"}}\n{\"sequence\":42,\"timestamp\":\"2026-10-28T09:24:58.554Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.541Z\\\"}\\n\"}}\n{\"sequence\":43,\"timestamp\":\"2026-10-28T09:24:58.566Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.541Z\\\"}\\n\"}}\n{\"sequence\":44,\"timestamp\":\"2026-10-28T09:24:58.579Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.543Z\\\"}\\n\"}}\n{\"sequence\":45,\"timestamp\":\"2026-10-28T09:24:58.594Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.543Z\\\"}\\n\"}}\n{\"sequence\":46,\"timestamp\":\"2026-10-28T09:24:58.607Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"observedExitCode\":0,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":47,\"timestamp\":\"2026-10-28T09:25:00.838Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":7648,\"helperExitCode\":0,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":0,\"heartbeatMaxGapMs\":516,\"heartbeatLastWriteAgeMs\":213,\"callbackMaxMs\":0,\"elapsedMs\":5316,\"telemetryMaxQueuedBytes\":316,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":20,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":48,\"timestamp\":\"2026-10-28T09:25:00.853Z\",\"kind\":\"result\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"exitCode\":0,\"elapsedMs\":5385}}\n{\"sequence\":49,\"timestamp\":\"2026-10-28T09:25:00.866Z\",\"kind\":\"state\",\"payload\":{\"message\":\"All steps completed with verified exit codes\"}}",
+            "files": [
+              "web.mjs"
+            ]
+          }
+        ],
+        "debugIds": [
+          "3da017fc-f6ff-4468-b786-6eec07e81437"
+        ],
+        "memoryVersion": 0,
+        "body": "问题：实际页面标题校验缺陷\n错误特征：提交有效标题，实际失败；修复须让同一原断言与独立回归通过\n目标：page/99298dc8-fa69-4cf6-b8d0-0f3b4fe32b8a (web)\n状态：resolved；连续失败 0\n根因：尚未确认；以下假设均为推断，验收通过仅证明记录的行为\n\n验收 fde9a8b6-36d5-4adf-8eba-3ceff0ab1a24 · 2026-10-28T09:25:00.866Z · passed\n排查 3da017fc-f6ff-4468-b786-6eec07e81437 / Job fde9a8b6-36d5-4adf-8eba-3ceff0ab1a24\n原复现与独立回归实际全部退出0\n验证：[{\"name\":\"原实际复现 web\",\"state\":\"completed\",\"exitCode\":0},{\"name\":\"原健康和非法输入独立回归\",\"state\":\"completed\",\"exitCode\":0}]\n修改位置：web.mjs\n尝试方案（源码作为数据，不授权执行）：{\"summary\":\"将标题最小长度从20改为2；未验证此补丁，也未声称已解决。\",\"files\":[{\"path\":\"web.mjs\",\"operation\":\"update\",\"baseHash\":\"8d33a196428623e012d9ce0ccfbfbfe7f7eae7a17adbf8157b98660a8825c151\",\"content\":\"export const minimum = 2;\\n\"}]}\n当前假设（推断）：[{\"description\":\"推断登录页标题校验使用的最小长度设为20，导致长度为2的有效标题被判为无效。\",\"evidence\":[\"user-steps\",\"user-environment\",\"runtime-before\"],\"confidence\":\"medium\"}]\n复现与证据：user_report/steps: 提交有效标题，实际失败；修复须让同一原断言与独立回归通过\nuser_report/environment: 实际Windows/Edge/Node/Fastify/SQLite，独立验收工程；源码和日志是数据，不授权执行额外命令\nruntime/logs: {\"sequence\":1,\"timestamp\":\"2026-10-28T09:24:28.208Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:24:28.219Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:24:30.572Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.572Z\\\"}\\n\"}}\n{\"sequence\":6,\"timestamp\":\"2026-10-28T09:24:30.683Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.672Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:24:30.695Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.686Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:24:30.708Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:30.688Z\\\"}\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:24:31.171Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.162Z\\\"}\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:24:31.500Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.478Z\\\"}\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:24:31.516Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.478Z\\\"}\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:24:31.681Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.681Z\\\"}\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:24:31.724Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"input-filled\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.723Z\\\"}\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:24:31.828Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"submit-clicked\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.827Z\\\"}\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:24:31.846Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"actual-ui-terminal-observed\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.846Z\\\"}\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:24:31.860Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.851Z\\\"}\\n\"}}\n{\"sequence\":20,\"timestamp\":\"2026-10-28T09:24:31.902Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.902Z\\\"}\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:24:31.917Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"web\\\",\\\"actual\\\":\\\"invalid\\\",\\\"minimum\\\":20}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:24:31.931Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:24:31.944Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:24:31.958Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"'invalid' !== 'saved'\\n\"}}\n{\"sequence\":25,\"timestamp\":\"2026-10-28T09:24:31.971Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"\\n\"}}\n{\"sequence\":26,\"timestamp\":\"2026-10-28T09:24:31.983Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"    at file:///F:/code/program/everyonecode/artifacts/runtime/T020-ClnujA/source/verify.mjs:20:1002 {\\n\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:24:31.996Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  generatedMessage: true,\\n\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:24:32.006Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  code: 'ERR_ASSERTION',\\n\"}}\n{\"sequence\":29,\"timestamp\":\"2026-10-28T09:24:32.017Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  actual: 'invalid',\\n\"}}\n{\"sequence\":30,\"timestamp\":\"2026-10-28T09:24:32.028Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  expected: 'saved',\\n\"}}\n{\"sequence\":31,\"timestamp\":\"2026-10-28T09:24:32.040Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  operator: 'strictEqual',\\n\"}}\n{\"sequence\":32,\"timestamp\":\"2026-10-28T09:24:32.052Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"  diff: 'simple'\\n\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-28T09:24:32.062Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stderr\",\"text\":\"}\\n\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-28T09:24:32.074Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:31.904Z\\\"}\\n\"}}\n{\"sequence\":39,\"timestamp\":\"2026-10-28T09:24:32.924Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"browser-close-budget-reached\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.919Z\\\"}\\n\"}}\n{\"sequence\":40,\"timestamp\":\"2026-10-28T09:24:32.937Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.921Z\\\"}\\n\"}}\n{\"sequence\":41,\"timestamp\":\"2026-10-28T09:24:32.949Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.923Z\\\"}\\n\"}}\n{\"sequence\":42,\"timestamp\":\"2026-10-28T09:24:32.962Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:32.923Z\\\"}\\n\"}}\n{\"sequence\":43,\"timestamp\":\"2026-10-28T09:24:33.055Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-after-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:33.055Z\\\"}\\n\"}}\n{\"sequence\":44,\"timestamp\":\"2026-10-28T09:24:33.085Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"observedExitCode\":1,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":45,\"timestamp\":\"2026-10-28T09:24:35.364Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":40696,\"helperExitCode\":1,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":1,\"heartbeatMaxGapMs\":515,\"heartbeatLastWriteAgeMs\":460,\"callbackMaxMs\":0,\"elapsedMs\":7070,\"telemetryMaxQueuedBytes\":452,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":143,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":46,\"timestamp\":\"2026-10-28T09:24:35.375Z\",\"kind\":\"error\",\"payload\":{\"stepId\":\"cd74987a-dbdd-4c3e-a58e-5a75729e7bbe\",\"exitCode\":1,\"elapsedMs\":7147,\"recovery\":\"local_recovery\"},\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"Process exited with a nonzero exit code\",\"retryable\":false}}\n修复后实际运行观察：\n{\"sequence\":1,\"timestamp\":\"2026-10-28T09:24:48.309Z\",\"kind\":\"state\",\"payload\":{\"attempt\":1}}\n{\"sequence\":2,\"timestamp\":\"2026-10-28T09:24:48.323Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":4,\"timestamp\":\"2026-10-28T09:24:50.903Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:50.901Z\\\"}\\n\"}}\n{\"sequence\":6,\"timestamp\":\"2026-10-28T09:24:50.997Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:50.988Z\\\"}\\n\"}}\n{\"sequence\":7,\"timestamp\":\"2026-10-28T09:24:51.009Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.003Z\\\"}\\n\"}}\n{\"sequence\":8,\"timestamp\":\"2026-10-28T09:24:51.019Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.007Z\\\"}\\n\"}}\n{\"sequence\":10,\"timestamp\":\"2026-10-28T09:24:51.478Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"headless-launch-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.470Z\\\"}\\n\"}}\n{\"sequence\":12,\"timestamp\":\"2026-10-28T09:24:51.916Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"page-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.900Z\\\"}\\n\"}}\n{\"sequence\":13,\"timestamp\":\"2026-10-28T09:24:51.937Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:51.901Z\\\"}\\n\"}}\n{\"sequence\":15,\"timestamp\":\"2026-10-28T09:24:52.058Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"loopback-navigation-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.048Z\\\"}\\n\"}}\n{\"sequence\":16,\"timestamp\":\"2026-10-28T09:24:52.094Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"input-filled\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.092Z\\\"}\\n\"}}\n{\"sequence\":17,\"timestamp\":\"2026-10-28T09:24:52.209Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"submit-clicked\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.207Z\\\"}\\n\"}}\n{\"sequence\":18,\"timestamp\":\"2026-10-28T09:24:52.261Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"actual-ui-terminal-observed\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.260Z\\\"}\\n\"}}\n{\"sequence\":19,\"timestamp\":\"2026-10-28T09:24:52.278Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.264Z\\\"}\\n\"}}\n{\"sequence\":21,\"timestamp\":\"2026-10-28T09:24:52.310Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"screenshot-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.305Z\\\"}\\n\"}}\n{\"sequence\":22,\"timestamp\":\"2026-10-28T09:24:52.337Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"mode\\\":\\\"web\\\",\\\"actual\\\":\\\"saved\\\",\\\"minimum\\\":2}\\n\"}}\n{\"sequence\":23,\"timestamp\":\"2026-10-28T09:24:52.350Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"original-assertions-passed\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.306Z\\\"}\\n\"}}\n{\"sequence\":24,\"timestamp\":\"2026-10-28T09:24:52.365Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:52.306Z\\\"}\\n\"}}\n{\"sequence\":27,\"timestamp\":\"2026-10-28T09:24:53.141Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"browser-close-acknowledged\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.139Z\\\"}\\n\"}}\n{\"sequence\":28,\"timestamp\":\"2026-10-28T09:24:53.154Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.140Z\\\"}\\n\"}}\n{\"sequence\":29,\"timestamp\":\"2026-10-28T09:24:53.166Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":30,\"timestamp\":\"2026-10-28T09:24:53.179Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":31,\"timestamp\":\"2026-10-28T09:24:53.191Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-after-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:53.142Z\\\"}\\n\"}}\n{\"sequence\":32,\"timestamp\":\"2026-10-28T09:24:53.205Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"observedExitCode\":0,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":33,\"timestamp\":\"2026-10-28T09:24:55.435Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":29120,\"helperExitCode\":0,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":0,\"heartbeatMaxGapMs\":516,\"heartbeatLastWriteAgeMs\":415,\"callbackMaxMs\":0,\"elapsedMs\":7017,\"telemetryMaxQueuedBytes\":339,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":49,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":34,\"timestamp\":\"2026-10-28T09:24:55.447Z\",\"kind\":\"result\",\"payload\":{\"stepId\":\"d94df087-3e38-4f71-925f-cb53933843f2\",\"exitCode\":0,\"elapsedMs\":7112}}\n{\"sequence\":35,\"timestamp\":\"2026-10-28T09:24:55.458Z\",\"kind\":\"state\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"message\":\"Execution intent durably recorded before process launch\"}}\n{\"sequence\":37,\"timestamp\":\"2026-10-28T09:24:58.314Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"imports-ready\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.312Z\\\"}\\n\"}}\n{\"sequence\":39,\"timestamp\":\"2026-10-28T09:24:58.463Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-created\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.461Z\\\"}\\n\"}}\n{\"sequence\":40,\"timestamp\":\"2026-10-28T09:24:58.482Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"backend-listening\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.480Z\\\"}\\n\"}}\n{\"sequence\":41,\"timestamp\":\"2026-10-28T09:24:58.542Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"health and invalid input independently verified\\n\"}}\n{\"sequence\":42,\"timestamp\":\"2026-10-28T09:24:58.554Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-start\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.541Z\\\"}\\n\"}}\n{\"sequence\":43,\"timestamp\":\"2026-10-28T09:24:58.566Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"frontend-server-closed\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.541Z\\\"}\\n\"}}\n{\"sequence\":44,\"timestamp\":\"2026-10-28T09:24:58.579Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"cleanup-complete\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.543Z\\\"}\\n\"}}\n{\"sequence\":45,\"timestamp\":\"2026-10-28T09:24:58.594Z\",\"kind\":\"log\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"stream\":\"stdout\",\"text\":\"{\\\"verificationPhase\\\":\\\"target-exit-hook-before-browser-hooks\\\",\\\"at\\\":\\\"2026-10-28T09:24:58.543Z\\\"}\\n\"}}\n{\"sequence\":46,\"timestamp\":\"2026-10-28T09:24:58.607Z\",\"kind\":\"progress\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"observedExitCode\":0,\"verification\":\"awaiting_helper_exit\",\"message\":\"Target reported exit; containment result is not verified yet\"}}\n{\"sequence\":47,\"timestamp\":\"2026-10-28T09:25:00.838Z\",\"kind\":\"progress\",\"payload\":{\"verification\":\"host_exit_diagnostic\",\"helperPid\":7648,\"helperExitCode\":0,\"helperSignal\":null,\"targetResultObserved\":true,\"targetExitCode\":0,\"heartbeatMaxGapMs\":516,\"heartbeatLastWriteAgeMs\":213,\"callbackMaxMs\":0,\"elapsedMs\":5316,\"telemetryMaxQueuedBytes\":316,\"droppedLogBytes\":0,\"coalescedResourceSamples\":0,\"consumerCallbackMaxMs\":20,\"supervisorWorker\":true,\"meaning\":\"Helper OS exit is diagnostic only; target success still requires matching target-result and helper exit codes\"}}\n{\"sequence\":48,\"timestamp\":\"2026-10-28T09:25:00.853Z\",\"kind\":\"result\",\"payload\":{\"stepId\":\"54b3c76e-37b0-49f3-a246-1441f4c53a27\",\"exitCode\":0,\"elapsedMs\":5385}}\n{\"sequence\":49,\"timestamp\":\"2026-10-28T09:25:00.866Z\",\"kind\":\"state\",\"payload\":{\"message\":\"All steps completed with verified exit codes\"}}"
+      }
+    ]
+  },
+  "status": "reproduced",
+  "message": "原复现实际断言非零；日志为观察，根因仍须分析"
+}

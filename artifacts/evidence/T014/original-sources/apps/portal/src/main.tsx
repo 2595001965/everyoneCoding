@@ -1,0 +1,15 @@
+import { createRoot } from 'react-dom/client';
+import { ContractInspector, HealthPanel, Shell } from '@everyonecode/ui';
+import type { Command } from '@everyonecode/contracts';
+import '@everyonecode/ui/style.css';
+async function load(signal: AbortSignal) {
+  const response = await fetch('/api/health/ready', { signal });
+  if (response.status !== 200 && response.status !== 503) throw new Error('Platform unavailable');
+  return response.json();
+}
+async function inspect(command: Command, signal: AbortSignal) {
+  const response = await fetch('/api/contracts/inspect', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(command), signal });
+  if (!response.ok) throw new Error('Contract service unavailable');
+  return response.json();
+}
+createRoot(document.getElementById('root')!).render(<Shell subtitle="平台服务"><HealthPanel title="平台 API 与数据库" load={load} /><ContractInspector load={inspect} /></Shell>);

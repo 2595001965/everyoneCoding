@@ -1,0 +1,151 @@
+{
+  "recordedAt": "2026-10-29T03:23:43.959Z",
+  "result": "passed",
+  "checks": [
+    {
+      "name": "native-electron-review-authorization-real-worker-process-logs-resources",
+      "result": "passed",
+      "completed": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "674cade4-de3d-4171-bae9-eecfb0abe737",
+          "name": "本地进程任务",
+          "scope": {
+            "identityId": "af05cf72-9446-44a4-9abc-c15015877d1a",
+            "projectId": "746eb798-e3b1-4b29-b22d-d05dba11b6d3"
+          },
+          "correlation": {
+            "requestId": "2d95b083-6379-4b63-a73e-26f298c11da1",
+            "jobId": "674cade4-de3d-4171-bae9-eecfb0abe737"
+          },
+          "steps": [
+            {
+              "id": "76e7ba44-6d65-4be6-aef3-cbc38dc6fbe2",
+              "name": "执行命令",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "console.log(\"界面真实日志\"); setTimeout(()=>console.log(\"末尾日志\"),1000)"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-界面 中文-0ENT5X",
+              "timeoutMs": 30000,
+              "recovery": "safe_retry"
+            }
+          ]
+        },
+        "state": "completed",
+        "recovery": "none",
+        "attempt": 1,
+        "sequence": 11,
+        "createdAt": "2026-10-29T03:22:23.711Z",
+        "updatedAt": "2026-10-29T03:22:29.238Z",
+        "steps": [
+          {
+            "id": "76e7ba44-6d65-4be6-aef3-cbc38dc6fbe2",
+            "state": "completed",
+            "attempt": 1,
+            "startedAt": "2026-10-29T03:22:23.739Z",
+            "finishedAt": "2026-10-29T03:22:29.226Z",
+            "elapsedMs": 5460,
+            "exitCode": 0,
+            "resources": {
+              "sampledAt": "2026-10-29T03:22:26.744Z",
+              "pid": 37304,
+              "cpuMs": 46,
+              "rssBytes": 48979968,
+              "scope": "root_process"
+            }
+          }
+        ],
+        "logsTruncated": false
+      },
+      "picker": "native picker return supplied with test directory",
+      "screenshots": [
+        "desktop-plan.png",
+        "desktop-completed.png"
+      ]
+    },
+    {
+      "name": "ui-policy-refusal-retains-draft-and-real-nonzero-failure",
+      "result": "passed",
+      "screenshots": [
+        "desktop-policy-refused.png",
+        "desktop-nonzero.png"
+      ]
+    },
+    {
+      "name": "actual-desktop-cancel-terminates-owned-process",
+      "result": "passed",
+      "pid": 42508,
+      "screenshot": "desktop-cancelled.png"
+    },
+    {
+      "name": "real-electron-crash-reopen-persisted-unknown-remote-refuses-retry",
+      "result": "passed",
+      "remotePid": 44536,
+      "recovered": {
+        "spec": {
+          "schemaVersion": 1,
+          "jobId": "7bb7676a-c699-492e-8911-92f472b8ef12",
+          "name": "本地进程任务",
+          "scope": {
+            "identityId": "af05cf72-9446-44a4-9abc-c15015877d1a",
+            "projectId": "746eb798-e3b1-4b29-b22d-d05dba11b6d3"
+          },
+          "correlation": {
+            "requestId": "57a36db5-283e-432a-b6ef-7b556cfb133b",
+            "jobId": "7bb7676a-c699-492e-8911-92f472b8ef12"
+          },
+          "steps": [
+            {
+              "id": "fa1b22b6-347d-4512-a38e-5bf2550ba9ca",
+              "name": "执行命令",
+              "tool": "node",
+              "argv": [
+                "-e",
+                "require(\"node:fs\").writeFileSync(\"F:\\\\code\\\\program\\\\everyonecode\\\\artifacts\\\\runtime\\\\T004-界面 中文-0ENT5X\\\\unknown-pid.json\",JSON.stringify(process.pid)); console.log(\"已持久保存远程未知模式的进度\"); setInterval(()=>{},1000)"
+              ],
+              "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-界面 中文-0ENT5X",
+              "timeoutMs": 30000,
+              "recovery": "remote_unknown"
+            }
+          ]
+        },
+        "state": "waiting",
+        "recovery": "remote_unknown",
+        "attempt": 1,
+        "sequence": 5,
+        "createdAt": "2026-10-29T03:23:16.899Z",
+        "updatedAt": "2026-10-29T03:23:24.153Z",
+        "resumeAfter": "2026-10-29T03:23:29.153Z",
+        "steps": [
+          {
+            "id": "fa1b22b6-347d-4512-a38e-5bf2550ba9ca",
+            "state": "waiting",
+            "attempt": 1,
+            "startedAt": "2026-10-29T03:23:16.931Z",
+            "reason": "Previous runtime stopped before recording a verified result",
+            "resources": {
+              "sampledAt": "2026-10-29T03:23:19.530Z",
+              "pid": 44536,
+              "cpuMs": 109,
+              "rssBytes": 49033216,
+              "scope": "root_process"
+            }
+          }
+        ],
+        "logsTruncated": false
+      },
+      "screenshot": "desktop-crash-unknown.png",
+      "remoteService": "not called; recovery classification fixture only"
+    },
+    {
+      "name": "foreign-ipc-inactive-scope-and-real-handler-outage",
+      "result": "passed",
+      "foreignSenderRejected": true,
+      "screenshot": "desktop-disconnected.png"
+    }
+  ],
+  "userData": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-desktop-664ZeJ",
+  "cwd": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T004-界面 中文-0ENT5X"
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-sonnet-5.5",
+  "stream": true,
+  "max_tokens": 256,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Call echo with value \"7a982cf0-f1ac-4973-8adf-98fe8dff9ff4\". No other task."
+    }
+  ],
+  "tools": [
+    {
+      "name": "echo",
+      "description": "Returns the supplied value",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "tool",
+    "name": "echo"
+  }
+}

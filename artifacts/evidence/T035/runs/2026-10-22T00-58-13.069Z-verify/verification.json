@@ -1,0 +1,89 @@
+{
+  "task": "T035",
+  "recordedAt": "2026-10-22T01:02:42.974Z",
+  "evidence": "F:\\code\\program\\everyonecode\\artifacts\\evidence\\T035\\runs\\2026-10-22T00-58-13.069Z-verify",
+  "localResult": "failed",
+  "externalResult": "incomplete",
+  "releaseReady": false,
+  "sourceFrozen": true,
+  "predecessorEvidencePreserved": true,
+  "sourceFiles": 538,
+  "predecessorEvidenceFiles": 17470,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "contracts-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/workflow.test.mjs",
+        "tests/contracts/documents.test.mjs",
+        "tests/contracts/design.test.mjs",
+        "tests/contracts/context.test.mjs",
+        "tests/contracts/annotations.test.mjs",
+        "tests/contracts/workbench.test.mjs",
+        "tests/contracts/openai.test.mjs",
+        "tests/contracts/anthropic.test.mjs",
+        "tests/runtime/context-agent.test.mjs"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "workflow-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/workflow-smoke.mjs"
+      ],
+      "result": "failed",
+      "exitCode": 1
+    }
+  ],
+  "inheritedExternalChecks": [
+    {
+      "name": "T035 real-model-description-to-three-target-designs-and-technical-workflow",
+      "result": "not_run",
+      "reason": "专用真实模型凭据/地址/模型环境未配置；协议样本只验证处理，不替代真实AI验收"
+    },
+    {
+      "name": "inherited-Apple",
+      "result": "not_run",
+      "reason": "T029/T030/T031/T032的认证macOS/Xcode/iOS原生运行、选择备注、重跑、构建签名与故障仍待验；用户此前确认无Apple环境"
+    },
+    {
+      "name": "inherited-other-external-checks",
+      "result": "incomplete",
+      "reason": "保留T016/T020/T023/T024/T031/T032报告中的Provider专项、物理Android/USB/插件网络/签名、OAuth/邮件、Git外部认证/AI建议、Windows升级、新机器、五类样本、部署恢复等未通过项；不重写已通过Flutter/Android/PostgreSQL事实"
+    }
+  ]
+}

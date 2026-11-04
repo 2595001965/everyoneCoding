@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-10-20T00:25:14.032Z",
+  "result": "incomplete",
+  "results": [
+    {
+      "endpoint": "openai-chat",
+      "result": "failed",
+      "reason": "Real gateway stream/tool/usage/precise settlement failed; inspect sanitized channel evidence",
+      "calls": [
+        {
+          "attemptId": "5b1aa80d-dade-4439-b8f7-a166d3379308",
+          "settlement": {
+            "status": "reconciling",
+            "reason": "费用未知，未扣款"
+          },
+          "httpStatuses": [
+            200
+          ],
+          "errors": [],
+          "billingDiagnostics": {
+            "schemaVersion": 1,
+            "stage": "billing",
+            "code": "MISSING_BILLING_BREAKDOWN",
+            "missingFields": [
+              "prompt_tokens_details.cached_tokens",
+              "prompt_tokens_details.cache_write_tokens"
+            ],
+            "unknownCategories": [
+              "input",
+              "cache-read",
+              "cache-write"
+            ],
+            "totalInputTokens": 90,
+            "totalOutputTokens": 43,
+            "knownSubtotal": {
+              "amount": "0.0000215",
+              "currency": "USD"
+            },
+            "exactTotalAvailable": false,
+            "settlementStatus": "reconciling"
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "anthropic-messages",
+      "result": "not_run",
+      "reason": "Explicitly excluded by --endpoint; previous evidence is not imported or counted as this run"
+    }
+  ],
+  "preflight": {
+    "phase": "channel-verification",
+    "configurationSupplied": true,
+    "credentialPrompts": 0,
+    "databaseStarted": true,
+    "gatewayInvocations": 1
+  },
+  "selection": {
+    "endpoints": [
+      "openai-chat"
+    ],
+    "result": "incomplete",
+    "scope": "single-channel-probe"
+  },
+  "pricingBasis": "platform-published",
+  "acceptanceScope": "Real upstream streaming/tool roundtrip/live usage and settlement at the platform price published before admission; supplier invoice/cash-cost reconciliation is separate and not verified",
+  "releaseReady": false
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "$signature='[System.Runtime.InteropServices.DllImport(\"user32.dll\",SetLastError=true)] public static extern uint GetWindowThreadProcessId(System.IntPtr hWnd,out uint processId); [System.Runtime.InteropServices.DllImport(\"user32.dll\",SetLastError=true)] public static extern bool PostMessage(System.IntPtr hWnd,uint msg,System.IntPtr wParam,System.IntPtr lParam);'; Add-Type -MemberDefinition $signature -Name OwnedClientWindow -Namespace EveryoneCodeAcceptance; $handle=[IntPtr]::new([Int64]::Parse($env:EC_ACCEPT_WINDOW)); $owner=[uint32]0; [void][EveryoneCodeAcceptance.OwnedClientWindow]::GetWindowThreadProcessId($handle,[ref]$owner); if($owner -ne [uint32]::Parse($env:EC_ACCEPT_PID)){throw \"Native window ownership changed\"}; if(-not [EveryoneCodeAcceptance.OwnedClientWindow]::PostMessage($handle,0x0010,[IntPtr]::Zero,[IntPtr]::Zero)){throw \"Native close message failed\"}; Write-Output \"owned-native-window-close-posted\""
+  ],
+  "exitCode": 0,
+  "output": "owned-native-window-close-posted\r\n",
+  "pid": 21468,
+  "mainInspectorDisconnected": true,
+  "rendererCDPDisconnected": true
+}

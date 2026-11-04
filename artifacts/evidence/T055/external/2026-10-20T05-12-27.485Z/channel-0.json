@@ -1,0 +1,296 @@
+{
+  "endpoint": "openai-responses",
+  "calls": [
+    {
+      "logicalRequestId": "57bdadda-870d-49cf-95bc-468e536441b5",
+      "attemptId": "f66551d1-4bfe-4831-b4e8-c3979d776a25",
+      "events": [
+        {
+          "sequence": 1,
+          "kind": "accepted",
+          "metadata": {
+            "model": {
+              "providerId": "02339dc6-66ce-47aa-813c-5647c75e2180",
+              "modelId": "gpt-6.1-sol",
+              "endpointType": "openai-responses",
+              "configVersion": 2
+            },
+            "address": "https://www.hejuapi.com/v1",
+            "fallback": false,
+            "maximum": "1",
+            "currency": "USD",
+            "price": {
+              "id": "e3142ffd-1f12-41b2-b2cb-bb48f6761945",
+              "version": 1,
+              "source": "T055 explicit route repair: current credential /v1/models lists gpt-6.1-sol and omits the old gpt-6-luna. New Responses acceptance configuration; old files and failed holds are preserved. OpenAI Docs https://developers.openai.com/api/docs/models/gpt-6.1-sol and https://developers.openai.com/api/docs/pricing checked 2026-10-20. Standard/global USD per 1M input 2, cached input 0.10, write 2.50, output 10; >272k doubles input/cache and multiplies output 1.5. Tools require Responses; default medium reasoning supported, no none effort. Published before admission per PRD 4.16.2; platform charges, NOT supplier invoice. Same Heju default credential; explicit new ModelRef, no implicit fallback or retry."
+            },
+            "inputEstimate": {
+              "status": "estimated",
+              "value": 113,
+              "source": "UTF-8字节数/4向上取整；非模型分词器"
+            },
+            "maxOutputTokens": 1024,
+            "retries": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "kind": "attempt",
+          "metadata": {
+            "id": "18d08af4-fa32-4428-86b8-ce85aacef71b",
+            "state": "sending",
+            "httpStatus": null,
+            "upstreamRequestId": null,
+            "responseId": null,
+            "upstreamReference": null
+          }
+        },
+        {
+          "sequence": 3,
+          "kind": "attempt",
+          "metadata": {
+            "retry": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "kind": "attempt",
+          "metadata": {
+            "id": "18d08af4-fa32-4428-86b8-ce85aacef71b",
+            "state": "sending",
+            "httpStatus": 200,
+            "upstreamRequestId": "202610200513065909985638268d9d6nJRnZmcs",
+            "responseId": null,
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "202610200513065909985638268d9d6nJRnZmcs"
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "kind": "attempt",
+          "metadata": {
+            "id": "18d08af4-fa32-4428-86b8-ce85aacef71b",
+            "state": "unknown",
+            "httpStatus": 200,
+            "upstreamRequestId": "202610200513065909985638268d9d6nJRnZmcs",
+            "responseId": null,
+            "upstreamReference": {
+              "schemaVersion": 1,
+              "kind": "http-request",
+              "id": "202610200513065909985638268d9d6nJRnZmcs"
+            }
+          }
+        },
+        {
+          "sequence": 6,
+          "kind": "error",
+          "metadata": {
+            "category": "protocol-or-stream",
+            "remoteResult": "unknown",
+            "automaticRetry": false,
+            "failureCode": "MISSING_CREATED",
+            "protocolEvent": "other"
+          }
+        },
+        {
+          "sequence": 7,
+          "kind": "settlement",
+          "metadata": {
+            "status": "reconciling"
+          }
+        },
+        {
+          "sequence": 8,
+          "kind": "result"
+        }
+      ],
+      "outcome": {
+        "state": "unknown",
+        "text": "",
+        "refusal": "",
+        "tools": [],
+        "responseContext": [],
+        "usage": {
+          "status": "unknown"
+        },
+        "reason": "protocol-or-stream；保留部分输出和已收到用量；核对请求 ID，未自动重试"
+      },
+      "initialSettlement": {
+        "status": "reconciling"
+      },
+      "reconciliation": [],
+      "settlement": {
+        "status": "reconciling"
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "status": "reconciling",
+        "price": {
+          "schemaVersion": 1,
+          "id": "e3142ffd-1f12-41b2-b2cb-bb48f6761945",
+          "model": {
+            "providerId": "02339dc6-66ce-47aa-813c-5647c75e2180",
+            "modelId": "gpt-6.1-sol",
+            "endpointType": "openai-responses",
+            "configVersion": 2
+          },
+          "version": 1,
+          "effectiveFrom": "2026-10-20T05:12:37.136Z",
+          "publishedAt": "2026-10-20T05:12:37.137Z",
+          "source": "T055 explicit route repair: current credential /v1/models lists gpt-6.1-sol and omits the old gpt-6-luna. New Responses acceptance configuration; old files and failed holds are preserved. OpenAI Docs https://developers.openai.com/api/docs/models/gpt-6.1-sol and https://developers.openai.com/api/docs/pricing checked 2026-10-20. Standard/global USD per 1M input 2, cached input 0.10, write 2.50, output 10; >272k doubles input/cache and multiplies output 1.5. Tools require Responses; default medium reasoning supported, no none effort. Published before admission per PRD 4.16.2; platform charges, NOT supplier invoice. Same Heju default credential; explicit new ModelRef, no implicit fallback or retry.",
+          "rules": {
+            "currency": "USD",
+            "input": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "2.00"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "output": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "10.00"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheRead": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "0.10"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "cacheWrite": {
+              "status": "priced",
+              "unitTokens": 1000000,
+              "tiers": [
+                {
+                  "fromTokens": 0,
+                  "amount": "2.50"
+                }
+              ],
+              "mode": "graduated"
+            },
+            "billing": {
+              "schemaVersion": 1,
+              "rounding": {
+                "decimalPlaces": 12,
+                "mode": "half-up"
+              },
+              "tokenMultiplier": "1",
+              "contextBands": [
+                {
+                  "aboveInputTokens": 272000,
+                  "rates": {
+                    "input": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "4.00"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "output": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "15.00"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheRead": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "0.20"
+                        }
+                      ],
+                      "mode": "graduated"
+                    },
+                    "cacheWrite": {
+                      "status": "priced",
+                      "unitTokens": 1000000,
+                      "tiers": [
+                        {
+                          "fromTokens": 0,
+                          "amount": "5.00"
+                        }
+                      ],
+                      "mode": "graduated"
+                    }
+                  }
+                }
+              ],
+              "extras": []
+            }
+          }
+        },
+        "usage": null,
+        "quote": null,
+        "usageHash": null
+      },
+      "gatewayCall": {
+        "schemaVersion": 1,
+        "logicalRequestId": "57bdadda-870d-49cf-95bc-468e536441b5",
+        "attemptId": "f66551d1-4bfe-4831-b4e8-c3979d776a25",
+        "model": {
+          "modelId": "gpt-6.1-sol",
+          "providerId": "02339dc6-66ce-47aa-813c-5647c75e2180",
+          "endpointType": "openai-responses",
+          "configVersion": 2
+        },
+        "state": "reconciling",
+        "fallback": false,
+        "upstreamRequestId": "202610200513065909985638268d9d6nJRnZmcs",
+        "createdAt": "2026-10-20T05:12:37.303Z",
+        "deadline": "2026-10-20T05:15:37.281Z",
+        "upstreamReference": null,
+        "usage": null,
+        "attempts": [
+          {
+            "id": "18d08af4-fa32-4428-86b8-ce85aacef71b",
+            "state": "unknown",
+            "http_status": 200,
+            "upstream_id": "202610200513065909985638268d9d6nJRnZmcs",
+            "response_id": null
+          }
+        ],
+        "settlement": {
+          "status": "reconciling",
+          "charged": null,
+          "priceId": "e3142ffd-1f12-41b2-b2cb-bb48f6761945"
+        }
+      },
+      "billingDiagnostics": {
+        "schemaVersion": 1,
+        "stage": "upstream",
+        "code": "UPSTREAM_NOT_COMPLETED",
+        "outcomeState": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "recordedAt": "2026-10-21T23:59:12.012Z",
+  "directory": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM",
+  "results": [
+    {
+      "name": "lifecycle-files-identities-and-metadata-CAS",
+      "result": "passed",
+      "scope": {
+        "identityId": "3fdb1611-184d-4cfb-afc9-cc24e96689fc",
+        "projectId": "3ee8caa8-9f1f-4774-bffb-135486a97967"
+      },
+      "source": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\生命周期项目"
+    },
+    {
+      "name": "read-only-multi-app-no-Git-environment-missing-and-symlink-boundary",
+      "result": "passed",
+      "inspection": {
+        "root": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\多应用源码",
+        "exists": true,
+        "git": "not_git",
+        "apps": [
+          {
+            "path": "backend",
+            "kind": "node",
+            "name": "真实后端",
+            "scripts": [],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "frontend",
+            "kind": "node",
+            "name": "真实前端",
+            "scripts": [
+              {
+                "name": "dev",
+                "command": "node app.mjs"
+              },
+              {
+                "name": "postinstall",
+                "command": "node postinstall.mjs"
+              }
+            ],
+            "dependenciesInstalled": false
+          },
+          {
+            "path": "mobile",
+            "kind": "flutter",
+            "name": "mobile_sample",
+            "scripts": [],
+            "dependenciesInstalled": false
+          }
+        ],
+        "diagnostics": [
+          "backend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "frontend：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。",
+          "mobile：依赖目录未就绪；检查锁文件，手动配置并审核安装命令后在任务终端执行。"
+        ],
+        "environment": [
+          {
+            "name": "node",
+            "state": "available",
+            "message": "v24.21.0",
+            "repair": "https://nodejs.org/en/download · 安装后重启客户端重新探测"
+          },
+          {
+            "name": "git",
+            "state": "available",
+            "message": "git version 2.55.0.windows.3",
+            "repair": "https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"
+          },
+          {
+            "name": "flutter",
+            "state": "missing",
+            "message": "Flutter SDK 未找到",
+            "repair": "https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"
+          },
+          {
+            "name": "android",
+            "state": "missing",
+            "message": "缺少 JDK / Android SDK / adb",
+            "repair": "https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"
+          },
+          {
+            "name": "remote_macos",
+            "state": "missing",
+            "message": "未配置认证 macOS/Xcode Runner",
+            "repair": "按 docs/engineering/environment-dependencies.md 配置；T029 接通认证与真实能力验证"
+          }
+        ],
+        "missing": [
+          "flutter",
+          "android",
+          "remote_macos"
+        ]
+      },
+      "detectedEnvironment": [
+        {
+          "name": "node",
+          "state": "available",
+          "message": "v24.21.0",
+          "repair": "https://nodejs.org/en/download · 安装后重启客户端重新探测"
+        },
+        {
+          "name": "git",
+          "state": "available",
+          "message": "git version 2.55.0.windows.3",
+          "repair": "https://git-scm.com/downloads/win · 非 Git 项目可继续使用目录"
+        },
+        {
+          "name": "flutter",
+          "state": "missing",
+          "message": "Flutter SDK 未找到",
+          "repair": "https://docs.flutter.dev/install · 按工程基线安装 SDK 后重启；原生构建仍需单独验证"
+        },
+        {
+          "name": "android",
+          "state": "missing",
+          "message": "缺少 JDK / Android SDK / adb",
+          "repair": "https://docs.flutter.dev/platform-integration/android/setup · 配置 JDK、SDK、adb；设备运行由移动任务验收"
+        },
+        {
+          "name": "remote_macos",
+          "state": "missing",
+          "message": "未配置认证 macOS/Xcode Runner",
+          "repair": "按 docs/engineering/environment-dependencies.md 配置；T029 接通认证与真实能力验证"
+        }
+      ]
+    },
+    {
+      "name": "real-dependency-health-HTTP-logs-idempotency-and-tree-stop",
+      "result": "passed",
+      "planDigest": "df42d1089763e0457313438ed11471047365f9c40ca91678229eb552c8cbbbda",
+      "groupId": "7c570b11-2f21-4bed-aadd-0d713d4faf30",
+      "data": {
+        "frontend": "前端",
+        "backend": {
+          "service": "后端",
+          "items": [
+            {
+              "id": "sample-1",
+              "title": "真实业务后端响应"
+            }
+          ]
+        }
+      },
+      "pids": [
+        44332,
+        29864,
+        18556,
+        51604
+      ],
+      "order": {
+        "backend": {
+          "name": "后端",
+          "at": 1792627103587,
+          "upstreamChecked": false
+        },
+        "frontend": {
+          "name": "前端",
+          "at": 1792627105740,
+          "upstreamChecked": true
+        }
+      }
+    },
+    {
+      "name": "actual-port-conflict-stale-config-and-reordered-plan-refusal",
+      "result": "passed",
+      "port": 61764
+    },
+    {
+      "name": "real-nonzero-failure-reason-stderr-and-full-tree-cleanup",
+      "result": "passed",
+      "group": {
+        "schemaVersion": 1,
+        "id": "ad81262e-842b-45f7-ac40-210ef67973a7",
+        "scope": {
+          "identityId": "3fdb1611-184d-4cfb-afc9-cc24e96689fc",
+          "projectId": "60ff3780-b2c0-4250-8e06-c3d97a8eb435"
+        },
+        "configVersion": 2,
+        "config": {
+          "schemaVersion": 1,
+          "services": [
+            {
+              "id": "19a3ca3c-a9de-4a65-9354-46abf9dcb9ce",
+              "name": "后端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "61139",
+                "后端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\组合启动失败\\pid-0-1792627108718.json",
+                "0",
+                "normal",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\组合启动失败\\pid-0-1792627108718.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 61139,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            },
+            {
+              "id": "0ab513c9-41c2-4d90-b9e5-edb0c5376c2a",
+              "name": "前端",
+              "cwd": ".",
+              "tool": "node",
+              "argv": [
+                "F:\\code\\program\\everyonecode\\tests\\fixtures\\project-service.mjs",
+                "61140",
+                "前端",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\组合启动失败\\pid-1-1792627108718.json",
+                "61139",
+                "fail",
+                "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\组合启动失败\\pid-1-1792627108718.json.marker"
+              ],
+              "requires": [
+                "node"
+              ],
+              "dependsOn": [
+                "19a3ca3c-a9de-4a65-9354-46abf9dcb9ce"
+              ],
+              "health": {
+                "kind": "http",
+                "host": "127.0.0.1",
+                "port": 61140,
+                "path": "/health",
+                "timeoutMs": 25000
+              },
+              "lifetimeMs": 120000
+            }
+          ]
+        },
+        "state": "failed",
+        "createdAt": "2026-10-21T23:58:29.798Z",
+        "updatedAt": "2026-10-21T23:58:37.472Z",
+        "message": "前端 启动进程退出：退出码 13；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+        "services": [
+          {
+            "id": "19a3ca3c-a9de-4a65-9354-46abf9dcb9ce",
+            "jobId": "6f74dddb-122c-451d-aa37-503e167a9e35",
+            "state": "stopped",
+            "message": "Process cancelled; contained process tree terminated"
+          },
+          {
+            "id": "0ab513c9-41c2-4d90-b9e5-edb0c5376c2a",
+            "jobId": "a7555182-2cec-41a6-8406-51cc45d11056",
+            "state": "failed",
+            "message": "Process exited with a nonzero exit code",
+            "exitCode": 13
+          }
+        ]
+      },
+      "pids": [
+        31472,
+        63100,
+        46368
+      ]
+    },
+    {
+      "name": "real-unhealthy-cleanup",
+      "result": "passed",
+      "groupId": "6c56a359-08c5-4cc0-bfd8-9fff96550dcd",
+      "message": "前端 健康检查超时；核对日志、端口和健康路径；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        17900,
+        35292,
+        33836,
+        46072
+      ]
+    },
+    {
+      "name": "real-late-fail-cleanup",
+      "result": "passed",
+      "groupId": "63d4a3f6-2fe1-48ae-b483-b199cd980ef9",
+      "message": "前端 运行进程退出：退出码 17；组合进程已清理。读取对应服务日志，修复后重新检查并授权。",
+      "pids": [
+        58056,
+        57368,
+        42996,
+        3508
+      ]
+    },
+    {
+      "name": "v3-v4-transactional-migration-existing-data-retained",
+      "result": "passed",
+      "oldPath": "F:\\code\\program\\everyonecode\\artifacts\\runtime\\T006-中文 空格-4MKwGM\\v3.sqlite"
+    },
+    {
+      "name": "real-stalled-startup-health-cancellation-full-tree-cleanup",
+      "result": "passed",
+      "groupId": "8757c731-46ef-452c-80a3-41c58f6e6d89",
+      "pids": [
+        48684,
+        36960,
+        59160,
+        43888
+      ]
+    }
+  ]
+}

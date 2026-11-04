@@ -1,0 +1,134 @@
+{
+  "verification": "artifacts/evidence/T014/runs/2026-10-26T02-32-59.931Z-eea6a27a/verification.json",
+  "stages": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "lint.log"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "typecheck.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/workspace.mjs",
+        "build"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "build.log"
+    },
+    {
+      "name": "contracts-and-consumers",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/contracts/anthropic.test.mjs",
+        "tests/contracts/anthropic-verification.test.mjs",
+        "tests/contracts/openai.test.mjs",
+        "tests/contracts/providers.test.mjs",
+        "tests/runtime/provider-diagnostics.test.mjs",
+        "tests/contracts/usage.test.mjs",
+        "tests/contracts/core.test.mjs",
+        "tests/runtime/agent.test.mjs",
+        "tests/runtime/agent-catalog.test.mjs",
+        "tests/contracts/gateway-verification.test.mjs",
+        "tests/contracts/gateway-provider-usage.test.mjs",
+        "tests/integration/billing/gateway.test.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "contracts-and-consumers.log"
+    },
+    {
+      "name": "anthropic-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/anthropic-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "anthropic-ui.log"
+    },
+    {
+      "name": "providers-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/providers-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "providers-ui.log"
+    },
+    {
+      "name": "agent-ui",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tests/e2e/agent-smoke.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "agent-ui.log"
+    },
+    {
+      "name": "anthropic-external",
+      "command": [
+        "C:\\Users\\hdl\\AppData\\Local\\Author Software\\nvm\\installs\\v24.21.0\\node.exe",
+        "tooling/verify-anthropic-external.mjs"
+      ],
+      "exitCode": 0,
+      "result": "passed",
+      "log": "anthropic-external.log"
+    }
+  ],
+  "tests": 81,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "ui": [
+    {
+      "name": "anthropic",
+      "result": "passed",
+      "checks": 6
+    },
+    {
+      "name": "providers",
+      "result": "passed",
+      "checks": 6
+    },
+    {
+      "name": "agent",
+      "result": "passed",
+      "checks": 6
+    }
+  ],
+  "sourceFrozen": true,
+  "frozenFiles": 1231,
+  "artifactFiles": 90,
+  "taskExternalChecks": [
+    {
+      "endpoint": "anthropic-messages",
+      "result": "not_run",
+      "reason": "Requires an authorized real Messages endpoint/model/backend credential and explicit streaming/tool support. Protocol fixtures do not satisfy this check."
+    }
+  ],
+  "onlySelectedTaskStatusChangedDuringWork": true,
+  "finalTaskCatalogIdenticalToOriginal": true
+}

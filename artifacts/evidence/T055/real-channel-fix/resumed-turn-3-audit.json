@@ -1,0 +1,137 @@
+{
+  "recordedAt": "2026-10-14T22:48:23.988Z",
+  "task": "T055",
+  "goalResumed": true,
+  "resumedGoalTurn": 3,
+  "previousGoalTurn": "progress: actual supplier failures corrected in code; latest 79 Node tests and 3 portal groups pass",
+  "thisGoalTurn": "Fresh verification of unchanged artifacts, unavailable pinned native runtime, no matching live verifier and absent credential input; required final acceptance cannot progress independently",
+  "requirements": [
+    {
+      "requirement": "Choose one task by dependencies, verify actual prerequisite contracts",
+      "result": "passed",
+      "evidence": [
+        "artifacts/evidence/T055/selection.json",
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-prerequisite-tests.log"
+      ],
+      "scope": "T055 only; ordinary dependency policy; no second task selected"
+    },
+    {
+      "requirement": "Platform sessions, encrypted backend secrets, channel/balance/budget/rate admission",
+      "result": "passed",
+      "scope": "Actual native PostgreSQL, HTTP, protocol fixtures and portal; real supplier acceptance is separate",
+      "evidence": [
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/contracts/gateway-tests.json"
+      ]
+    },
+    {
+      "requirement": "Streaming, cancellation, trusted usage, pinned prices, durable idempotent settlement/reconciliation and visible explicit fallback",
+      "result": "passed",
+      "scope": "Verified local protocol conditions, actual DB/HTTP/portal; native client execution unverified",
+      "evidence": [
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/contracts/gateway-tests.json",
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-ui/gateway-smoke.json"
+      ]
+    },
+    {
+      "requirement": "Two real channels complete stream, actual tool-result roundtrip and exact settlement",
+      "result": "incomplete",
+      "firstActualAttempt": "incomplete",
+      "currentFix": "not_run; local credential input not supplied for this run",
+      "evidence": [
+        "artifacts/evidence/T055/external/2026-10-14T10-29-08.321Z/gateway-external.json",
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-external.log"
+      ]
+    },
+    {
+      "requirement": "Timeout/partial output/repeated callbacks preserve correct cost state without blind replay",
+      "result": "passed",
+      "scope": "79-test verified local conditions plus actual first HTTP 503 not retried; original unknown calls remain held",
+      "evidence": [
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-prerequisite-tests.log",
+        "artifacts/evidence/T055/real-channel-fix/original-real-calls.json"
+      ]
+    },
+    {
+      "requirement": "Clients do not receive supplier keys, no full-project upload required",
+      "result": "passed",
+      "scope": "Verified backend and portal; native Electron consumer still awaiting execution",
+      "evidence": [
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/contracts/gateway-tests.json",
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-ui/gateway-smoke.json"
+      ]
+    },
+    {
+      "requirement": "Visual native desktop core operations and IPC acceptance",
+      "result": "not_run",
+      "reason": "Pinned native Electron exits before app initialization",
+      "evidence": [
+        "artifacts/evidence/T055/config-recovery/native-probe.json",
+        "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-ui/gateway-smoke.json",
+        "current-turn-native-probe"
+      ]
+    },
+    {
+      "requirement": "Report and task index match actual completion state; preserve user edits and inherited external checks",
+      "result": "passed",
+      "scope": "T055 remains implemented; no done claim",
+      "evidence": [
+        "docs/coding/reports/T055.md",
+        "docs/coding/tasks.json",
+        "artifacts/evidence/T055/real-channel-fix/handoff.json",
+        "artifacts/evidence/T055/handoff.json"
+      ]
+    },
+    {
+      "requirement": "Preserve Web/Android/iOS first-release scope and all_done gates T045/T066",
+      "result": "passed",
+      "scope": "Policy preserved, release not passed; inherited device/Apple/OAuth/provider/official-export checks remain",
+      "evidence": [
+        "docs/coding/tasks.json",
+        "docs/coding/reports/T055.md"
+      ]
+    }
+  ],
+  "goalAchieved": false,
+  "taskStatus": "implemented",
+  "contractReady": true,
+  "artifactMatches": 129,
+  "artifactTotal": 129,
+  "nativeObservations": [
+    {
+      "turn": 1,
+      "evidence": "config-recovery/native-probe.json",
+      "code": 2147483651
+    },
+    {
+      "turn": 2,
+      "evidence": "artifacts/evidence/T055/runs/2026-10-14T22-18-06.733Z/gateway-ui/gateway-smoke.json",
+      "code": 2147483651
+    },
+    {
+      "turn": 3,
+      "observedAt": "2026-10-14T22:44:39.564Z",
+      "mode": "version",
+      "code": 2147483651,
+      "nodeModeCode": 0,
+      "nodeModeOutput": "v24.21.0",
+      "source": "Current resumed turn native exec probe; both outputs inspected"
+    }
+  ],
+  "nativeBlockRepeatedAcrossThreeResumedGoalTurns": true,
+  "currentSupplierInput": {
+    "configPresent": true,
+    "officialPricesVerified": true,
+    "credentialEnvironmentName": "EVERYONECODE_HEJU_VERIFY_KEY",
+    "process": false,
+    "user": false,
+    "machine": false,
+    "matchingLiveNodeVerifierProcesses": 0,
+    "newResultsSinceFirstActualFailure": false
+  },
+  "blockingCondition": "Required pinned native desktop execution unavailable across all three resumed turns; repaired real-channel acceptance additionally needs local human credential input. No remaining required implementation can supply those inputs or execute the native runtime.",
+  "consecutiveBlockedObservations": 3,
+  "blockedAuditThresholdMet": true,
+  "proposedGoalStatus": "blocked",
+  "externalResult": "incomplete",
+  "releaseReady": false
+}

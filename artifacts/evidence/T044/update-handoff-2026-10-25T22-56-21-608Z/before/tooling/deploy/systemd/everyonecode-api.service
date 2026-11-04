@@ -1,0 +1,21 @@
+[Unit]
+Description=EveryoneCode platform API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=everyonecode
+WorkingDirectory=/opt/everyonecode/current
+ExecStart=/opt/node-v24.21.0/bin/node --env-file=/etc/everyonecode/platform.env apps/platform-api/dist/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

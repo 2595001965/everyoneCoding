@@ -127,3 +127,18 @@ env -u ELECTRON_RUN_AS_NODE ./node_modules/electron/dist/electron.exe \
 - **跨平台**：Electron 本身支持 Windows / macOS / Linux，但 `start.bat` 是 Windows 专用。macOS / Linux 直接 `npx electron .` 即可。
 - **会话删除**：界面目前只支持切换和新建会话，不支持删除。删会话需要直接删 `~/.pi/agent/sessions/` 下的 `.jsonl` 文件。
 - **权限范围**：权限控制 everyonecoding 的工具与「运行终端命令」入口，不是操作系统沙箱；放行的命令以运行工作台的用户身份执行，可访问该用户有权限的路径。
+
+## 赞助支持
+
+如果 everyonecoding 对你有帮助，欢迎请作者喝杯咖啡。你的支持会用于持续维护和迭代这个项目。
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/sponsor/alipay.jpg" width="220" alt="支付宝收款码"></td>
+    <td align="center"><img src="docs/sponsor/wechat.jpg" width="220" alt="微信收款码"></td>
+  </tr>
+  <tr>
+    <td align="center">支付宝</td>
+    <td align="center">微信支付</td>
+  </tr>
+</table>

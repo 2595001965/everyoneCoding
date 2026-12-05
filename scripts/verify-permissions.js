@@ -185,8 +185,35 @@ async function verifyAttachments(rpc, active) {
   assert.equal(message.content.find(({ type }) => type === "image").data, png);
 }
 
+async function verifyTreeBurst() {
+  const sessions = require("../electron/sessions");
+  const read = sessions.readWorkspaceTree;
+  let release;
+  const firstScan = new Promise(resolve => { release = resolve; });
+  let calls = 0, active = 0, peak = 0;
+  sessions.readWorkspaceTree = async (...args) => {
+    const id = ++calls;
+    peak = Math.max(peak, ++active);
+    try {
+      if (id === 1) await firstScan;
+      const data = await read(...args);
+      const name = `tree-burst-${id}`;
+      return { ...data, children: [{ type: "file", path: name, name, size: 0 }] };
+    } finally { active--; }
+  };
+  try {
+    await evaluate(`for (let n = 0; n < 20; n++) document.querySelector('#refreshTreeButton').click()`);
+    release();
+    await waitFor(`document.querySelector('#fileTree').textContent.includes('tree-burst-2')`, "变化发生在扫描期间时补扫");
+    assert.deepEqual([calls, peak], [2, 1], "20 次刷新应合并为互不重叠的两次扫描");
+  } finally { release(); sessions.readWorkspaceTree = read; }
+}
+
 async function verifyWorkbench() {
-  window = BrowserWindow.getAllWindows()[0];
+  // ready 早于异步的上次项目恢复与托盘初始化，不等于窗口已经创建。
+  const deadline = Date.now() + 15000;
+  while (!(window = BrowserWindow.getAllWindows()[0]) && Date.now() < deadline) await pause(30);
+  assert.ok(window, "工作台窗口应在启动后创建");
   if (window.webContents.isLoading()) await new Promise((resolve) => window.webContents.once("did-finish-load", resolve));
   const active = (mode) => `document.querySelector('#permissionMode').value === '${mode}' && !document.querySelector('#permissionMode').disabled`;
   const open = `document.querySelector('#permissionDialog').open`;
@@ -203,6 +230,7 @@ async function verifyWorkbench() {
   }`);
 
   await waitFor(active("ask"), "默认审批模式");
+  await verifyTreeBurst();
   const cacheRateIs = (value) => `document.querySelector('#cacheHitRate').textContent === ${JSON.stringify(value)}`;
   assert.equal(await evaluate(cacheRateIs("—")), true, "空会话不可显示为 0% 命中");
   for (const [message, rate] of [["缓存测试：未命中", "0.0%"], ["缓存测试：有命中", "40.0%"]]) {

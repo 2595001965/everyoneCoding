@@ -45,8 +45,14 @@ function EdgeBitmap({ edges, bounds, onSelect }: LayerProps) {
     const { left, top, right, bottom } = bounds;
     const width = right - left, height = bottom - top;
     const scale = Math.min(zoom * (window.devicePixelRatio || 1), 4096 / Math.max(width, height));
-    element.width = Math.ceil(width * scale);
-    element.height = Math.ceil(height * scale);
+    // 给 canvas.width/height 赋相同值也会重置整张位图。平移时复用后备缓冲，只清旧像素。
+    const bitmapWidth = Math.ceil(width * scale), bitmapHeight = Math.ceil(height * scale);
+    if (element.width === bitmapWidth && element.height === bitmapHeight) {
+      context.clearRect(0, 0, bitmapWidth, bitmapHeight);
+    } else {
+      if (element.width !== bitmapWidth) element.width = bitmapWidth;
+      if (element.height !== bitmapHeight) element.height = bitmapHeight;
+    }
     Object.assign(element.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
     const px = (x: number) => Math.round((x - left) * scale);
     const py = (y: number) => Math.round((y - top) * scale);

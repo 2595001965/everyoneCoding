@@ -48,7 +48,7 @@ async function readSourceFile(path: string, byteBudget: number, signal: AbortSig
   }
 }
 
-export async function readLocalProject(input: unknown, signal: AbortSignal) {
+export async function readLocalProject(input: unknown, signal: AbortSignal, observeDirectory?: (absolute: string) => void) {
   const requested = readAbsolutePath(input);
   try {
     if (!(await lstat(requested)).isDirectory()) throw new LocalProjectError(422, '请选择可读取的本机项目文件夹。');
@@ -62,6 +62,7 @@ export async function readLocalProject(input: unknown, signal: AbortSignal) {
     for (const { absolute, prefix } of directories) {
       signal.throwIfAborted();
       if (relative(absolute, await realpath(absolute))) continue;
+      observeDirectory?.(absolute); // 先订阅再枚举，扫描过程中发生的更改留给下一轮。
       for await (const entry of await opendir(absolute)) {
         signal.throwIfAborted();
         const child = join(absolute, entry.name);

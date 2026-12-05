@@ -126,6 +126,7 @@ async function bootstrap() {
   api.onElementReference(reference => {
     const input = $("promptInput");
     input.value += `${input.value ? "\n\n" : ""}${reference}\n`;
+    showPane("conversationPane");
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
@@ -140,9 +141,8 @@ async function bootstrap() {
   api.onThemeChanged(({ dark }) => applyTheme(dark ? "dark" : "light"));
   api.onVisualProjectNotice(({ text }) => toast(text, "info", 8000));
 
-  await startPi();
-  await refreshSessions();
-  await refreshWorkspaceTree();
+  // 成功路径由 afterReady 加载侧栏；离线时也要保留浏览能力。
+  if (!await startPi()) await Promise.all([refreshSessions(), refreshWorkspaceTree()]);
 }
 
 async function startPi(cwd) {
@@ -158,9 +158,14 @@ async function startPi(cwd) {
     if (!result.ok) {
       setConnection("error", result.error || "启动失败");
       toast(`pi 启动失败：${result.error}`, "error", 8000);
-      return;
+      return false;
     }
     await afterReady();
+    return true;
+  } catch (error) {
+    setConnection("error", error.message);
+    toast(`工作台连接失败：${error.message}`, "error", 8000);
+    return false;
   } finally {
     state.connecting = false;
     renderPermissions();
@@ -180,8 +185,7 @@ async function afterReady() {
   // 思考级别依赖当前模型，必须等模型列表就位后再拉
   await refreshThinkingLevels();
   renderToolTags();
-  await refreshSessions();
-  await refreshWorkspaceTree();
+  await Promise.all([refreshSessions(), refreshWorkspaceTree()]);
 }
 
 /* ───────── RPC 便捷封装 ───────── */
@@ -249,6 +253,7 @@ async function changePermission(event) {
 function handleStatus(payload) {
   state.status = payload.status;
   state.error = payload.error || null;
+  if (payload.status === "error" || payload.status === "stopped") state.streamingMessage?.flushPaint();
   if (payload.permissionMode) state.permissionMode = payload.permissionMode;
   if (payload.status !== "ready" && $("permissionDialog").open) {
     $("permissionDialog").close("deny");
@@ -311,7 +316,8 @@ function handleEvent(event) {
       if (message.role === "assistant") {
         const container = el("div", { class: "msg msg-assistant" });
         $("messageList").append(container);
-        state.streamingMessage = new StreamingMessage(container, message);
+        finishStreaming();
+        state.streamingMessage = new StreamingMessage(container, message, () => scrollToBottom());
         scrollToBottom();
       }
       break;
@@ -319,8 +325,7 @@ function handleEvent(event) {
 
     case "message_update": {
       if (!state.streamingMessage) break;
-      state.streamingMessage.applyDelta(event.assistantMessageEvent);
-      scrollToBottom();
+      if (!state.streamingMessage.applyDelta(event.assistantMessageEvent)) scrollToBottom();
       break;
     }
 
@@ -451,6 +456,7 @@ function finalizeAssistant(message) {
   if (streaming) {
     // 用权威的完整消息重渲一次，修正增量过程中可能的格式偏差
     const container = streaming.container;
+    streaming.cancelPaint();
     clear(container);
     const rendered = renderAssistantMessage(message, { streamBlocks: streaming.blocks });
     for (const child of [...rendered.childNodes]) container.append(child);
@@ -466,6 +472,7 @@ function finalizeAssistant(message) {
 }
 
 function finishStreaming() {
+  state.streamingMessage?.flushPaint();
   state.streamingMessage = null;
 }
 
@@ -702,6 +709,7 @@ async function refreshMessages() {
     clear(list);
     state.toolCards.clear();
     state.pendingUserBubbles.clear();
+    state.streamingMessage?.cancelPaint();
     state.streamingMessage = null;
 
     const messages = data.messages || [];
@@ -762,8 +770,9 @@ function renderWelcome() {
   return el(
     "div",
     { class: "welcome" },
+    el("div", { class: "welcome-label" }, "PI  /  编程工作台"),
     el("h1", { class: "welcome-title" }, "想让 Pi 从哪里开始？"),
-    el("div", { class: "welcome-sub" }, `工作目录 ${state.cwd || ""}`),
+    el("div", { class: "welcome-sub" }, "工作目录", el("code", null, state.cwd || "—")),
     el(
       "div",
       { class: "welcome-tips" },
@@ -805,17 +814,17 @@ function renderSessionList() {
   for (const session of state.sessions) {
     const active = session.path === state.activeSessionPath;
     const node = el(
-      "div",
-      { class: "list-item" + (active ? " active" : "") },
-      el("div", { class: "list-item-title" }, session.name || truncate(session.preview, 28) || "（空会话）"),
+      "button",
+      { type: "button", class: "list-item" + (active ? " active" : ""), "aria-current": active ? "true" : null },
+      el("span", { class: "list-item-title" }, session.name || truncate(session.preview, 28) || "（空会话）"),
       el(
-        "div",
+        "span",
         { class: "list-item-sub" },
         `${session.parentSession ? "分支副本 · " : ""}${formatTime(session.timestamp)} · ${session.messageCount} 条 · ${formatBytes(session.sizeBytes)}`,
       ),
     );
     if ($("sessionScope").value === "all") {
-      node.append(el("div", { class: "list-item-sub" }, session.cwd || session.group));
+      node.append(el("span", { class: "list-item-sub" }, session.cwd || session.group));
     }
     node.addEventListener("click", () => {
       if ($("sessionScope").value === "all" && session.cwd !== state.cwd &&
@@ -836,6 +845,7 @@ async function openSession(session) {
     state.activeSessionPath = session.path;
     renderSessionList();
     await Promise.all([refreshMessages(), refreshState(), refreshStats()]);
+    showPane("conversationPane");
     toast("已切换会话", "success", 2000);
   } catch (err) {
     toast(`切换会话失败：${err.message}`, "error");
@@ -844,15 +854,28 @@ async function openSession(session) {
 
 /* ───────── 文件树 ───────── */
 
-let treeRequest = 0;
+let treeScan = null;
+let treeDirty = false;
 let treeRoot = null;
 const collapsedTreePaths = new Set();
-async function refreshWorkspaceTree() {
-  const request = ++treeRequest;
+function refreshWorkspaceTree() {
+  if (treeScan) { treeDirty = true; return treeScan; }
+  treeScan = (async () => {
+    try {
+      do {
+        treeDirty = false;
+        await scanWorkspaceTree();
+      } while (treeDirty);
+    } finally { treeScan = null; }
+  })();
+  return treeScan;
+}
+
+async function scanWorkspaceTree() {
   const root = state.cwd;
   try {
     const data = await api.workspaceTree(root, { maxDepth: 3 });
-    if (request !== treeRequest || root !== state.cwd) return;
+    if (root !== state.cwd) return;
     if (treeRoot !== root) collapsedTreePaths.clear();
     treeRoot = root;
     const container = $("fileTree");
@@ -875,9 +898,12 @@ function renderTreeNodes(nodes) {
   for (const node of nodes) {
     const isDir = node.type === "dir";
     const touched = !isDir && state.touchedFiles.has(node.path);
+    const expandable = isDir && node.children?.length > 0;
     const row = el(
-      "div",
+      !isDir || expandable ? "button" : "span",
       {
+        type: !isDir || expandable ? "button" : null,
+        "aria-expanded": expandable ? String(!collapsedTreePaths.has(node.path)) : null,
         class: `tree-node ${isDir ? "dir" : "file"}${touched ? " touched" : ""}`,
         title: node.path,
       },
@@ -887,12 +913,13 @@ function renderTreeNodes(nodes) {
       row.addEventListener("click", () => insertFileReference(node.path));
     }
     const wrapper = el("div", null, row);
-    if (isDir && node.children && node.children.length > 0) {
+    if (expandable) {
       const children = el("div", { class: "tree-children" }, renderTreeNodes(node.children));
       children.hidden = collapsedTreePaths.has(node.path);
       wrapper.append(children);
       row.addEventListener("click", () => {
         children.hidden = !children.hidden;
+        row.setAttribute("aria-expanded", String(!children.hidden));
         if (children.hidden) collapsedTreePaths.add(node.path);
         else collapsedTreePaths.delete(node.path);
       });
@@ -904,6 +931,7 @@ function renderTreeNodes(nodes) {
 
 function insertFileReference(relativePath) {
   const input = $("promptInput");
+  showPane("conversationPane");
   const token = "@" + relativePath.replace(/\\/g, "/");
   input.value = input.value + (input.value && !input.value.endsWith(" ") ? " " : "") + token + " ";
   input.focus();
@@ -1512,6 +1540,7 @@ async function newSession() {
     state.pendingUserBubbles.clear();
     state.activeSessionPath = null;
     await Promise.all([refreshMessages(), refreshState(), refreshStats(), refreshSessions()]);
+    showPane("conversationPane");
     toast("已新建会话", "success", 2000);
   } catch (err) {
     toast(`新建失败：${err.message}`, "error");
@@ -1748,7 +1777,38 @@ function renderPiUpdate() {
     el("p", { class: "modal-message" }, "发现新稳定版时自动安装。更新完成后请重启工作台。"));
 }
 
+// 只切换窄屏视图，不重建面板，保留草稿、列表和原有事件绑定。
+function showPane(id) {
+  $("app").dataset.pane = id;
+  for (const button of $("paneNav").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-controls") === id));
+  }
+}
+
+function bindWorkbenchLayout() {
+  for (const button of $("paneNav").querySelectorAll("button")) {
+    button.addEventListener("click", () => showPane(button.getAttribute("aria-controls")));
+  }
+  const toggle = $("toolbarToggle");
+  const panel = $("toolbarPanel");
+  const close = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!panel.contains(event.target) && !toggle.contains(event.target) && !document.querySelector("dialog[open], #modalLayer:not([hidden])")) close();
+  });
+  panel.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+    close();
+    toggle.focus();
+  });
+  toggle.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+  matchMedia("(max-width: 1120px)").addEventListener("change", close);
+}
+
 function bindStaticEvents() {
+  bindWorkbenchLayout();
   $("piSettings").addEventListener("click", showPiSettings);
   api.onPiUpdateProgress(({ latest }) => {
     const status = $("piUpdateStatus");

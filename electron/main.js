@@ -12,7 +12,7 @@
  * 这样 pi 崩溃时界面仍然活着，可以原地重启。
  */
 
-const { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme, net } = require("electron");
+const { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme, net, Tray } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 
@@ -37,7 +37,38 @@ let mainWindow = null;
 /** @type {PiBridge | null} */
 let bridge = null;
 const projectRunner = require("./project-runner");
-app.on("before-quit", projectRunner.stopAll);
+let tray = null;
+let quitting = false;
+let hiddenChildren = [];
+
+function showWorkbench(maximize = false) {
+  if (quitting || !mainWindow || mainWindow.isDestroyed()) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  if (maximize && !mainWindow.isMaximized()) mainWindow.maximize();
+  for (const child of hiddenChildren) {
+    if (!child.isDestroyed()) child.showInactive();
+  }
+  hiddenChildren = [];
+  mainWindow.focus();
+}
+
+async function createTray() {
+  if (process.platform !== "win32") return;
+  try {
+    const icon = await app.getFileIcon(process.execPath, { size: "small" });
+    if (icon.isEmpty()) throw new Error("应用图标为空");
+    tray = new Tray(icon);
+    tray.setToolTip("everyoneCoding · 左键显示并最大化，右键退出");
+    tray.on("click", () => showWorkbench(true));
+    tray.on("right-click", () => app.quit());
+  } catch (error) {
+    // 没有可用托盘时保留正常关闭行为，不让窗口隐藏后无法找回。
+    tray?.destroy();
+    tray = null;
+    console.warn("未能创建系统托盘，关闭主窗口将退出。", error.message);
+  }
+}
 let currentCwd = null;
 let watchedRoot = null;
 let stopTreeWatch = null;
@@ -120,10 +151,10 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 920,
-    minWidth: 980,
-    minHeight: 620,
+    minWidth: 360,
+    minHeight: 480,
     show: true,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
+    backgroundColor: nativeTheme.shouldUseDarkColors ? "#201f2a" : "#fcfbff",
     title: "everyonecoding",
     autoHideMenuBar: true,
     webPreferences: {
@@ -152,7 +183,17 @@ function createWindow() {
     return { action: "deny" };
   });
 
+  mainWindow.on("close", (event) => {
+    if (quitting || !tray || tray.isDestroyed()) return;
+    event.preventDefault();
+    if (!mainWindow.isVisible()) return;
+    hiddenChildren = mainWindow.getChildWindows().filter(child => child.isVisible());
+    for (const child of hiddenChildren) child.hide();
+    mainWindow.hide();
+  });
+  mainWindow.on("session-end", () => { quitting = true; });
   mainWindow.on("closed", () => {
+    hiddenChildren = [];
     stopTreeWatch?.();
     watchedRoot = null;
     stopTreeWatch = null;
@@ -481,23 +522,8 @@ function registerIpc() {
     return sessions.readWorkspaceTree(target, options || {});
   });
 
-  ipcMain.handle("workspace:read-file", async (_event, relativePath) => {
-    const root = currentCwd || process.cwd();
-    const resolved = path.resolve(root, relativePath);
-    // 防止越出工作区
-    if (!resolved.startsWith(path.resolve(root))) {
-      return { ok: false, error: "路径超出工作区" };
-    }
-    try {
-      const stat = fs.statSync(resolved);
-      if (stat.size > 2 * 1024 * 1024) {
-        return { ok: false, error: "文件超过 2MB，不预览" };
-      }
-      return { ok: true, content: fs.readFileSync(resolved, "utf8"), size: stat.size };
-    } catch (err) {
-      return { ok: false, error: err.message };
-    }
-  });
+  ipcMain.handle("workspace:read-file", (_event, relativePath) =>
+    sessions.readWorkspaceFile(currentCwd || process.cwd(), relativePath));
 
   ipcMain.handle("dialog:pick-directory", async () => {
     const result = await dialog.showOpenDialog(mainWindow, {
@@ -529,40 +555,62 @@ function registerIpc() {
   }));
 }
 
-if (!app.requestSingleInstanceLock()) {
+const quitRequest = { quit: process.argv.includes("--quit-everyonecoding"), exe: process.execPath };
+if (!app.requestSingleInstanceLock(quitRequest) || quitRequest.quit) {
+  // 退出指令即使先取得锁也不创建窗口；已有实例通过 second-instance 收到指令。
   app.quit();
 } else {
-  app.on("second-instance", () => {
-    if (!mainWindow || mainWindow.isDestroyed()) return;
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.show();
-    mainWindow.focus();
+  app.on("second-instance", (_event, _argv, _cwd, request) => {
+    if (request?.quit) {
+      if (request.exe === process.execPath) app.quit();
+    } else {
+      showWorkbench();
+    }
   });
 
   app.whenReady().then(async () => {
     currentCwd = await loadLastProject();
+    await createTray();
+    if (quitting) return;
     registerIpc();
     createWindow();
 
     app.on("activate", () => {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+      if (quitting) return;
+      if (!mainWindow) createWindow();
+      else showWorkbench();
     });
   });
 }
 
-app.on("window-all-closed", async () => {
-  if (bridge) {
-    await bridge.stop().catch(() => {});
-    bridge = null;
-  }
+app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
+  else if (bridge) {
+    const active = bridge;
+    bridge = null;
+    active.stop().catch(() => {});
+  }
 });
 
-app.on("before-quit", async () => {
+app.on("before-quit", () => { quitting = true; });
+let stoppingBridge = false;
+app.on("will-quit", (event) => {
+  if (stoppingBridge) { event.preventDefault(); return; }
   if (bridge) {
-    await bridge.stop().catch(() => {});
+    // Electron 不等待异步监听器。先让 Pi 收尾，再继续退出。
+    event.preventDefault();
+    stoppingBridge = true;
+    const active = bridge;
     bridge = null;
+    active.stop().catch(() => {}).finally(() => {
+      stoppingBridge = false;
+      app.quit();
+    });
+    return;
   }
+  projectRunner.stopAll();
+  tray?.destroy();
+  tray = null;
 });
 
 // 主题变化时通知渲染进程（用于同步原生窗口底色）

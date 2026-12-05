@@ -20,13 +20,41 @@ function thinkingPanel(label, text, open) {
 
 /** 一条助手消息的流式状态。 */
 class StreamingMessage {
-  constructor(container, meta) {
+  constructor(container, meta, onPaint) {
     this.container = container;
     this.meta = meta;
+    this.onPaint = onPaint;
+    this.dirty = new Set();
+    this.frame = null;
     this.blocks = new Map(); // contentIndex -> { type, node, raw }
     this.thinkingStart = null;
     this.thinkingDurationMs = null;
     this.finished = false;
+  }
+
+  #queuePaint(block) {
+    this.dirty.add(block);
+    if (this.frame === null) this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      this.flushPaint();
+    });
+    return true; // 这一批增量的滚动也推迟到绘制后
+  }
+
+  cancelPaint() {
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
+    this.dirty.clear();
+  }
+
+  flushPaint() {
+    const changed = this.dirty.size > 0;
+    for (const block of this.dirty) {
+      if (block.type === "text") block.node.innerHTML = renderMarkdown(block.raw);
+      else block.body.textContent = block.raw;
+    }
+    this.cancelPaint();
+    if (changed) this.onPaint?.();
   }
 
   /** 处理一个 message_update 增量。 */
@@ -41,11 +69,12 @@ class StreamingMessage {
     if (type === "text_delta") {
       const block = this.#ensureBlock(index, "text");
       block.raw += event.delta || "";
-      block.node.innerHTML = renderMarkdown(block.raw);
-      return;
+      return this.#queuePaint(block);
     }
     if (type === "text_end") {
       const block = this.#ensureBlock(index, "text");
+      this.dirty.delete(block);
+      if (!this.dirty.size) this.cancelPaint();
       // content 字段是权威的完整内容，用它覆盖增量拼接的结果
       if (typeof event.content === "string") block.raw = event.content;
       block.node.innerHTML = renderMarkdown(block.raw);
@@ -59,11 +88,12 @@ class StreamingMessage {
     if (type === "thinking_delta") {
       const block = this.#ensureBlock(index, "thinking");
       block.raw += event.delta || "";
-      block.body.textContent = block.raw;
-      return;
+      return this.#queuePaint(block);
     }
     if (type === "thinking_end") {
       const block = this.#ensureBlock(index, "thinking");
+      this.dirty.delete(block);
+      if (!this.dirty.size) this.cancelPaint();
       if (typeof event.content === "string" && event.content.trim()) block.raw = event.content;
       block.body.textContent = block.raw;
       block.node.hidden = !block.raw.trim();
@@ -190,14 +220,16 @@ class ToolCard {
     const { name, target } = describeTool(this.toolName, this.args);
 
     this.targetNode = el("span", { class: "tool-target" }, target);
-    this.statsNode = el("div", { class: "tool-stats" });
+    this.statsNode = el("span", { class: "tool-stats" });
     this.bodyNode = el("div", { class: "tool-body" });
 
     this.headNode = el(
-      "div",
+      "button",
       {
+        type: "button",
         class: "tool-head",
-        onclick: () => this.node.classList.toggle("collapsed"),
+        "aria-expanded": "false",
+        onclick: () => this.headNode.setAttribute("aria-expanded", String(!this.node.classList.toggle("collapsed"))),
       },
       el("span", { class: "tool-dot" }),
       el("span", { class: "tool-name" }, name),

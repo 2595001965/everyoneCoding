@@ -1,4 +1,4 @@
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, rename, stat, utimes, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { startTestAtlas } from './support.js';
@@ -51,6 +51,23 @@ test('Weft 实时图谱跟随保存、保留历史并从错误恢复', async ({ 
     await expect(buildPicker).not.toHaveValue(firstBuild);
     await expect(buildPicker).not.toHaveValue(secondBuild);
     await expect(page.getByLabel('图中入口').getByRole('option', { name: 'renamed.js' })).toHaveCount(1);
+    await expect(page.getByText('second', { exact: true }).first()).toBeVisible();
+
+    const beforeReplace = await buildPicker.inputValue();
+    const replaced = join(workspace, 'renamed.js');
+    const stamp = new Date('2020-01-01T00:00:00Z');
+    await utimes(replaced, stamp, stamp);
+    const size = (await stat(replaced)).size;
+    const temporary = join(workspace, '.save-tmp');
+    await writeFile(temporary, 'function latest() { return 3; }\nlatest();\n');
+    await utimes(temporary, stamp, stamp);
+    expect((await stat(temporary)).size).toBe(size);
+    // 等一次轮询吸收前面的时间戳变动，再替换；不能靠 15 秒的兜底核验过关。
+    await page.waitForResponse(response => response.url() === endpoint && response.ok());
+    await rename(temporary, replaced);
+    await expect(page.getByText('latest', { exact: true }).first()).toBeVisible({ timeout: 8000 });
+    await expect(buildPicker).not.toHaveValue(beforeReplace);
+    await buildPicker.selectOption(beforeReplace);
     await expect(page.getByText('second', { exact: true }).first()).toBeVisible();
   } finally {
     await page.goto('about:blank');

@@ -119,35 +119,52 @@ function resolveNode() {
  */
 class JsonlSplitter {
   constructor(onRecord) {
-    this.buffer = Buffer.alloc(0);
     this.onRecord = onRecord;
+    this.buffer = null;
+    this.used = 0;
+    this.discard = false;
   }
 
   push(chunk) {
-    this.buffer = this.buffer.length === 0 ? chunk : Buffer.concat([this.buffer, chunk]);
-    let start = 0;
-    for (;;) {
-      const nl = this.buffer.indexOf(0x0a, start);
-      if (nl === -1) break;
-      let end = nl;
-      // 容忍 CRLF
-      if (end > start && this.buffer[end - 1] === 0x0d) end -= 1;
-      if (end > start) {
-        const text = this.buffer.toString("utf8", start, end);
-        this.onRecord(text);
+    const limit = 64 * 1024 * 1024;
+    for (let start = 0; start < chunk.length;) {
+      const nl = chunk.indexOf(0x0a, start);
+      const end = nl < 0 ? chunk.length : nl;
+      const size = this.used + end - start;
+      if (this.discard || size > limit) {
+        // 抛弃整条超限记录，不能把它的后半段当成下一条。
+        this.buffer = null;
+        this.used = 0;
+        this.discard = nl < 0;
+      } else if (nl >= 0 && !this.used) {
+        const to = end > start && chunk[end - 1] === 13 ? end - 1 : end;
+        if (to > start) this.onRecord(chunk.toString("utf8", start, to));
+      } else {
+        // 跨块时按倍数扩容，只扫描新字节；微小分片也不会积累大量 Buffer 引用。
+        if (size > (this.buffer?.length ?? 0)) {
+          const next = Buffer.allocUnsafe(Math.max(size, Math.min(limit, (this.buffer?.length ?? 512) * 2)));
+          if (this.used) this.buffer.copy(next, 0, 0, this.used);
+          this.buffer = next;
+        }
+        chunk.copy(this.buffer, this.used, start, end);
+        this.used = size;
+        if (nl >= 0) {
+          const to = this.buffer[size - 1] === 13 ? size - 1 : size;
+          const text = this.buffer.toString("utf8", 0, to);
+          this.buffer = null;
+          this.used = 0;
+          if (text) this.onRecord(text);
+        }
       }
-      start = nl + 1;
-    }
-    if (start > 0) this.buffer = this.buffer.subarray(start);
-    // 防御：单条记录异常巨大（>64MB）时丢弃，避免内存失控
-    if (this.buffer.length > 64 * 1024 * 1024) {
-      this.buffer = Buffer.alloc(0);
+      start = end + 1;
     }
   }
 
   flush() {
-    const rest = this.buffer.toString("utf8").trim();
-    this.buffer = Buffer.alloc(0);
+    const rest = this.used ? this.buffer.toString("utf8", 0, this.used).trim() : "";
+    this.buffer = null;
+    this.used = 0;
+    this.discard = false;
     if (rest) this.onRecord(rest);
   }
 }
@@ -171,15 +188,15 @@ class PiBridge {
     this.child = null;
     this.pending = new Map();
     this.nextId = 1;
-    this.splitter = new JsonlSplitter((line) => this.#handleLine(line));
-    this.readyPromise = null;
+    this.closed = null;
+    this.stopping = null;
     this.status = "stopped";
     this.lastError = null;
     this.stderrTail = [];
   }
 
   get running() {
-    return this.child !== null && this.child.exitCode === null && !this.child.killed;
+    return this.child !== null && this.child.exitCode === null && this.child.signalCode === null && !this.child.killed;
   }
 
   #setStatus(status, extra) {
@@ -191,8 +208,16 @@ class PiBridge {
    * 启动 pi 子进程并等它真正可用。
    * 用 get_state 探活：命令能成功返回才说明 RPC 通道已经就绪。
    */
-  async start() {
-    if (this.running) return;
+  start() {
+    if (this.stopping) return this.stopping.then(() => this.start());
+    if (this.starting) return this.starting;
+    if (this.running) return Promise.resolve();
+    this.starting = this.#start().finally(() => { this.starting = null; });
+    return this.starting;
+  }
+
+  async #start() {
+    if (this.child) await this.closed;
     this.lastError = null;
     const launcher = resolvePiLauncher();
     const args = ["--mode", "rpc"];
@@ -232,10 +257,12 @@ class PiBridge {
     }
 
     this.child = child;
+    this.closed = new Promise(resolve => child.once("close", resolve));
     this.#setStatus("starting", { launcher: launcher.source });
 
-    child.stdout.on("data", (chunk) => this.splitter.push(chunk));
-    child.stdout.on("end", () => this.splitter.flush());
+    const splitter = new JsonlSplitter(line => this.#handleLine(line));
+    child.stdout.on("data", chunk => splitter.push(chunk));
+    child.stdout.on("end", () => splitter.flush());
     child.stderr.on("data", (chunk) => {
       const text = chunk.toString("utf8");
       this.stderrTail.push(text);
@@ -243,13 +270,16 @@ class PiBridge {
       this.onStderr(text);
     });
 
-    child.on("error", (err) => {
+    const fail = (err) => {
       this.lastError = `pi 进程错误：${err.message}`;
       this.#rejectAll(this.lastError);
       this.#setStatus("error");
-    });
+    };
+    child.on("error", fail);
+    child.stdin.on("error", fail);
 
-    child.on("exit", (code, signal) => {
+    // close 在 stdio 收尾之后触发，且 spawn 失败没有 exit 时也一定会触发。
+    child.once("close", (code, signal) => {
       const wasRunning = this.status === "ready" || this.status === "starting";
       this.child = null;
       const reason = signal ? `信号 ${signal}` : `退出码 ${code}`;
@@ -279,32 +309,45 @@ class PiBridge {
   }
 
   /** 优雅关闭：先关 stdin 让 pi 自行收尾，超时后再强杀。 */
-  async stop(graceMs = 4000) {
+  stop(graceMs = 4000) {
+    if (this.stopping) return this.stopping;
     const child = this.child;
-    if (!child) return;
-    const exited = new Promise((resolve) => child.once("exit", resolve));
-    try {
-      child.stdin.end();
-    } catch {
-      /* 管道已断 */
-    }
-    const timer = setTimeout(() => {
-      if (child.exitCode === null) {
-        try {
-          child.kill("SIGTERM");
-        } catch {
-          /* 忽略 */
+    if (!child) return Promise.resolve();
+    const closed = this.closed;
+    this.stopping = (async () => {
+      try { child.stdin.end(); } catch { /* 管道已断 */ }
+      const signal = name => {
+        if (child.pid && child.exitCode === null && child.signalCode === null) {
+          try { child.kill(name); } catch { /* 最终期限会报告未退出 */ }
         }
+      };
+      const term = setTimeout(() => signal("SIGTERM"), graceMs);
+      const kill = setTimeout(() => {
+        signal("SIGKILL");
+        // 后代进程可能仍持有继承的管道，不能让退出工作台无限等 EOF。
+        child.stdout.destroy();
+        child.stderr.destroy();
+      }, graceMs + 1000);
+      let deadline;
+      try {
+        await Promise.race([closed, new Promise((_, reject) => {
+          deadline = setTimeout(() => reject(new Error("等待 Pi 进程退出超时")), graceMs + 2500);
+        })]);
+      } finally {
+        clearTimeout(term);
+        clearTimeout(kill);
+        clearTimeout(deadline);
+        this.stopping = null;
       }
-    }, graceMs);
-    await exited;
-    clearTimeout(timer);
+    })();
+    return this.stopping;
   }
 
   /** 写入一条命令（不等待响应）。 */
   send(record) {
     if (!this.running) throw new Error("pi 未运行");
     const line = JSON.stringify(record) + "\n";
+    if (!this.child.stdin.writable || this.stopping) throw new Error("pi 输入管道已关闭");
     this.child.stdin.write(line);
   }
 
@@ -347,6 +390,10 @@ class PiBridge {
       return;
     }
 
+    if (!record || typeof record !== "object" || typeof record.type !== "string") {
+      this.onStderr(`[非协议输出] ${line}\n`);
+      return;
+    }
     if (record.type === "response") {
       const entry = record.id ? this.pending.get(record.id) : null;
       if (!entry) return;

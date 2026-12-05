@@ -12,6 +12,7 @@
 
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
+const { StringDecoder } = require("node:string_decoder");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -52,54 +53,41 @@ async function readSessionSummary(filePath) {
     handle = await fsp.open(filePath, "r");
     const stat = await handle.stat();
 
-    // 逐行读取，读够 200 行就停 —— 会话文件可能有几十 MB，全量解析没必要。
-    // 注意：不能在 for-await 里直接 break 后 destroy，那样会让迭代提前收尾丢数据。
-    // 这里用同步 split 读取文件头部若干字节，逻辑简单且不会丢行。
-    const MAX_BYTES = 2 * 1024 * 1024;
-    const fd = fs.openSync(filePath, "r");
-    const headBuf = Buffer.alloc(Math.min(MAX_BYTES, stat.size));
-    fs.readSync(fd, headBuf, 0, headBuf.length, 0);
-    fs.closeSync(fd);
-
-    const raw = headBuf.toString("utf8");
-    const lines = [];
-    let cursor = 0;
-    while (lines.length < 200 && cursor < raw.length) {
-      const nl = raw.indexOf("\n", cursor);
-      if (nl === -1) {
-        // 末行可能不完整（文件被截断读），只有当它确实是最后一行时才采纳
-        if (raw.length === stat.size) {
-          const rest = raw.slice(cursor).trim();
-          if (rest) lines.push(rest);
-        }
-        break;
-      }
-      const line = raw.slice(cursor, nl).trim();
-      if (line) lines.push(line);
-      cursor = nl + 1;
-    }
-
-    let header = null;
-    const entries = [];
-    for (const line of lines) {
+    const limit = Math.min(stat.size, 2 * 1024 * 1024);
+    const buffer = Buffer.allocUnsafe(Math.min(limit, 32 * 1024));
+    const decoder = new StringDecoder("utf8");
+    let header, nameEntry, firstTimestamp, preview;
+    let lines = 0, entries = 0, messageCount = 0, offset = 0, tail = "";
+    function consume(raw) {
+      const line = raw.trim();
+      if (!line) return;
+      lines++;
       let record;
-      try {
-        record = JSON.parse(line);
-      } catch {
-        continue;
+      try { record = JSON.parse(line); } catch { return; }
+      if (!record || typeof record !== "object") return;
+      if (record.type === "session") { header ??= record; return; }
+      if (entries++ === 0) firstTimestamp = record.timestamp;
+      if (record.type === "session_name") nameEntry = record;
+      if (record.type === "message") {
+        messageCount++;
+        if (preview === undefined && record.message?.role === "user") {
+          preview = messagePreview(record.message).slice(0, 160);
+        }
       }
-      if (record.type === "session") {
-        if (!header) header = record;
-        continue;
-      }
-      entries.push(record);
     }
-
-    const firstUser = entries.find(
-      (e) => e.type === "message" && e.message && e.message.role === "user",
-    );
-    const nameEntry = [...entries].reverse().find((e) => e.type === "session_name");
-    const messageEntries = entries.filter((e) => e.type === "message");
+    while (offset < limit && lines < 200) {
+      const { bytesRead } = await handle.read(buffer, 0, Math.min(buffer.length, limit - offset), offset);
+      if (!bytesRead) break;
+      offset += bytesRead;
+      const parts = decoder.write(buffer.subarray(0, bytesRead)).split("\n");
+      for (let i = 0; i < parts.length - 1 && lines < 200; i++) {
+        consume(tail + parts[i]);
+        tail = "";
+      }
+      if (lines < 200) tail += parts.at(-1);
+    }
+    // 按实际字节偏移识别完整末行，而非比较 UTF-16 字符长度与文件大小。
+    if (lines < 200 && offset === stat.size) consume(tail + decoder.end());
 
     return {
       path: filePath,
@@ -111,12 +99,11 @@ async function readSessionSummary(filePath) {
       cwd: (header && header.cwd) || null,
       timestamp:
         (header && header.timestamp) ||
-        (entries[0] && entries[0].timestamp) ||
-        stat.mtime.toISOString(),
+        firstTimestamp || stat.mtime.toISOString(),
       mtimeMs: stat.mtimeMs,
       sizeBytes: stat.size,
-      messageCount: messageEntries.length,
-      preview: firstUser ? messagePreview(firstUser.message).slice(0, 160) : "",
+      messageCount,
+      preview: preview ?? "",
     };
   } catch (err) {
     return {
@@ -220,6 +207,7 @@ async function readWorkspaceTree(root, options = {}) {
   const maxEntries = options.maxEntries ?? 4000;
   let count = 0;
   let truncated = false;
+  const files = [];
 
   async function walk(dir, depth, relBase) {
     if (depth > maxDepth) return [];
@@ -248,13 +236,9 @@ async function readWorkspaceTree(root, options = {}) {
       } else if (dirent.isFile()) {
         if (IGNORED_FILES.has(name)) continue;
         count += 1;
-        let size = 0;
-        try {
-          size = (await fsp.stat(path.join(dir, name))).size;
-        } catch {
-          /* 读不到大小不影响展示 */
-        }
-        nodes.push({ name, path: path.join(relBase, name), type: "file", size });
+        const node = { name, path: path.join(relBase, name), type: "file", size: 0 };
+        files.push(node);
+        nodes.push(node);
       }
     }
     // 目录在前，各自按名字排序
@@ -266,7 +250,54 @@ async function readWorkspaceTree(root, options = {}) {
   }
 
   const children = await walk(root, 1, "");
+  // 保留原遍历、排序和截断顺序，仅并发读取已入选文件的元数据。
+  let next = 0;
+  async function fillSizes() {
+    while (next < files.length) {
+      const file = files[next++];
+      try { file.size = (await fsp.stat(path.join(root, file.path))).size; }
+      catch { /* 枚举后文件移走或无法访问，仍按原约定返回 size: 0。 */ }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(8, files.length) }, fillSizes));
   return { root, children, truncated, count };
+}
+
+// 预览只读一次打开的普通文件，限制实际读取量，避免 stat 后文件增长导致越读。
+async function readWorkspaceFile(root, relativePath) {
+  let handle;
+  try {
+    const base = await fsp.realpath(root);
+    const candidate = path.resolve(base, relativePath);
+    const outside = file => {
+      const rel = path.relative(base, file);
+      return rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel);
+    };
+    if (outside(candidate)) return { ok: false, error: "路径超出工作区" };
+    const file = await fsp.realpath(candidate);
+    if (outside(file)) return { ok: false, error: "路径超出工作区" };
+    const before = await fsp.stat(file);
+    if (!before.isFile()) return { ok: false, error: "只能预览普通文件" };
+    const { O_RDONLY, O_NONBLOCK, O_NOFOLLOW } = fs.constants;
+    handle = await fsp.open(file, O_RDONLY | (O_NONBLOCK || 0) | (O_NOFOLLOW || 0));
+    const stat = await handle.stat();
+    if (!stat.isFile() || stat.dev !== before.dev || stat.ino !== before.ino || outside(await fsp.realpath(file))) {
+      return { ok: false, error: "文件已变化，请重新预览" };
+    }
+    if (stat.size > 2 * 1024 * 1024) return { ok: false, error: "文件超过 2MB，不预览" };
+    const buffer = Buffer.allocUnsafe(stat.size);
+    let offset = 0;
+    while (offset < buffer.length) {
+      const { bytesRead } = await handle.read(buffer, offset, buffer.length - offset, offset);
+      if (!bytesRead) break;
+      offset += bytesRead;
+    }
+    return { ok: true, content: buffer.toString("utf8", 0, offset), size: offset };
+  } catch (error) {
+    return { ok: false, error: error.message };
+  } finally {
+    if (handle) await handle.close().catch(() => {});
+  }
 }
 
 // 只关心树结构变化；写文件内容不会触发整棵树重读。
@@ -301,6 +332,7 @@ module.exports = {
   listSessions,
   listSessionGroups,
   readWorkspaceTree,
+  readWorkspaceFile,
   encodeCwdForSessionDir,
   sessionsRoot,
   agentDir,

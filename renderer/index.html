@@ -7,7 +7,15 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="app">
+<div id="app" data-pane="conversationPane">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 2h10v12H3z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></symbol>
+    <symbol id="i-metrics" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="m9 15 7-7a2 2 0 0 0-3-3l-8 8a5 5 0 0 0 7 7l8-8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  </svg>
 
   <header class="topbar">
     <div class="brand">
@@ -15,33 +23,33 @@
       <span class="brand-name">everyonecoding</span>
     </div>
     <button id="cwdButton" class="chip chip-path" title="点击切换 pi 的工作目录">
-      <span class="chip-label">目录</span>
+      <svg class="ui-icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="chip-label">目录</span>
       <span id="cwdText" class="chip-value">—</span>
     </button>
-    <div class="topbar-spacer"></div>
-    <label class="chip">
-      <span class="chip-label">模型</span>
-      <select id="modelSelect" class="chip-select"></select>
-    </label>
-    <label class="chip">
-      <span class="chip-label">思考</span>
-      <select id="thinkingSelect" class="chip-select"></select>
-    </label>
-    <div class="project-tools" role="group" aria-label="项目工具">
-    <button id="gitOpen" class="chip" aria-haspopup="dialog">Git</button>
-    <button id="atlasButton" class="chip" title="查看项目源码结构，保存后自动更新" aria-haspopup="dialog">源码图谱</button>
-    <button id="projectStart" class="chip" disabled title="运行当前目录的 npm dev 或 start 脚本">启动项目</button>
-    <button id="projectStop" class="chip" disabled title="仅停止由工作台启动的当前项目进程树">停止项目</button>
-    <button id="frontendPreviewButton" class="chip" title="预览本地 HTML 或本机开发服务" aria-haspopup="dialog">前端可视化</button>
+    <button id="toolbarToggle" class="chip toolbar-toggle" type="button" aria-controls="toolbarPanel" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-sliders"/></svg>工具</button>
+    <div id="toolbarPanel" class="toolbar-panel">
+      <div class="model-tools" role="group" aria-label="模型配置">
+        <label class="chip"><span class="chip-label">模型</span><select id="modelSelect" class="chip-select"></select></label>
+        <label class="chip"><span class="chip-label">思考</span><select id="thinkingSelect" class="chip-select"></select></label>
+      </div>
+      <div class="project-tools" role="group" aria-label="项目工具">
+        <button id="gitOpen" class="chip" aria-haspopup="dialog">Git</button>
+        <button id="atlasButton" class="chip" title="查看项目源码结构，保存后自动更新" aria-haspopup="dialog">源码图谱</button>
+        <button id="projectStart" class="chip" disabled title="运行当前目录的 npm dev 或 start 脚本">启动项目</button>
+        <button id="projectStop" class="chip" disabled title="仅停止由工作台启动的当前项目进程树">停止项目</button>
+        <button id="frontendPreviewButton" class="chip" title="预览本地 HTML 或本机开发服务" aria-haspopup="dialog">前端可视化</button>
+      </div>
+      <div class="view-tools" role="group" aria-label="视图与设置">
+        <button id="treeButton" class="chip" title="查看会话分叉树">分叉树</button>
+        <button id="piSettings" class="chip" aria-haspopup="dialog">Pi 设置</button>
+        <button id="themeButton" class="chip" title="切换明暗主题">主题</button>
+      </div>
     </div>
-    <button id="treeButton" class="chip" title="查看会话分叉树">分叉树</button>
-    <button id="piSettings" class="chip" aria-haspopup="dialog">Pi 设置</button>
-    <button id="themeButton" class="chip" title="切换明暗主题">主题</button>
   </header>
 
   <div class="layout">
 
-    <aside class="sidebar-left" id="leftPane">
+    <aside class="sidebar-left" id="leftPane" aria-label="会话与工作区文件">
       <section class="pane-block pane-grow">
         <div class="pane-head">
           <span class="pane-title">会话</span>
@@ -87,11 +95,11 @@
           </button>
         </div>
         <div class="composer-box">
-          <textarea id="promptInput" rows="1" placeholder="让 pi 做点什么…  输入 / 唤出命令，@ 引用文件"></textarea>
+          <textarea id="promptInput" aria-label="对话输入" rows="1" placeholder="描述任务，或用 / 选命令、@ 引用文件…"></textarea>
           <div class="composer-actions">
             <label class="icon-button file-button" title="添加附件（支持任意文件格式）">
-              附件
-              <input id="attachmentInput" type="file" aria-label="添加附件" multiple hidden>
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-attach"/></svg>附件
+              <input id="attachmentInput" type="file" aria-label="添加附件" multiple>
             </label>
             <button id="availableCommandsButton" type="button" class="icon-button" aria-expanded="false" aria-controls="availableCommands" disabled>可用命令 <span class="command-chevron" aria-hidden="true"></span></button>
             <div id="attachmentList" class="attachments"></div>
@@ -104,12 +112,12 @@
               </select>
             </label>
             <label class="stream-mode" title="运行中发送消息时的行为">
-              <select id="streamingBehavior">
+              <select id="streamingBehavior" aria-label="运行中发送行为">
                 <option value="steer">运行中 → 转向</option>
                 <option value="followUp">运行中 → 排到完成后</option>
               </select>
             </label>
-            <button id="sendButton" class="primary-button">发送</button>
+            <button id="sendButton" class="primary-button"><svg class="ui-icon" aria-hidden="true"><use href="#i-send"/></svg>发送</button>
             <button id="abortButton" class="danger-button" hidden>中止</button>
           </div>
         </div>
@@ -118,7 +126,7 @@
       <div id="widgetBelow" class="widget" hidden></div>
     </main>
 
-    <aside class="sidebar-right" id="rightPane">
+    <aside class="sidebar-right" id="rightPane" aria-label="会话概览">
       <section class="pane-block">
         <div class="pane-head"><span class="pane-title">上下文占用</span></div>
         <div class="metric-card">
@@ -182,6 +190,12 @@
       </section>
     </aside>
   </div>
+
+  <nav id="paneNav" class="pane-nav" aria-label="工作台视图">
+    <button type="button" aria-controls="leftPane" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-folder"/></svg>工作区</button>
+    <button type="button" aria-controls="conversationPane" aria-pressed="true"><svg class="ui-icon" aria-hidden="true"><use href="#i-chat"/></svg>对话</button>
+    <button type="button" aria-controls="rightPane" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-metrics"/></svg>概览</button>
+  </nav>
 
   <footer class="statusbar">
     <span class="status-item">

@@ -7,6 +7,7 @@ import { isRunResult, projectImportByteLimit, snapshotRoutes, TRACE_ID_PATTERN, 
 import type { ProjectBuildSummary } from '@atlas/contracts';
 import { buildFolderIndex, FolderIndexError } from '@atlas/indexer';
 import { LocalProjectError, readLocalProject } from './local-project.js';
+import { liveRefresh } from './live-refresh.js';
 import { overlayRun } from './overlay.js';
 import { readProjectImport } from './projects.js';
 import { AtlasStore, ConflictError } from './store.js';
@@ -122,9 +123,9 @@ export function createApiApp({ dbPath, localProjectOrigin, liveProject }: ApiOpt
 
   if (liveProject) {
     let last: { fingerprint: string; summary: ProjectBuildSummary } | undefined;
-    let pending: Promise<ProjectBuildSummary> | undefined;
-    async function scan(project: NonNullable<ApiOptions['liveProject']>) {
-      const { files } = await readLocalProject({ path: project.path }, AbortSignal.timeout(30_000));
+    const project = liveProject;
+    const refresh = liveRefresh(async observe => {
+      const { files } = await readLocalProject({ path: project.path }, AbortSignal.timeout(30_000), observe);
       files.sort((left, right) => left.path < right.path ? -1 : Number(left.path > right.path));
       const fingerprint = createHash('sha256');
       for (const file of files) fingerprint.update(JSON.stringify([file.path, file.text]));
@@ -133,14 +134,14 @@ export function createApiApp({ dbPath, localProjectOrigin, liveProject }: ApiOpt
       const { summary } = indexProject({ name: project.name, files });
       last = { fingerprint: digest, summary };
       return summary;
-    }
+    });
+    app.addHook('onClose', async () => refresh.close());
 
     app.post('/api/projects/live', async (request, reply) => {
       if (!isLocalProjectRequest(request, localProjectOrigin?.())) {
         return reply.code(403).send({ code: 'local_origin_required', message: '请从工作台打开源码图谱。' });
       }
-      pending ??= scan(liveProject).finally(() => { pending = undefined; });
-      return reply.header('cache-control', 'no-store').send(await pending);
+      return reply.header('cache-control', 'no-store').send(await refresh.get());
     });
   }
 

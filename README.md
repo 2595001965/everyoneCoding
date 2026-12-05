@@ -11,7 +11,7 @@ everyonecoding 是基于开源项目 [Pi](https://github.com/earendil-works/pi) 
 
 ## Windows 便携版
 
-v0.1.1 提供单文件 EXE；v0.1.2 改为 Windows x64 ZIP 目录版。完整解压一次，双击目录中的 `everyoneCoding.exe`，不要单独移动 EXE。后续启动不再临时解压运行时。此版本内置 Node.js 24、Pi CLI 1.7.0 和源码图谱，不需要全局安装 Pi、Node 或 npm。首次使用模型仍需自行登录或配置 API Key；没有随包分发账号、会话或凭据。内置 Pi 随桌面版本更新。
+[下载 Windows x64 正式版](https://github.com/2595001965/everyoneCoding/releases/latest)。任选一种：单文件 EXE 首次启动会解压到当前用户的缓存，后续启动复用缓存；ZIP 版请完整解压后双击目录中的 `everyoneCoding.exe`，不要单独移动该文件。此版本内置 Node.js 24、Pi CLI 1.7.0 和源码图谱，不需要全局安装 Pi、Node 或 npm。首次使用模型仍需自行登录或配置 API Key；没有随包分发账号、会话或凭据。内置 Pi 随桌面版本更新。
 
 建议使用 [magpie](https://usemagpie.ai/docs/start) 配置 provider。
 
@@ -19,7 +19,9 @@ v0.1.1 提供单文件 EXE；v0.1.2 改为 Windows x64 ZIP 目录版。完整解
 
 ## 怎么启动
 
-双击 `start.bat`。首次运行会自动装依赖，之后秒开。
+双击 `start.bat`。首次运行会自动装依赖。
+
+Windows 下，点主窗口的 **×** 或按 **Alt+F4** 会隐藏到系统托盘，当前会话和后台任务继续运行。**左键单击 everyoneCoding 托盘图标**会显示并最大化原窗口，**右键单击图标**会直接退出软件。普通最小化按钮仍收起到任务栏。图标若未显示，可展开任务栏通知区域的隐藏图标。
 
 想手动启动：
 

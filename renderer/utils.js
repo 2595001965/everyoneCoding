@@ -126,7 +126,7 @@ function renderMarkdown(source) {
     const line = lines[index];
 
     // 围栏代码块
-    const fence = line.match(/^```(\w*)\s*$/);
+    const fence = line.match(/^```(.*)$/);
     if (fence) {
       const body = [];
       index += 1;

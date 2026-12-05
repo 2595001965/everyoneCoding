@@ -409,6 +409,9 @@ button, select, input, textarea { font: inherit; color: inherit; }
 }
 
 .msg-assistant { align-items: flex-start; }
+.msg-user .bubble.msg-body { width: fit-content; white-space: normal; }
+.msg-body, .msg-body *, .thinking-body, .tool-output { user-select: text; }
+.msg-copy { cursor: pointer; user-select: none; color: var(--text-faint); font-size: 12px; }
 
 .msg-role {
   font-size: 11px;
@@ -477,7 +480,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 }
 
 .thinking-body { margin-top: 4px; }
-.thinking.collapsed .thinking-body { display: none; }
+.thinking[open] .when-closed, .thinking:not([open]) .when-open { display: none; }
 
 .msg-meta {
   display: flex;

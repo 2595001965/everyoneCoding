@@ -8,6 +8,16 @@
 const { el, clear, renderMarkdown, blocksToText, toolTarget, formatDuration } =
   window.UiUtils;
 
+function thinkingPanel(label, text, open) {
+  const body = el("div", { class: "thinking-body" }, text);
+  const headLabel = el("span", null, label);
+  const head = el("summary", { class: "thinking-head" }, headLabel,
+    el("span", { class: "when-closed" }, "点击展开"),
+    el("span", { class: "when-open" }, "点击折叠"));
+  const node = el("details", { class: "thinking", open }, head, body);
+  return { node, body, headLabel };
+}
+
 /** 一条助手消息的流式状态。 */
 class StreamingMessage {
   constructor(container, meta) {
@@ -54,8 +64,9 @@ class StreamingMessage {
     }
     if (type === "thinking_end") {
       const block = this.#ensureBlock(index, "thinking");
-      if (typeof event.content === "string") block.raw = event.content;
+      if (typeof event.content === "string" && event.content.trim()) block.raw = event.content;
       block.body.textContent = block.raw;
+      block.node.hidden = !block.raw.trim();
       if (this.thinkingStart) {
         this.thinkingDurationMs = Date.now() - this.thinkingStart;
         block.headLabel.textContent = `思考 · ${formatDuration(this.thinkingDurationMs)}`;
@@ -74,20 +85,8 @@ class StreamingMessage {
       this.container.append(node);
       block = { type, node, raw: "" };
     } else {
-      const body = el("div", { class: "thinking-body" });
-      const headLabel = el("span", null, "思考中…");
-      const head = el(
-        "div",
-        {
-          class: "thinking-head",
-          onclick: () => wrapper.classList.toggle("collapsed"),
-        },
-        headLabel,
-        el("span", null, "点击折叠"),
-      );
-      const wrapper = el("div", { class: "thinking" }, head, body);
-      this.container.append(wrapper);
-      block = { type, node: wrapper, body, headLabel, raw: "" };
+      block = { type, ...thinkingPanel("思考中…", "等待思考内容…", true), raw: "" };
+      this.container.append(block.node);
     }
     this.blocks.set(index, block);
     return block;
@@ -102,30 +101,18 @@ function renderAssistantMessage(message, options = {}) {
   const container = el("div", { class: "msg msg-assistant" });
   const content = Array.isArray(message.content) ? message.content : [];
 
-  for (const block of content) {
+  for (const [index, block] of content.entries()) {
     if (!block) continue;
     if (block.type === "text") {
       const body = el("div", { class: "msg-body" });
       body.innerHTML = renderMarkdown(block.text || "");
       container.append(body);
     } else if (block.type === "thinking") {
-      if (block.redacted && !block.thinking) continue;
-      const body = el("div", { class: "thinking-body" }, block.thinking || "");
-      const wrapper = el(
-        "div",
-        { class: "thinking collapsed" },
-        el(
-          "div",
-          {
-            class: "thinking-head",
-            onclick: () => wrapper.classList.toggle("collapsed"),
-          },
-          el("span", null, "思考"),
-          el("span", null, "点击展开"),
-        ),
-        body,
-      );
-      container.append(wrapper);
+      if (block.redacted) continue;
+      const streamed = options.streamBlocks?.get(index);
+      const text = typeof block.thinking === "string" && block.thinking.trim()
+        ? block.thinking : streamed?.type === "thinking" ? streamed.raw : "";
+      if (text.trim()) container.append(thinkingPanel("思考", text, false).node);
     }
     // toolCall 块由工具卡片单独渲染
   }
@@ -137,14 +124,28 @@ function renderAssistantMessage(message, options = {}) {
   const meta = renderUsageMeta(message);
   if (meta) container.append(meta);
 
+  const raw = blocksToText(content);
+  if (raw) container.append(copyButton(raw));
   return container;
+}
+
+function copyButton(raw) {
+  return el("button", { type: "button", class: "msg-copy", title: "复制消息原文", onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(raw);
+      window.UiUtils.toast("消息已复制", "info", 1400);
+    } catch {
+      window.UiUtils.toast("未能写入剪贴板，请选中正文后按 Ctrl+C", "error");
+    }
+  } }, "复制消息");
 }
 
 /** 渲染用户消息。 */
 function renderUserMessage(message) {
   const text = blocksToText(message.content);
-  const bubble = el("div", { class: "bubble" }, text || "（空消息）");
-  return el("div", { class: "msg msg-user" }, bubble);
+  const bubble = el("div", { class: "bubble msg-body" });
+  bubble.innerHTML = renderMarkdown(text || "（空消息）");
+  return el("div", { class: "msg msg-user" }, bubble, text && copyButton(text));
 }
 
 /** 渲染系统消息（只在需要时显示，比如提示词变更）。 */
@@ -204,7 +205,7 @@ class ToolCard {
       this.statsNode,
     );
 
-    this.node = el("div", { class: "tool-card running" }, this.headNode, this.bodyNode);
+    this.node = el("div", { class: "tool-card running collapsed" }, this.headNode, this.bodyNode);
     this.#setStats([{ text: "运行中" }]);
     this.#renderArgs();
   }
@@ -302,11 +303,6 @@ class ToolCard {
     if (isError) items.push({ text: "失败", className: "stat-del" });
     if (items.length === 0) items.push({ text: "完成" });
     this.#setStats(items);
-
-    // 成功且内容不长的卡片默认折叠，保持对话流清爽
-    if (!isError && !diff && this.outputText.length < 400 && this.outputText.split("\n").length < 8) {
-      this.node.classList.add("collapsed");
-    }
   }
 }
 

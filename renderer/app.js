@@ -140,7 +140,7 @@ async function bootstrap() {
   api.onThemeChanged(({ dark }) => applyTheme(dark ? "dark" : "light"));
   api.onVisualProjectNotice(({ text }) => toast(text, "info", 8000));
 
-  await startPi(state.cwd);
+  await startPi();
   await refreshSessions();
   await refreshWorkspaceTree();
 }
@@ -452,7 +452,7 @@ function finalizeAssistant(message) {
     // 用权威的完整消息重渲一次，修正增量过程中可能的格式偏差
     const container = streaming.container;
     clear(container);
-    const rendered = renderAssistantMessage(message);
+    const rendered = renderAssistantMessage(message, { streamBlocks: streaming.blocks });
     for (const child of [...rendered.childNodes]) container.append(child);
     state.streamingMessage = null;
     scrollToBottom();

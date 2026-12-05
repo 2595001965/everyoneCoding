@@ -26,6 +26,7 @@ const { checkPiUpdate, installPiUpdate } = require("./pi-update");
 
 const IS_DEV = process.argv.includes("--dev");
 const proxyFile = path.join(app.getPath("userData"), "proxy-settings.json");
+const lastProjectFile = path.join(app.getPath("userData"), "last-project.json");
 const activeProxyMode = loadProxyMode(proxyFile);
 let savedProxyMode = activeProxyMode;
 // 启动前配置 Chromium，覆盖默认会话和前端预览的隔离会话。
@@ -52,6 +53,32 @@ const SESSION_OPERATIONS = new Set([
   "prompt", "clear_queue", "abort", "bash", "compact", "clone", "switch_session", "new_session",
   "set_session_name", "set_model", "set_thinking_level",
 ]);
+
+async function resolveProjectDirectory(cwd) {
+  const target = await fs.promises.realpath(cwd);
+  if (!(await fs.promises.stat(target)).isDirectory()) throw new Error("请选择有效的工作目录。");
+  return target;
+}
+
+async function loadLastProject() {
+  try {
+    const cwd = JSON.parse(await fs.promises.readFile(lastProjectFile, "utf8"))?.cwd;
+    return typeof cwd === "string" && path.isAbsolute(cwd) ? await resolveProjectDirectory(cwd) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function saveLastProject(cwd) {
+  try {
+    await fs.promises.mkdir(path.dirname(lastProjectFile), { recursive: true });
+    const temporary = `${lastProjectFile}.tmp`;
+    await fs.promises.writeFile(temporary, JSON.stringify({ cwd }) + "\n", "utf8");
+    await fs.promises.rename(temporary, lastProjectFile);
+  } catch (error) {
+    console.warn("无法保存上次打开的项目。", error.code || error.name);
+  }
+}
 
 async function withBridgeChange(operation) {
   if (changingBridge) return { ok: false, error: "Pi 正在切换，请稍候。", permissionMode };
@@ -338,8 +365,11 @@ function registerIpc() {
     return { ok: true };
   }));
   ipcMain.handle("pi:start", workbenchOnly((cwd) => withBridgeChange(async () => {
-    const target = await fs.promises.realpath(cwd || currentCwd || process.cwd());
-    if (!(await fs.promises.stat(target)).isDirectory()) throw new Error("请选择有效的工作目录。");
+    const target = cwd == null
+      ? (currentCwd ? await resolveProjectDirectory(currentCwd).catch(() => null) : null)
+        || await resolveProjectDirectory(process.cwd())
+      : await resolveProjectDirectory(cwd);
+    if (cwd != null) await saveLastProject(target);
     return startBridge(target, target === currentCwd ? permissionMode : "ask");
   })));
 
@@ -497,7 +527,8 @@ if (!app.requestSingleInstanceLock()) {
     mainWindow.focus();
   });
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
+    currentCwd = await loadLastProject();
     registerIpc();
     createWindow();
 

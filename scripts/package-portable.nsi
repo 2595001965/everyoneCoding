@@ -4,7 +4,7 @@ Unicode true
 !ifndef BUILD_ID
 !error "Supply /DBUILD_ID=<unique payload revision>"
 !endif
-!define VER "0.1.3"
+!define VER "0.1.4"
 !define PAYLOAD "..\dist-release\everyoneCoding-${VER}"
 Name "everyoneCoding ${VER}"
 OutFile "..\dist-release\everyoneCoding-${VER}-windows-x64.candidate.exe"

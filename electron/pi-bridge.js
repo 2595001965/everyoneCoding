@@ -209,6 +209,8 @@ class PiBridge {
         "--extension", path.join(__dirname, "permission-gate.mjs"));
     }
 
+    if (!launcher.shell) args.push("--extension", path.join(__dirname, "clone-branch.mjs"));
+
     const spawnOptions = {
       cwd: this.cwd,
       env,

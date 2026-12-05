@@ -490,6 +490,10 @@ async function refreshState() {
     const data = await request("get_state");
     state.model = data.model || null;
     state.thinkingLevel = data.thinkingLevel || "off";
+    if (state.activeSessionPath !== (data.sessionFile || null)) {
+      state.activeSessionPath = data.sessionFile || null;
+      renderSessionList();
+    }
     $("sessionNameValue").textContent = data.sessionName || "（未命名）";
     $("sessionIdValue").textContent = data.sessionId ? data.sessionId.slice(0, 8) : "—";
     $("autoCompactionValue").textContent = data.autoCompactionEnabled ? "开" : "关";
@@ -807,7 +811,7 @@ function renderSessionList() {
       el(
         "div",
         { class: "list-item-sub" },
-        `${formatTime(session.timestamp)} · ${session.messageCount} 条 · ${formatBytes(session.sizeBytes)}`,
+        `${session.parentSession ? "分支副本 · " : ""}${formatTime(session.timestamp)} · ${session.messageCount} 条 · ${formatBytes(session.sizeBytes)}`,
       ),
     );
     if ($("sessionScope").value === "all") {
@@ -1446,16 +1450,17 @@ async function compactContext() {
 }
 
 async function cloneSession() {
+  const button = $("cloneButton");
+  if (button.disabled) return;
+  button.disabled = true;
   try {
-    const data = await request("clone", {}, 30000);
-    if (data.cancelled) {
-      toast("克隆被扩展取消", "warning");
-      return;
-    }
-    toast("已克隆为新会话", "success");
+    await request("clone", {}, 30000);
+    // 结果由分支组件通知；只刷新历史列表，不重绘对话或改变当前选择。
     await refreshSessions();
   } catch (err) {
     toast(`克隆失败：${err.message}`, "error");
+  } finally {
+    button.disabled = false;
   }
 }
 

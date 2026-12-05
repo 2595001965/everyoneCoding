@@ -107,6 +107,7 @@ async function readSessionSummary(filePath) {
         (header && header.id) ||
         path.basename(filePath, ".jsonl").split("_").slice(1).join("_"),
       name: nameEntry ? nameEntry.name : null,
+      parentSession: header?.parentSession || null,
       cwd: (header && header.cwd) || null,
       timestamp:
         (header && header.timestamp) ||

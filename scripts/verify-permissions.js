@@ -17,7 +17,8 @@ const sessionDir = path.join(root, "sessions");
 for (const dir of [workspace, other, userData, agentDir, sessionDir]) fs.mkdirSync(dir);
 app.setPath("userData", userData);
 process.env.PI_CODING_AGENT_DIR = agentDir;
-process.env.PI_CODING_AGENT_SESSION_DIR = sessionDir;
+// 使用隔离 agentDir 下的标准会话分组，确保工作台能列出测试分支。
+delete process.env.PI_CODING_AGENT_SESSION_DIR;
 process.env.PI_OFFLINE = "1";
 process.chdir(workspace);
 
@@ -29,6 +30,7 @@ let confirmFull = false;
 let window;
 let lastExposedTools;
 let sequence = 0;
+let finishCloneReply;
 const model = http.createServer(async (req, res) => {
   try {
     let body = "";
@@ -47,6 +49,10 @@ const model = http.createServer(async (req, res) => {
     const chunk = { id, object: "chat.completion.chunk", created: 1, model: "weft-test" };
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     res.write(`data: ${JSON.stringify({ ...chunk, choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
+    if (text === "克隆测试：保持生成") {
+      await new Promise(resolve => { finishCloneReply = resolve; });
+      res.write(`data: ${JSON.stringify({ ...chunk, choices: [{ index: 0, delta: { content: "，原会话继续输出" }, finish_reason: null }] })}\n\n`);
+    }
     res.write(`data: ${JSON.stringify({ ...chunk, choices: [{ index: 0, delta: {}, finish_reason: write ? "tool_calls" : "stop" }] })}\n\n`);
     if (text === "缓存测试：未命中" || text === "缓存测试：有命中") {
       const hit = text === "缓存测试：有命中";
@@ -208,6 +214,33 @@ async function verifyWorkbench() {
   await evaluate(`document.querySelector('#newSessionButton').click()`);
   await waitFor(cacheRateIs("—"), "新建会话清除上一会话命中率");
   assert.notEqual((await rpc("get_state")).data.sessionId, cacheSession.sessionId);
+
+  const original = (await rpc("get_state")).data;
+  const history = () => evaluate(`piGui.listSessions(${JSON.stringify(workspace)}).then(r => r.sessions)`);
+  assert.equal((await rpc("prompt", { message: "克隆测试：保持生成" })).ok, true);
+  await waitFor(`document.querySelector('#runStateText').textContent === '运行中' && document.querySelector('#messageList').textContent.includes('本地测试响应完成')`, "收到流式回复前半段");
+  try {
+    assert.equal((await rpc("prompt", { message: "克隆测试：队列续问", streamingBehavior: "followUp" })).data.disposition, "queued");
+    await evaluate(`document.querySelector('#cloneButton').click(); document.querySelector('#cloneButton').click()`);
+    await waitFor(`document.querySelectorAll('#sessionList .list-item').length === 3`, "运行中克隆单个分支副本");
+    const current = (await rpc("get_state")).data;
+    assert.equal(current.sessionId, original.sessionId, "克隆不能替换活动会话");
+    assert.equal(current.isStreaming, true, "克隆不能中止流式输出");
+    assert.equal(current.pendingMessageCount, 1, "克隆不能清空待处理消息");
+  } finally { finishCloneReply?.(); }
+  await waitFor(`document.querySelector('#messageList').textContent.includes('原会话继续输出') && document.querySelector('#messageList').textContent.includes('克隆测试：队列续问') && (${active("ask")})`, "原会话收到完整回复并处理队列续问");
+  const [branch] = (await history()).filter(s => s.id !== original.sessionId && s.id !== cacheSession.sessionId);
+  const records = fs.readFileSync(branch.path, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  assert.equal(records[0].parentSession, original.sessionFile);
+  assert.ok(records.some(e => JSON.stringify(e.message || {}).includes("克隆测试：保持生成")));
+  assert.ok(!records.some(e => JSON.stringify(e.message || {}).includes("原会话继续输出")));
+  await evaluate(`document.querySelector('#promptInput').value = '/clone'; document.querySelector('#sendButton').click()`);
+  await waitFor(`document.querySelectorAll('#sessionList .list-item').length === 4`, "空闲时通过 /clone 创建副本");
+  assert.equal((await rpc("get_state")).data.sessionId, original.sessionId);
+  assert.equal((await rpc("switch_session", { sessionPath: branch.path })).ok, true);
+  assert.equal((await rpc("get_state")).data.sessionId, branch.id, "副本可独立打开");
+  await evaluate(`document.querySelector('#newSessionButton').click()`);
+  await waitFor(`!document.querySelector('#messageList').textContent.includes('原会话继续输出') && !!document.querySelector('#messageList .welcome')`, "清除上一用例的对话界面");
 
   const commandsOpen = `!document.querySelector('#availableCommands').hidden`;
   const toggleCommands = () => evaluate(`document.querySelector('#availableCommandsButton').click()`);

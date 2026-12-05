@@ -415,6 +415,17 @@ function registerIpc() {
       return { ok: false, error: "命令不能为空。" };
     }
     try {
+      if (type === "clone") {
+        // Pi 的原生 clone 会拆掉当前运行时；只允许走工作台的副本命令。
+        const active = bridge;
+        const name = "everyonecoding-clone-branch";
+        const { commands } = await active.request("get_commands");
+        if (!commands.some(c => c.name === name && c.source === "extension")) {
+          throw new Error("分支克隆组件未加载，当前会话未改变。");
+        }
+        const data = await active.request("prompt", { message: `/${name}` });
+        return { ok: true, data };
+      }
       if (type === "new_session") {
         const previous = await bridge.request("get_state");
         if (previous.isStreaming || previous.pendingMessageCount > 0 || previous.isCompacting) {
@@ -425,8 +436,9 @@ function registerIpc() {
         }
       }
       const data = await bridge.request(type, type === "export_html" ? {} : payload || {}, timeoutMs ?? 30000);
-      if (type === "get_commands" && permissionMode !== "full") {
-        data.commands = data.commands.filter(({ name }) => name !== `everyonecoding-permission-${permissionMode}`);
+      if (type === "get_commands") {
+        data.commands = data.commands.filter(({ name }) => name !== "everyonecoding-clone-branch" &&
+          name !== `everyonecoding-permission-${permissionMode}`);
       }
       return { ok: true, data };
     } catch (err) {

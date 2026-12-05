@@ -1,0 +1,33 @@
+{
+  "name": "source-trace-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "scripts/electron.mjs",
+  "engines": { "node": ">=24 <25" },
+  "workspaces": ["packages/*", "examples/*", "apps/*"],
+  "scripts": {
+    "test:contracts": "tsx --test packages/contracts/test/*.test.ts packages/probes/test/*.test.ts",
+    "test:orders": "tsx --test examples/orders/test/*.test.ts",
+    "index:demo": "tsx packages/indexer/src/cli.ts --project examples/orders/tsconfig.json --out .local/builds",
+    "test:index": "tsx --test packages/indexer/test/*.test.ts",
+    "test:tracing": "tsx --test packages/tracing/test/*.test.ts",
+    "test:overlay": "tsx --test apps/api/test/*.test.ts",
+    "test:ui": "npm run test -w @atlas/web",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run build && npm run test:contracts && npm run test:orders && npm run test:index && npm run test:tracing && npm run test:overlay && npm run test:ui && npm run test:e2e",
+    "start": "electron .",
+    "dev": "electron .",
+    "dev:web": "tsx scripts/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --project tsconfig.build.json && npm run build -w @atlas/web"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.0.0",
+    "electron": "45.6.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

@@ -5,7 +5,11 @@ const { fork } = require("node:child_process");
 const { access, readFile, realpath, stat } = require("node:fs/promises");
 const path = require("node:path");
 
-const atlasRoot = path.resolve(__dirname, "..", "..", "source-trace-atlas");
+const fs = require("node:fs");
+const runtimeRoot = path.join(process.resourcesPath, "runtime");
+const bundled = fs.existsSync(path.join(runtimeRoot, "node.exe"));
+const repoAtlas = path.resolve(__dirname, "..", "source-trace-atlas");
+const atlasRoot = bundled ? path.join(runtimeRoot, "atlas") : fs.existsSync(repoAtlas) ? repoAtlas : path.resolve(__dirname, "..", "..", "source-trace-atlas");
 let active;
 let opening = Promise.resolve();
 
@@ -13,8 +17,7 @@ async function launchService(projectRoot) {
   const runtime = path.join(atlasRoot, "node_modules", "electron");
   let executable;
   try {
-    const binary = (await readFile(path.join(runtime, "path.txt"), "utf8")).trim();
-    executable = path.join(runtime, "dist", binary);
+    executable = bundled ? path.join(runtimeRoot, "node.exe") : path.join(runtime, "dist", (await readFile(path.join(runtime, "path.txt"), "utf8")).trim());
     await access(executable);
   } catch {
     throw new Error("请在 source-trace-atlas 目录执行 npm ci 和 npx --no install-electron。");

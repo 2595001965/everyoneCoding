@@ -54,6 +54,7 @@ function needsUpdate(local, stable) {
 }
 
 async function installPiUpdate(latest, options) {
+  if (resolvePiLauncher().source === "bundled") throw new Error("内置 Pi 随工作台更新，请下载新版 everyoneCoding。");
   const target = versionPattern.exec(latest);
   if (!target || target[4]) throw new Error("未识别到可安装的 Pi 稳定版本。");
   try {

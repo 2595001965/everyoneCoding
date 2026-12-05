@@ -31,6 +31,10 @@ const DEFAULT_TIMEOUT_MS = 30000;
  * 路径里带空格或特殊字符也安全。找不到时才退化为 { command: "pi", shell: true }。
  */
 function resolvePiLauncher() {
+  if (process.resourcesPath && fs.existsSync(path.join(process.resourcesPath, "runtime", "node.exe"))) {
+    const root = path.join(process.resourcesPath, "runtime");
+    return { node: path.join(root, "node.exe"), cli: path.join(root, "pi", "dist", "bundle", "cli.js"), source: "bundled" };
+  }
   const fromEnv = process.env.PI_GUI_PI_BIN;
   if (fromEnv) {
     if (fromEnv.endsWith(".js")) {

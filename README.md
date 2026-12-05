@@ -9,6 +9,12 @@ everyonecoding 是基于开源项目 [Pi](https://github.com/earendil-works/pi) 
 
 选中元素只会添加引用，不会立即改动代码。确认目标、补充要求并发送后，Pi 才会按当前工具权限处理。
 
+## Windows 便携版
+
+从 GitHub Releases 下载 v0.1.1 或更高版本的 Windows x64 EXE，直接运行。此版本内置 Node.js 24、Pi CLI 1.7.0 和源码图谱，不需要全局安装 Pi、Node 或 npm。首次使用模型仍需自行登录或配置 API Key；没有随包分发账号、会话或凭据。内置 Pi 随桌面版本更新。
+
+从源码构建 Windows 便携版：主项目和 `source-trace-atlas` 分别执行 `npm ci`，准备官方 Node 24 Windows x64 解压目录和单独安装的 `@earendil-works/pi-coding-agent@1.7.0` 软件包目录。在主项目执行 `node scripts/prepare-runtime.js <Node目录> <Pi包目录> <图谱目录>`（使用全新的 `.bundle`），再执行 `npx --yes --package=electron-builder@26.0.12 electron-builder --win portable --x64 --publish never`。
+
 ## 怎么启动
 
 双击 `start.bat`。首次运行会自动装依赖，之后秒开。

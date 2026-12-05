@@ -1,7 +1,0 @@
-# T059 尝试及修复记录
-
-- 初次Node fetch因Windows证书链返回UNABLE_TO_VERIFY_LEAF_SIGNATURE；改用Node支持的--use-system-ca，官方GitHub API/registry请求成功，未禁用TLS验证。直接raw请求未作为最终来源；实际使用官方contents API、标签引用/commit与原始文件保存于official。
-- 首次专项lint发现capture-opencode.mjs未使用readFile导入，删除该导入后完整lint通过。
-- 首次CLI采集仅设置XDG/OPENCODE_TEST_HOME仍不足以关闭其个人外部skill发现。debug输出中的非选定skill不作为样本，保存文件已只保留选定样本，未将其加入产品资料或执行。增加USERPROFILE仍未满足隔离断言；保留该次AssertionError事实。查阅目标版本runtime-flags与skill源码，设置官方OPENCODE_DISABLE_EXTERNAL_SKILLS=1，最终native-export-final和冻结轮native-export断言只出现隔离/内置skill并通过。没有修改个人skill文件或原历史数据库。
-- docs补丁第一次包含不匹配上下文，整份apply_patch未应用；移除无关替换后成功创建架构说明并添加T058后续扩展注记。
-- 最终冻结轮9阶段全部exit0。strict-external分支设置非零2；本机node启动链经执行工具观测到外层exit1，明确保留该差异，不将整个命令报告为成功。结构化localResult=passed、externalResult=incomplete、releaseReady=false。

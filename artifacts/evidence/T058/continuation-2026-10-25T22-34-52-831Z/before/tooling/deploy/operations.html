@@ -1,9 +1,0 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>EveryoneCode 部署检查</title>
-<style>body{font:16px/1.7 system-ui;background:#f3f5fa;color:#17233c;max-width:850px;margin:60px auto;padding:24px}main{background:white;border:1px solid #dce2ed;border-radius:16px;padding:32px}button,a{font:inherit}button{background:#244ed8;color:white;border:0;border-radius:8px;padding:10px 22px;cursor:pointer}li{padding:10px 0;border-bottom:1px solid #eee}small{color:#566780}h1{font-size:26px}</style>
-<main><small>EVERYONECODE · 运维</small><h1>部署与连接检查</h1><p>检查当前门户和真实平台 API。完整模块迁移与账本恢复验证见部署手册；此页通过不代表三端首发通过。</p><button id="refresh">刷新健康状态</button> <a href="/">打开平台门户</a><p id="state" role="status">尚未检查</p><ul id="checks"></ul><p><small>API 就绪项仅覆盖现有账户迁移。未发起模型请求、资金调整、恢复或部署。</small></p></main>
-<script type="module">
-const button=document.querySelector('#refresh'),state=document.querySelector('#state'),list=document.querySelector('#checks');
-button.addEventListener('click',async()=>{button.disabled=true;list.replaceChildren();state.textContent='正在检查…';let failed=false;
-for(const [name,path] of [['门户静态服务','/health/live'],['平台 API 存活','/api/health/live'],['账户数据库就绪','/api/health/ready']]){const row=document.createElement('li');row.textContent=name+'：检查中';list.append(row);try{const response=await fetch(path,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)});const body=await response.json();if(!response.ok||!(body.service==='portal-static'?body.result==='passed':body.service==='platform-api'&&body.checks?.length&&body.checks.every(c=>c.status==='passed')))throw Error();row.textContent=name+'：通过';}catch{failed=true;row.textContent=name+'：失败。检查服务、连接、数据库配置及迁移后重新读取；不重发未知请求。';}}
-state.textContent=failed?'连接检查失败；已保存数据和未知请求需要按原标识核对。':'连接检查通过；完整运维与原生验收仍以独立证据为准。';button.disabled=false;});
-</script></html>

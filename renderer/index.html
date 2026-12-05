@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>everyonecoding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">π</span>
+      <span class="brand-name">everyonecoding</span>
+    </div>
+    <button id="cwdButton" class="chip chip-path" title="点击切换 pi 的工作目录">
+      <span class="chip-label">目录</span>
+      <span id="cwdText" class="chip-value">—</span>
+    </button>
+    <div class="topbar-spacer"></div>
+    <label class="chip">
+      <span class="chip-label">模型</span>
+      <select id="modelSelect" class="chip-select"></select>
+    </label>
+    <label class="chip">
+      <span class="chip-label">思考</span>
+      <select id="thinkingSelect" class="chip-select"></select>
+    </label>
+    <div class="project-tools" role="group" aria-label="项目工具">
+    <button id="gitOpen" class="chip" aria-haspopup="dialog">Git</button>
+    <button id="atlasButton" class="chip" title="查看项目源码结构，保存后自动更新" aria-haspopup="dialog">源码图谱</button>
+    <button id="projectStart" class="chip" disabled title="运行当前目录的 npm dev 或 start 脚本">启动项目</button>
+    <button id="projectStop" class="chip" disabled title="仅停止由工作台启动的当前项目进程树">停止项目</button>
+    <button id="frontendPreviewButton" class="chip" title="预览本地 HTML 或本机开发服务" aria-haspopup="dialog">前端可视化</button>
+    </div>
+    <button id="treeButton" class="chip" title="查看会话分叉树">分叉树</button>
+    <button id="piSettings" class="chip" aria-haspopup="dialog">Pi 设置</button>
+    <button id="themeButton" class="chip" title="切换明暗主题">主题</button>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar-left" id="leftPane">
+      <section class="pane-block pane-grow">
+        <div class="pane-head">
+          <span class="pane-title">会话</span>
+          <div class="pane-actions">
+            <button id="newSessionButton" class="icon-button" title="新建会话">新建</button>
+            <select id="sessionScope" aria-label="会话历史范围"><option value="current">当前目录</option><option value="all">全部目录</option></select>
+            <button id="refreshSessionsButton" class="icon-button" title="刷新列表">刷新</button>
+          </div>
+        </div>
+        <div id="sessionList" class="list"></div>
+      </section>
+
+      <section class="pane-block pane-grow">
+        <div class="pane-head">
+          <span class="pane-title">工作区文件</span>
+          <div class="pane-actions">
+            <button id="refreshTreeButton" class="icon-button" title="刷新文件树">刷新</button>
+          </div>
+        </div>
+        <div id="fileTree" class="list tree"></div>
+      </section>
+    </aside>
+
+    <main class="conversation" id="conversationPane">
+      <div id="messageList" class="messages"></div>
+
+      <div id="queueBar" class="queue-bar" hidden>
+        <span class="queue-label">队列</span>
+        <div id="queueItems" class="queue-items"></div>
+        <button id="clearQueueButton" class="link-button">清空</button>
+      </div>
+
+      <div id="widgetAbove" class="widget" hidden></div>
+
+      <div class="composer">
+        <div id="commandMenu" class="command-menu" hidden></div>
+        <div id="availableCommands" class="command-menu" role="region" aria-label="可用命令" hidden>
+          <p class="command-hint">选择命令后可补充参数，再按回车或点击发送执行。</p>
+          <div id="availableCommandList"></div>
+          <button id="bashButton" type="button" class="command-item">
+            <span class="command-name">运行终端命令</span>
+            <span class="command-desc">执行输入框中的命令，不经过模型</span>
+          </button>
+        </div>
+        <div class="composer-box">
+          <textarea id="promptInput" rows="1" placeholder="让 pi 做点什么…  输入 / 唤出命令，@ 引用文件"></textarea>
+          <div class="composer-actions">
+            <label class="icon-button file-button" title="添加附件（支持任意文件格式）">
+              附件
+              <input id="attachmentInput" type="file" aria-label="添加附件" multiple hidden>
+            </label>
+            <button id="availableCommandsButton" type="button" class="icon-button" aria-expanded="false" aria-controls="availableCommands" disabled>可用命令 <span class="command-chevron" aria-hidden="true"></span></button>
+            <div id="attachmentList" class="attachments"></div>
+            <div class="composer-spacer"></div>
+            <label class="stream-mode" id="permissionControl">
+              <select id="permissionMode" aria-label="当前项目的 Pi 权限" disabled>
+                <option value="plan">计划</option>
+                <option value="ask" selected>帮我批准</option>
+                <option value="full">完全允许</option>
+              </select>
+            </label>
+            <label class="stream-mode" title="运行中发送消息时的行为">
+              <select id="streamingBehavior">
+                <option value="steer">运行中 → 转向</option>
+                <option value="followUp">运行中 → 排到完成后</option>
+              </select>
+            </label>
+            <button id="sendButton" class="primary-button">发送</button>
+            <button id="abortButton" class="danger-button" hidden>中止</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="widgetBelow" class="widget" hidden></div>
+    </main>
+
+    <aside class="sidebar-right" id="rightPane">
+      <section class="pane-block">
+        <div class="pane-head"><span class="pane-title">上下文占用</span></div>
+        <div class="metric-card">
+          <div class="metric-value" id="contextPercent">—</div>
+          <div class="metric-sub" id="contextDetail">—</div>
+          <div class="progress"><div id="contextBar" class="progress-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="pane-block">
+        <div class="pane-head"><span class="pane-title">本次消耗</span></div>
+        <div class="metric-grid">
+          <div class="metric-card small">
+            <div class="metric-label">费用</div>
+            <div class="metric-value-sm" id="costValue">—</div>
+          </div>
+          <div class="metric-card small">
+            <div class="metric-label">工具调用</div>
+            <div class="metric-value-sm" id="toolCallValue">—</div>
+          </div>
+          <div class="metric-card small">
+            <div class="metric-label">消息数</div>
+            <div class="metric-value-sm" id="messageCountValue">—</div>
+          </div>
+          <div class="metric-card small">
+            <div class="metric-label">总 token</div>
+            <div class="metric-value-sm" id="tokenValue">—</div>
+          </div>
+          <div class="metric-card small metric-wide" title="当前会话累计：缓存读取 token ÷ 全部输入 token（含缓存读取和写入，不含输出）">
+            <div class="metric-label">缓存命中率</div>
+            <div class="metric-value-sm" id="cacheHitRate">—</div>
+            <div class="metric-sub" id="cacheHitDetail">暂无用量</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane-block">
+        <div class="pane-head"><span class="pane-title">会话</span></div>
+        <div class="kv-list">
+          <div class="kv"><span class="kv-key">名称</span><span class="kv-value" id="sessionNameValue">—</span></div>
+          <div class="kv"><span class="kv-key">编号</span><span class="kv-value mono" id="sessionIdValue">—</span></div>
+          <div class="kv"><span class="kv-key">自动压缩</span><span class="kv-value" id="autoCompactionValue">—</span></div>
+          <div class="kv"><span class="kv-key">排队模式</span><span class="kv-value" id="queueModeValue">—</span></div>
+        </div>
+        <div class="pane-actions-row">
+          <button id="renameSessionButton" class="ghost-button">重命名</button>
+          <button id="compactButton" class="ghost-button">压缩上下文</button>
+          <button id="cloneButton" class="ghost-button">克隆分支</button>
+          <button id="exportButton" class="ghost-button">导出 HTML</button>
+        </div>
+      </section>
+
+      <section class="pane-block">
+        <div class="pane-head"><span class="pane-title">可用工具</span></div>
+        <div id="toolTags" class="tags"></div>
+      </section>
+
+      <section class="pane-block pane-grow">
+        <div class="pane-head"><span class="pane-title">pi 输出</span></div>
+        <div id="stderrLog" class="log"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span class="status-item">
+      <span id="connectionDot" class="dot"></span>
+      <span id="connectionText">未连接</span>
+    </span>
+    <span class="status-item" id="runStateText">空闲</span>
+    <span class="status-item" id="extensionStatus"></span>
+    <div class="statusbar-spacer"></div>
+    <span class="status-item" id="versionText"></span>
+    <button id="restartButton" class="link-button">重启 pi</button>
+  </footer>
+
+  <template id="visualProjectTemplate">
+    <section class="visual-project" aria-label="查看项目">
+      <strong data-project-mode></strong>
+      <p class="visual-project-path" data-project-path aria-live="polite"></p>
+      <div class="visual-project-actions">
+        <button type="button" class="ghost-button" data-project-pick>切换项目…</button>
+        <button type="button" class="ghost-button" data-project-follow hidden>跟随当前项目</button>
+      </div>
+    </section>
+  </template>
+
+  <dialog id="atlasDialog" class="modal preview-dialog" aria-labelledby="atlasTitle">
+    <form id="atlasForm">
+      <div class="modal-head"><span class="modal-title" id="atlasTitle">源码图谱</span></div>
+      <div class="modal-body">
+        <div data-visual-project></div>
+        <p class="modal-message">查看此项目的源码结构，保存后自动更新。</p>
+        <p id="atlasStatus" class="preview-status" role="status" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="ghost-button" id="atlasCancel">关闭</button>
+        <small>右键图谱节点或源码行，可引用到当前会话。</small>
+        <button type="submit" class="primary-button" id="atlasSubmit">打开图谱</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="frontendPreviewDialog" class="modal preview-dialog" aria-labelledby="frontendPreviewTitle">
+    <form id="frontendPreviewForm">
+      <div class="modal-head"><span class="modal-title" id="frontendPreviewTitle">前端可视化</span></div>
+      <div class="modal-body">
+        <div data-visual-project></div>
+        <p class="modal-message">可自动查找静态入口、选择 HTML 或打开本机开发服务。预览时右键页面元素，可引用到当前会话。</p>
+        <label for="frontendPreviewUrl">本机开发服务地址</label>
+        <input id="frontendPreviewUrl" class="modal-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:5173" autofocus>
+        <p id="frontendPreviewStatus" class="preview-status" role="status" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="ghost-button" id="frontendPreviewCancel">关闭</button>
+        <button type="button" class="ghost-button" id="frontendPreviewAuto">自动查找入口</button>
+        <button type="button" class="ghost-button" id="frontendPreviewHtml">选择 HTML…</button>
+        <button type="submit" class="primary-button" id="frontendPreviewSubmit">打开地址</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="permissionDialog" class="modal preview-dialog wide" aria-labelledby="permissionTitle">
+    <div class="modal-head"><div class="modal-title" id="permissionTitle">批准 Pi 工具执行</div></div>
+    <div class="modal-body">
+      <p class="modal-message" id="permissionProject"></p>
+      <p class="modal-message">请核对操作及参数。批准只对本次调用有效。</p>
+      <pre id="permissionDetails" class="permission-details" tabindex="0"></pre>
+    </div>
+    <form method="dialog" class="modal-foot">
+      <button value="deny" class="ghost-button" autofocus>拒绝</button>
+      <button value="allow" class="primary-button">仅批准本次</button>
+    </form>
+  </dialog>
+  <div id="modalLayer" class="modal-layer" hidden></div>
+  <div id="toastLayer" class="toast-layer"></div>
+</div>
+
+<dialog id="gitDialog" aria-labelledby="gitTitle">
+  <header><strong id="gitTitle">Git · 源代码管理</strong> <button id="gitRefresh">刷新</button> <button id="gitClose">关闭</button></header>
+  <p id="gitRepo"></p><button id="gitInit" hidden>在此目录初始化 Git 仓库</button>
+  <fieldset id="gitRemoteBox" hidden><legend>远程仓库 · origin</legend>
+    <p id="gitRemoteCurrent"></p><label>新地址 <input id="gitRemoteUrl" type="text" size="40" placeholder="HTTPS 或 SSH 克隆地址" autocomplete="off" spellcheck="false"></label>
+    <button id="gitRemoteSave" disabled>保存地址</button>
+  </fieldset><div id="gitFiles"></div>
+  <p><label>提交说明 <input id="gitMessage" autocomplete="off"></label> <button id="gitCommit" disabled>提交已暂存更改</button></p>
+  <output id="gitNotice" role="status"></output><pre id="gitDiff"></pre>
+</dialog>
+<script src="git-panel.js"></script>
+<script src="utils.js"></script>
+<script src="messages.js"></script>
+<script src="forks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

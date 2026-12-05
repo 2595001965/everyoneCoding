@@ -1,1 +1,0 @@
-SAFE_SOURCE:templates/flutter-app/ios/Runner.swift

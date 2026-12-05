@@ -1,8 +1,0 @@
-import {StatisticsPanel} from '@everyonecode/ui';
-import {budgetViewSchema,type BudgetRule} from '@everyonecode/budget/protocol';
-import {statisticsDataSchema} from '@everyonecode/usage/statistics';
-import {usePortalSession} from './session.js';
-export function PortalUsagePanel(){const {session}=usePortalSession();
-  async function request(path:string,signal:AbortSignal,body?:unknown){if(signal.aborted)throw Error('统计等待已取消；重新读取原规则');if(!session)throw Error('请先登录平台账户');const c=new AbortController(),abort=()=>c.abort();signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,15000);try{const r=await fetch('/api/v1/usage/'+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+session.accessToken,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:c.signal});if(r.status>=500)throw Error('平台统计暂不可用；检查连接、登录态与服务版本后刷新');if(!r.ok)throw Error(`平台统计 HTTP ${r.status}；检查登录态、迁移与连接，重新读取原记录`);return await r.json();}catch(e){if(e instanceof Error&&e.message.startsWith('平台统计 HTTP'))throw e;throw Error('平台统计暂不可用；检查连接、登录态与服务版本后刷新');}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}}
-  return <StatisticsPanel title="权威用量统计与预算" mode="server" load={async (signal,query)=>{const params=new URLSearchParams(Object.entries(query));const [a,b]=await Promise.all([request('statistics?'+params.toString(),signal),request('budgets',signal)]);return {statistics:statisticsDataSchema.parse(a),budgets:budgetViewSchema.parse(b)};}} save={(rule:BudgetRule,expectedVersion,signal)=>request('budgets',signal,{rule,expectedVersion})}/>;
-}

@@ -1,9 +1,0 @@
-file:///F:/code/program/everyonecode/tests/reliability/installer-smoke.mjs:20
-async function until(work, timeout = 120000) { const start = Date.now(); while (Date.now() - start < timeout) { try { if (await work()) return; } catch { /* installer is still replacing payload */ } await new Promise(r => setTimeout(r, 300)); } throw Error('Installer did not reach expected real disk state'); }
-                                                                                                                                                                                                                                                           ^
-
-Error: Installer did not reach expected real disk state
-    at until (file:///F:/code/program/everyonecode/tests/reliability/installer-smoke.mjs:20:252)
-    at async file:///F:/code/program/everyonecode/tests/reliability/installer-smoke.mjs:25:3
-
-Node.js v24.21.0

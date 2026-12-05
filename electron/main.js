@@ -95,7 +95,7 @@ function createWindow() {
     height: 920,
     minWidth: 980,
     minHeight: 620,
-    show: false,
+    show: true,
     backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
     title: "everyonecoding",
     autoHideMenuBar: true,
@@ -108,8 +108,10 @@ function createWindow() {
     },
   });
 
-  mainWindow.once("ready-to-show", () => mainWindow.show());
-  mainWindow.loadFile(path.join(__dirname, "..", "renderer", "index.html"));
+  mainWindow.loadFile(path.join(__dirname, "..", "renderer", "index.html")).catch(error => {
+    dialog.showErrorBox("everyoneCoding 启动失败", `无法加载工作台页面：${error.message}`);
+    app.quit();
+  });
 
   if (IS_DEV) {
     mainWindow.webContents.openDevTools({ mode: "detach" });

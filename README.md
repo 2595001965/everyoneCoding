@@ -11,11 +11,11 @@ everyonecoding 是基于开源项目 [Pi](https://github.com/earendil-works/pi) 
 
 ## Windows 便携版
 
-从 GitHub Releases 下载 v0.1.1 或更高版本的 Windows x64 EXE，直接运行。此版本内置 Node.js 24、Pi CLI 1.7.0 和源码图谱，不需要全局安装 Pi、Node 或 npm。首次使用模型仍需自行登录或配置 API Key；没有随包分发账号、会话或凭据。内置 Pi 随桌面版本更新。
+v0.1.1 提供单文件 EXE；v0.1.2 改为 Windows x64 ZIP 目录版。完整解压一次，双击目录中的 `everyoneCoding.exe`，不要单独移动 EXE。后续启动不再临时解压运行时。此版本内置 Node.js 24、Pi CLI 1.7.0 和源码图谱，不需要全局安装 Pi、Node 或 npm。首次使用模型仍需自行登录或配置 API Key；没有随包分发账号、会话或凭据。内置 Pi 随桌面版本更新。
 
 建议使用 [magpie](https://usemagpie.ai/docs/start) 配置 provider。
 
-从源码构建 Windows 便携版：主项目和 `source-trace-atlas` 分别执行 `npm ci`，准备官方 Node 24 Windows x64 解压目录和单独安装的 `@earendil-works/pi-coding-agent@1.7.0` 软件包目录。在主项目执行 `node scripts/prepare-runtime.js <Node目录> <Pi包目录> <图谱目录>`（使用全新的 `.bundle`），再执行 `npx --yes --package=electron-builder@26.0.12 electron-builder --win portable --x64 --publish never`。
+从源码构建 Windows 便携版：主项目和 `source-trace-atlas` 分别执行 `npm ci`，准备官方 Node 24 Windows x64 解压目录和单独安装的 `@earendil-works/pi-coding-agent@1.7.0` 软件包目录。在主项目执行 `node scripts/prepare-runtime.js <Node目录> <Pi包目录> <图谱目录>`（使用全新的 `.bundle`），再执行 `npx --yes --package=electron-builder@26.0.12 electron-builder --win zip --x64 --publish never`。
 
 ## 怎么启动
 

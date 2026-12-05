@@ -4,8 +4,9 @@
   "electronDist": "node_modules/electron/dist",
   "files": ["electron/**/*", "renderer/**/*", "package.json"],
   "asar": false,
+  "electronFuses": {"runAsNode": false},
   "extraResources": [{"from": ".bundle", "to": "runtime", "filter": ["**/*"]}],
   "directories": {"output": "dist-release"},
-  "win": {"target": ["portable"], "signAndEditExecutable": false},
+  "win": {"target": ["zip"], "signAndEditExecutable": false},
   "artifactName": "everyoneCoding-${version}-windows-${arch}.${ext}"
 }
